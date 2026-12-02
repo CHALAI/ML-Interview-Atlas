@@ -2,7 +2,7 @@
 
 **MLE · Medium · phone screen**。材料标为单次报告，日期为 2025-12-11。
 
-输入是一条条带标签的文本。类别数提前确定，每条记录只读一次。`predict(text)` 返回类别，`observe(text, label)` 返回**更新前的交叉熵**，并立即做一步 SGD。词不需要预先收集，首次出现时也会被确定性地哈希到固定词桶。桶冲突会共享同一行参数，桶数是内存与冲突之间的取舍。
+练习用逐条到达的带标签文本，标签是预先约定范围内的整数 ID，每条训练记录只读一次。`predict(text)` 返回类别，`observe(text, label)` 返回**更新前的交叉熵**，并立即做一步 SGD。词不需要预先收集，首次出现时也会被确定性地哈希到固定词桶。桶冲突会共享同一行参数，桶数是内存与冲突之间的取舍。
 
 ## 一条记录怎么更新
 
@@ -14,6 +14,7 @@
 
 ```python
 from collections import Counter
+from operator import index
 import re
 from zlib import crc32
 
@@ -45,6 +46,7 @@ class OnlineTextClassifier:
         return int(np.argmax(document @ self.weights + self.bias))
 
     def observe(self, text, label):
+        label = index(label)
         if not 0 <= label < len(self.bias):
             raise ValueError("label is outside the configured classes")
         ids, shares, document = self._encode(text)
@@ -65,12 +67,22 @@ class OnlineTextClassifier:
 
 
 model = OnlineTextClassifier(2, vocab_size=32, embed_dim=4)
+initial_table = model.table.copy()
 assert np.isclose(model.observe("pear pear ripe", 1), np.log(2))
+assert np.array_equal(model.table, initial_table)  # 第一步用初始化的零权重回传。
 assert model.observe("pear pear ripe", 1) < np.log(2)
 assert model.predict("pear pear ripe") == 1
+assert not np.array_equal(model.table, initial_table)
 table_before = model.table.copy()
 assert np.isfinite(model.observe("", 0))
 assert np.array_equal(model.table, table_before)
+
+# 一个桶强制冲突，三个词的合计池化权重仍为 1。
+collision = OnlineTextClassifier(2, vocab_size=1, embed_dim=4)
+ids, shares, document = collision._encode("pear pear ripe")
+np.testing.assert_array_equal(ids, [0])
+np.testing.assert_allclose(shares, [1.0])
+np.testing.assert_allclose(document, collision.table[0])
 ```
 
 设一条文本有 `T` 次词出现、`U` 个不同的词桶、向量维度为 `D`、类别数为 `C`。分词和哈希按文本字符数计费，池化与词向量更新为 `O(UD)`，分类头为 `O(DC)`。模型内存为 `O(VD + DC)`，`V` 是固定桶数，与流中已经见过多少条记录无关。分桶和训练配置固定时才能重用已保存的模型。

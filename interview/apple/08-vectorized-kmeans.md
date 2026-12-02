@@ -67,6 +67,12 @@ np.testing.assert_array_equal(labels, [0, 0, 0])
 centroids, labels = kmeans([[0], [1], [3], [4]], k=2, max_iter=1, seed=0)
 np.testing.assert_allclose(centroids, [[4 / 3], [4.0]])
 np.testing.assert_array_equal(labels, [0, 0, 1, 1])
+
+# 坐标有很大的共同偏移时，先平移到局部坐标再聚类。
+large = 1e12 + np.array([[0.0], [1.0], [10.0], [11.0]])
+centroids, labels = kmeans(large - large[0], k=2)
+np.testing.assert_allclose(centroids[:, 0], [0.5, 10.5])
+np.testing.assert_array_equal(labels, [0, 0, 1, 1])
 ```
 
 ## 复杂度与追问
@@ -75,5 +81,6 @@ np.testing.assert_array_equal(labels, [0, 0, 1, 1])
 - 展开式在坐标很大而点和质心很接近时会损失有效精度，也可能溢出。`float64` 和把舍入产生的负值截到 0 只能缓解部分误差。可先对所有坐标做共同平移或统一缩放，或者按块用坐标差直接求平方距离。
 - 在 PyTorch 中，`X.unsqueeze(1)` 和 `centroids.unsqueeze(0)` 分别得到 `(N, 1, D)` 和 `(1, k, D)`。展开式可用 `sum(dim=1, keepdim=True)` 让点平方范数保留列轴，累加可用 `index_add_`。
 - Lloyd 迭代的目标值在精确运算下不增，最终结果受初始化影响。可以用 k-means++ 按到现有质心的最近平方距离加权抽取下一质心，或多次重启并选簇内平方距离之和最低的一次。
+- 聚类质量可以先算 `Σᵢ ||Xᵢ − centroids[labels[i]]||²`。给不同随机种子比较结果时，直接比这个目标，簇编号可以互换。若一次迭代预算用尽，返回的标签与最后的质心对齐，各质心可能还要再更新才能等于该标签分组的均值。
 
 上一题见 [07 · Transformer 多头注意力与掩码](07-transformer-attention-masks.md)。

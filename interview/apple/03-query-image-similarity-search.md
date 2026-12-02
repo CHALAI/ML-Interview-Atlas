@@ -6,7 +6,7 @@
 
 ## Python 实现
 
-提取器由面试题提供，如果它是 PyTorch 模型，调用方先设为 `eval()`。建索引与查询用相同设备。示例默认零向量的相似度为 0，并列由 `topk` 决定。如果要求相同分数按下标排，要再明确定义如何处理卡在第 K 名的并列。[PyTorch topk](https://docs.pytorch.org/docs/stable/generated/torch.topk.html)
+练习假设提取器已经提供，如果它是 PyTorch 模型，调用方先设为 `eval()`。建索引与查询用相同设备。单张查询图也返回两维索引 `[Q, min(K, N)]`，这里的 `K` 先截断到非负。示例默认零向量的相似度为 0，并列由 `topk` 决定。需要稳定地按下标处理同分时，可在取前 K 个之前按分数稳定降序排列，从而覆盖卡在第 K 名的并列。需要以图搜图且排除查询图自身时，按图像 ID 屏蔽自身，再把 K 限制为可选图像的数量。[PyTorch topk](https://docs.pytorch.org/docs/stable/generated/torch.topk.html)
 
 ```python
 import torch
@@ -52,6 +52,11 @@ assert index.search(images[:2], top_k=1).tolist() == [[0], [1]]
 assert index.search(images[0], top_k=8).shape == (1, 3)
 assert index.search(images[:0], top_k=2).shape == (0, 2)
 assert ImageIndex(images[:0], lambda batch: batch.flatten(1)).search(images[0]).shape == (1, 0)
+
+# 提高第三张图的特征范数。原始点积会把它排第一，余弦排序保持原结果。
+scaled = images * torch.tensor([1.0, 1.0, 100.0]).reshape(3, 1, 1, 1)
+scaled_index = ImageIndex(scaled, lambda batch: batch.flatten(1))
+assert scaled_index.search(images[0], top_k=2).tolist() == [[0, 2]]
 ```
 
 **规模追问**　设有 `N` 张候选图、`Q` 个查询和 `D` 维向量。索引存储 `O(ND)`，精确点积耗时 `O(QND)`，另计模型推理和 Top-K 选择。一次生成的分数矩阵有 `Q×N` 个元素。矩阵放不下就分块扫描候选，每块保留 Top-K，再合并各块的候选，仍能得到精确结果。要进一步减少查询成本，可以用 ANN 取候选，再用原始向量精排，并相对于精确检索测 Recall@K、延迟和索引占用。

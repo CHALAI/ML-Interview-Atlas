@@ -6,7 +6,7 @@
 
 输入 `x` 和输出都是 `[B, T, C]`。设有 `H` 个头、每头维度 `d = C/H`。从同一个输入投影出 Q、K、V，各自变成 `[B, H, T, d]`。用 `Q @ K.transpose(-2, -1) / sqrt(d)` 求 `[B, H, T, T]` 分数。每行对应一个 query，沿最后一维的 key 位置做 softmax，再乘 V。拼回 `[B, T, C]`，最后做输出投影。
 
-下面的布尔值 `True` 代表遮挡。padding mask 是 `[B,T]`，扩成 `[B,1,1,T]`，挡住对应的 key。causal mask 是上三角的 `[T,T]`，通过广播阻止 query 看后面的 token。两种掩码用逻辑或合并。换用库函数时重新核对约定，PyTorch 的 `MultiheadAttention.key_padding_mask` 用 True 表示忽略，`scaled_dot_product_attention` 的布尔 `attn_mask` 用 True 表示参与。[PyTorch MultiheadAttention](https://docs.pytorch.org/docs/stable/generated/torch.nn.MultiheadAttention.html) · [PyTorch SDPA](https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html)
+下面的布尔值 `True` 代表遮挡。padding mask 是 `[B,T]`，与输入放在同一设备上，扩成 `[B,1,1,T]` 后挡住对应的 key。causal mask 是上三角的 `[T,T]`，通过广播阻止 query 看后面的 token。两种掩码用逻辑或合并。例如三个 token 中第一个是左填充时，可见 key 按行是空集、`{1}`、`{1,2}`（从零编号）。换用库函数时重新核对约定，PyTorch 的 `MultiheadAttention.key_padding_mask` 用 True 表示忽略，`scaled_dot_product_attention` 的布尔 `attn_mask` 用 True 表示参与。[PyTorch MultiheadAttention](https://docs.pytorch.org/docs/stable/generated/torch.nn.MultiheadAttention.html) · [PyTorch SDPA](https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html)
 
 ## PyTorch 实现
 
@@ -37,6 +37,8 @@ class SelfAttention(nn.Module):
         if key_padding is not None:
             if key_padding.shape != (batch, tokens) or key_padding.dtype != torch.bool:
                 raise ValueError("key_padding must be a boolean tensor of shape [B, T]")
+            if key_padding.device != x.device:
+                raise ValueError("key_padding must be on the same device as x")
             blocked = key_padding[:, None, None, :]
         if causal:
             future = torch.ones((tokens, tokens), dtype=torch.bool, device=x.device).triu(1)
@@ -63,6 +65,15 @@ y = module(x, key_padding=padding)
 torch.testing.assert_close(y[0, :-1], module(changed, key_padding=padding)[0, :-1])
 assert torch.isfinite(y).all()
 assert torch.count_nonzero(y[1]) == 0
+
+left_padding = torch.tensor([[True, False, False, False], [False] * 4])
+y = module(x, key_padding=left_padding, causal=True)
+assert y[0, 0].count_nonzero() == 0  # 首行没有可读 key，后续位置仍有合法 key。
+changed_padding = x.clone()
+changed_padding[0, 0] += 100.0
+torch.testing.assert_close(y, module(changed_padding, key_padding=left_padding, causal=True))
+y.square().sum().backward()
+assert all(p.grad is not None and torch.isfinite(p.grad).all() for p in module.parameters())
 ```
 
 **复杂度。** 注意力核心是 `O(BHT²d)` 时间和 `O(BHT²)` 分数／权重空间，线性投影另计 `O(BTC²)` 时间。padding mask 约束的是读哪些 key。若下游还要求 padding **query** 的输出为 0，需要另外按 query 位置清零。

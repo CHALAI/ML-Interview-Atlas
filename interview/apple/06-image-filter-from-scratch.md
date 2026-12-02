@@ -76,6 +76,11 @@ np.testing.assert_array_equal(
 np.testing.assert_array_equal(filter2d(image, kernel), [[1, 2], [11, 4]])
 color = np.stack((image, image * 2), axis=-1)
 np.testing.assert_array_equal(filter2d(color, kernel, stride=2), [[[1, 2]]])
+rectangle = np.arange(1, 16).reshape(3, 5)
+np.testing.assert_array_equal(
+    filter2d(rectangle, [[1, 1]], stride=2),
+    [[3, 7, 5], [23, 27, 15]],
+)
 
 falling_edge = np.array([[255, 0, 0]], dtype=np.uint8)
 gradient = filter2d(falling_edge, [[-1, 0, 1]], padding="valid")
@@ -85,6 +90,8 @@ np.testing.assert_array_equal(image_u8, [[0]])
 ```
 
 ## 复杂度与追问
+
+矩形样例的输出高宽为 `ceil(3/2) × ceil(5/2) = 2 × 3`，右侧独有一格零填充，故末列分别为 5 和 15。用这个例子检查偶数宽的核和非单位步长，可捕捉在左侧多补一格造成的对齐偏移。
 
 输出为 `H_out × W_out × C` 时，滤波耗时 `O(H_out W_out C kH kW)`。浮点转换和零填充各线性扫描对应的数组。空间主要来自浮点输入、填充后的图像和输出，每次乘法另用 `O(C kH kW)` 临时空间。
 

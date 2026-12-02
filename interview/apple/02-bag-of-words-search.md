@@ -6,7 +6,9 @@
 
 只用 Python 标准库，从语料构建词袋（BoW），按查询与每篇文档的余弦相似度降序返回前 `top_k` 个 `(文档下标, 分数)`。下标从 0 开始，同分时下标小的排在前面。
 
-文本先转小写，用 `[a-z0-9]+` 提取连续的英文字母和数字。词表只从语料构建，按字典序分配列号。向量记录各词的出现次数，词表外的词（OOV）跳过。余弦相似度等于点积除以两个向量的 L2 范数之积，因而整体放大词频不会改变分数。遇到任意零向量时，搜索约定分数为 `0.0`，包括空文本和查询词全部在词表外的情况。`top_k <= 0` 时返回空列表。
+文本先转小写，用 `[a-z0-9]+` 提取连续的英文字母和数字。词表只从语料构建，按字典序分配列号。向量记录各词的出现次数，词表外的词（OOV）跳过。余弦相似度等于点积除以两个向量的 L2 范数之积，因而整体放大词频不会改变分数。遇到任意零向量时，搜索约定分数为 `0.0`，包括空文本和查询词全部在词表外的情况。`top_k <= 0` 或语料为空时返回空列表。
+
+先手算一组区分词频与余弦的例子。以 `coffee` 为查询，`"coffee tea tea"` 和 `"coffee"` 都出现一次 coffee，余弦却分别是 `1/√5` 和 `1`。额外的 tea 会增加前一篇文档的范数。
 
 ## Python 实现
 
@@ -72,6 +74,11 @@ assert [index for index, _ in similarity_search("Tea + Coffee 99", corpus, 3)] =
 assert similarity_search("unknown", corpus, 6) == [
     (0, 0.0), (1, 0.0), (2, 0.0), (3, 0.0)
 ]
+coffee_matches = similarity_search("coffee", ["coffee tea tea", "coffee"])
+assert [index for index, _ in coffee_matches] == [1, 0]
+assert isclose(coffee_matches[1][1], 1 / sqrt(5))
+assert similarity_search("coffee", ["coffee", "coffee coffee"], 1) == [(0, 1.0)]
+assert similarity_search("coffee", []) == []
 ```
 
 ## 复杂度
@@ -88,6 +95,7 @@ assert similarity_search("unknown", corpus, 6) == [
 - **词袋的局限**。词袋只保留词频，调换词序会得到相同向量。`dog` 和 `dogs` 在本题中占不同的列。需要匹配短语时，可以加入相邻词对。
 - **稀疏向量**。用词到计数的字典保存非零项。预存文档的 L2 范数后，点积遍历较短的字典，查找共享词的权重。
 - **倒排索引**。给每个词保存包含它的文档及权重，查询时沿查询词的倒排表累加点积。若正分文档不足 `top_k`，按下标补入零分文档以保留原排序规则。
+- **连续查询**。把词表、稀疏文档向量和范数变成同一份索引，查询只构建自己的向量。若要加入新文档并重算 TF-IDF，词项的文档频次和索引权重应一起换版本。
 - **TF-IDF**。把词频乘以 `log((D+1)/(df+1))+1`，其中 `df` 是包含该词的文档数。这样常见词在向量中的相对权重会下降，打分仍可用余弦。
 
 上一题见 [01 · Kubernetes 服务过滤与依赖链](01-kubernetes-service-dependencies.md)。

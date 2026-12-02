@@ -11,6 +11,8 @@
 3. **最终卷积核**。用 `nn.Conv2d(64, num_classes, kernel_size=1)` 逐像素映射通道，保留 `388×388`。若误写成无 padding 的 `3×3`，输出会缩到 `386×386`。
 4. **类别数**。按题意设 `num_classes=2`，每个像素输出细胞与背景的两个 logits。`CrossEntropyLoss` 直接接收这两个 logits，类别索引标签为 `torch.long`，形状 `[N, H, W]`。若题目约定单通道二分类表述，`BCEWithLogitsLoss` 使用一个 logit 和同形状 `[N, 1, H, W]` 的浮点 0/1 标签。 [PyTorch CrossEntropyLoss](https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html) · [PyTorch BCEWithLogitsLoss](https://docs.pytorch.org/docs/stable/generated/torch.nn.BCEWithLogitsLoss.html)
 
+**再核对标签对齐。** 若原标注与输入图一样大，取与输出所覆盖的中央区域对齐的标签。原论文这个配置从 `572×572` 输出 `388×388`，因此每边裁 `(572−388)/2 = 92` 个像素。训练时保证图像与标签经过同样的空间变换，离散类别掩码用最近邻重采样。
+
 ## 尺寸追踪
 
 表中省略固定的批次维 `N=1`，用 `C×S²` 表示 `C×S×S`。逐块打印输入、上采样后、拼接后与输出的形状，在第一处偏差定位问题。
@@ -69,14 +71,19 @@ class DecoderBlock(nn.Module):
 
 decoder = torch.randn(1, 4, 196, 196)
 skip = torch.randn(1, 2, 568, 568)
-head = nn.Conv2d(2, 2, kernel_size=1)
+full_target = torch.zeros(1, 572, 572, dtype=torch.long)
+full_target[:, 250:350, 250:350] = 1
+target = full_target[:, 92:-92, 92:-92]
 
-with torch.no_grad():
-    for bilinear, concat_channels in ((False, 4), (True, 6)):
-        block = DecoderBlock(4, 2, bilinear=bilinear)
-        assert block.refine[0].in_channels == concat_channels
-        logits = head(block(decoder, skip))
-        assert logits.shape == (1, 2, 388, 388)
+for bilinear, concat_channels in ((False, 4), (True, 6)):
+    block = DecoderBlock(4, 2, bilinear=bilinear)
+    head = nn.Conv2d(2, 2, kernel_size=1)
+    assert block.refine[0].in_channels == concat_channels
+    logits = head(block(decoder, skip))
+    assert logits.shape == (1, 2, 388, 388)
+    loss = nn.CrossEntropyLoss()(logits, target)
+    loss.backward()
+    assert torch.isfinite(loss) and torch.isfinite(head.weight.grad).all()
 ```
 
 上一题见 [03 · 查询图像相似度搜索](03-query-image-similarity-search.md)。
