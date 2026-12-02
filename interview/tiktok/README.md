@@ -1,5 +1,7 @@
 # TikTok / ByteDance MLE 与 RS 面试备考
 
+[English](../en/tiktok/README.md)
+
 从其他公司的题型切换过来时，可先看统一的 [面试备考总览](../README.md)。
 
 ## 概览

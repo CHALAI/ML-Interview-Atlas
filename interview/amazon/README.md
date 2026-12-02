@@ -1,5 +1,7 @@
 # Amazon 面试备考
 
+[English](../en/amazon/README.md)
+
 ## 概览
 
 这组笔记面向 Applied Scientist、RS 和 MLE，另收录了少量 SDE 在线测评（OA）的练习。Amazon 的 Applied Scientist 官方指南把申请、技术电面和面试 loop 列为主要环节。指南描述技术电面通常为 60 分钟，依岗位可能安排一到两轮，loop 为四轮、每轮 55 分钟。考察内容包括解题与编码、知识深度与广度、技术分享，以及基于 Leadership Principles 的行为讨论。具体安排以岗位和邀请为准。 [Applied Scientist 官方备考指南](https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/applied-scientist)
