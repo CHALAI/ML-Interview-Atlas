@@ -2,6 +2,8 @@
 
 **MLE / RS · Hard**。材料将频次标为 Medium，最近记录为 2026-10-15，覆盖电面和现场编码。练习时先写缩放点积与 BCE，再把同一段注意力复用到多头和 decoder block。
 
+**题面。** 输入浮点张量 `Q[B,Tq,d_k]`、`K[B,Tk,d_k]`、`V[B,Tk,d_v]` 和可选的布尔掩码，输出 `[B,Tq,d_v]` 的加权值。多头版在 batch 和序列间多一个头轴。另给一组 `[B]` 的二分类 logits 和标签，求平均 BCE。
+
 ## 白板先讲清两个公式
 
 - **注意力。** 用 `Q @ Kᵀ / sqrt(d_k)` 得到每个 query 对所有 key 的分数，沿 key 轴做 softmax，再对 V 加权。若 Q、K 的分量近似独立、均值为 0、方差为 1，点积方差约为 `d_k`。除以 `sqrt(d_k)` 后分数尺度更稳定，softmax 较少在初始化时就饱和。多头拆分后 Q/K/V 是 `[B,H,T,d_k]`，分数是 `[B,H,T,T]`。[Attention Is All You Need](https://arxiv.org/abs/1706.03762)
@@ -16,7 +18,7 @@ import numpy as np
 
 
 def self_attention(q, k, v, mask=None):
-    # q, k, v 可为 [B,T,d]，也可为 [B,H,T,d]。
+    # q、k 的尾维相同，k、v 的序列长度相同。
     scores = (q @ np.swapaxes(k, -1, -2)) / np.sqrt(q.shape[-1])
     if mask is not None:
         scores = np.where(mask, scores, -np.inf)
@@ -76,6 +78,11 @@ changed = x.copy()
 changed[:, -1] += 10
 np.testing.assert_allclose(decoded[:, :-1], decoder_block(changed, *params, heads=2)[:, :-1])
 assert np.count_nonzero(self_attention(x, x, x, np.zeros((4, 4), dtype=bool))) == 0
+q = np.zeros((1, 1, 2))
+k = np.zeros((1, 2, 2))
+v = np.array([[[2.0], [8.0]]])
+np.testing.assert_allclose(self_attention(q, k, v), [[[5.0]]])
+np.testing.assert_allclose(self_attention(q, k, v, [[True, False]]), [[[2.0]]])
 assert np.isclose(binary_cross_entropy([0.0], [1]), np.log(2))
 assert binary_cross_entropy([-1000, 1000], [1, 0]) == 1000.0
 ```

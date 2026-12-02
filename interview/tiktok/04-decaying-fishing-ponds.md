@@ -53,8 +53,13 @@ assert max_fish([2, 1], 20) == 4      # 耗尽后剩余小时收益为零
 assert max_fish([0, 0], 5) == 0
 assert max_fish([7], 0) == 0
 assert max_fish([], 10) == 0
+for amounts in ([1, 3, 7], [4, 4, 4], [9, 0, 4, 1]):
+    for hours in range(sum(amounts) + 2):
+        assert max_fish(amounts, hours) == max_fish_heap(amounts, hours)
 ```
 
 设 `L = min(K, sum(M))`。堆需要 `O(N + L log(N+1))` 时间。排序后至多扫 `N` 层，每层常数次算术运算，总时间 `O(N log N)`，与 `K` 无关。两种实现都用 `O(N)` 额外空间。
+
+**阈值追问。** 收益至少为 `t ≥ 1` 的可选项有 `Σ max(M[i]−t+1, 0)` 个，随 `t` 单调减少。令 `L > 0`，可二分找到第 `L` 大收益所在阈值 `t`。先取所有严格大于 `t` 的项并按等差数列求和，再用收益为 `t` 的项补足。这样无需排序，时间为 `O(N log(1+max(M)))`。
 
 上一题见 [03 · 数组中的第 K 大元素](03-kth-largest-quickselect.md)。

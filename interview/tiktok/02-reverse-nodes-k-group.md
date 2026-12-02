@@ -2,7 +2,7 @@
 
 **MLE / SWE · Hard**。材料记录频次为 Medium，最近一次为 2026-08-06，出现在电面和现场编码。
 
-给定单链表的头节点和正整数 `k`。开写前确认是反转各组内部，还是反转组的排列顺序，以及最后不足 `k` 个节点的组如何处理。下面用 `1 → 2 → 3 → 4 → 5`、`k=3` 区分三种约定。
+给定无环单链表的头节点和正整数 `k`，原地改写 `next` 并返回新头。节点值可以重复。开写前确认是反转各组内部，还是反转组的排列顺序，以及最后不足 `k` 个节点的组如何处理。下面用 `1 → 2 → 3 → 4 → 5`、`k=3` 区分三种约定。
 
 | 版本 | 结果 |
 | --- | --- |
@@ -96,6 +96,12 @@ assert to_list(reverse_group_order(from_list(values), 1)) == values[::-1]
 assert to_list(reverse_group_order(from_list(values), 8)) == values
 assert reverseKGroup(None, 3) is None
 assert reverse_group_order(None, 3) is None
+
+# 值相同也检查节点身份和链接。
+first, second = ListNode(4), ListNode(4)
+first.next = second
+assert reverseKGroup(first, 2) is second
+assert second.next is first and first.next is None
 ```
 
 组内反转的关键是改指针前保留原组头和下一组头。令反转的前驱从下一组头开始，可以让原组头在变成组尾时直接接回去。只反转组顺序时，先保存下一组头，再把当前整组接到已处理部分的前面。两个算法都重用原节点，时间 `O(n)`，额外空间 `O(1)`。测试辅助函数里的集合用来防止有环时断言卡住。

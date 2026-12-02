@@ -2,6 +2,8 @@
 
 **MLE / SWE · Hard**。材料记录频次为 Low，日期为 2026-10-20，出现在电面和现场编码。
 
+**题面。** 设计支持栈顶、最小值和最大值查询的栈，再设计支持任意顺序插入的中位数流。下面的追问允许按插入编号删除。空结构读取抛出 `IndexError`，移除未登记编号时抛出 `KeyError`。
+
 ## 最小栈和最大栈
 
 栈里的每条记录存 `(值, 到此为止的最小值, 到此为止的最大值)`。入栈只与旧栈顶的极值比较，出栈后前一个记录的极值自动恢复。两种接口可以共用一个实现，`push` 均摊 `O(1)`，其余各为 `O(1)`。
@@ -117,6 +119,12 @@ finder.remove(tickets[1])
 assert finder.findMedian() == 6.5
 finder.remove(tickets[2])
 assert finder.findMedian() == 5
+for ticket in (tickets[0], tickets[4]):
+    finder.remove(ticket)
+assert finder.findMedian() == 2  # 第一次删除的 2 与这个 2 是不同编号。
+finder.remove(tickets[3])
+assert finder.addNum(9) > tickets[-1]
+assert finder.findMedian() == 9
 ```
 
 ## 追问速记

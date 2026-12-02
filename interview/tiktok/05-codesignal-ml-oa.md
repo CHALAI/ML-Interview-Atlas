@@ -2,6 +2,8 @@
 
 **MLE / RS · Hard · OA**。材料标为 2026-01-04 的单次报告，ByteDance RS 实习测评为 70 分钟、10 题。模拟时可给六道概念题 24 分钟，纸算和数组题各 8 分钟，Bagging 和 K-Means 各 12 分钟，最后留 6 分钟检查。
 
+以下四个算例和接口用于自测，拿到实际模板后先看输入形状、返回类型和同分规则。
+
 ## Q1–Q6 · 概念速查
 
 | 题目 | 拿到选项先查什么 |
@@ -68,8 +70,11 @@ def fit_bagging(X, y, count, make_model, rand_index):
 def predict_bagging(models, X):
     if not models:
         raise ValueError("at least one fitted model is required")
+    predictions = [model.predict(X) for model in models]
+    if any(len(labels) != len(X) for labels in predictions):
+        raise ValueError("expected one prediction per input row")
     result = []
-    for votes in zip(*(model.predict(X) for model in models)):
+    for votes in zip(*predictions):
         counts = {}
         for label in votes:
             counts[label] = counts.get(label, 0) + 1
@@ -101,6 +106,8 @@ def kmeans_labels(X, k, initial_centroids, iterations):
     if k <= 0 or len(centers) != k or iterations < 0:
         raise ValueError("invalid centers or iteration count")
     width = len(centers[0])
+    if width == 0 or any(len(c) != width for c in centers) or any(len(row) != width for row in X):
+        raise ValueError("expected a common positive feature dimension")
 
     def closest(row):
         return min(range(k), key=lambda j: sum((x - c) ** 2 for x, c in zip(row, centers[j])))
@@ -125,6 +132,12 @@ points = [[0], [2], [8], [10]]
 assert kmeans_labels(points, 2, [[8], [10]], 0) == [0, 0, 0, 1]
 assert kmeans_labels(points, 2, [[8], [10]], 1) == [0, 0, 1, 1]
 assert kmeans_labels([[2], [2]], 2, [[2], [99]], 3) == [0, 0]
+try:
+    kmeans_labels([[2, 9]], 1, [[2]], 0)
+except ValueError:
+    pass
+else:
+    raise AssertionError("ragged feature dimensions must be rejected")
 ```
 
 上一题见 [04 · 递减收益鱼塘的最大渔获](04-decaying-fishing-ponds.md)。
