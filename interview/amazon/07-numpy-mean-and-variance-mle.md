@@ -30,6 +30,9 @@ np.testing.assert_allclose(mean_variance([7]), (7, 0))
 mean, variance = mean_variance([[1, 3], [2, 6]], axis=-1)
 np.testing.assert_allclose(mean, [2, 4])
 np.testing.assert_allclose(variance, [1, 4])
+np.testing.assert_allclose(
+    mean_variance([10**12 + 1, 10**12 + 2, 10**12 + 3]), (10**12 + 2, 2 / 3)
+)
 
 for values, ddof in (([], 0), ([7], 1)):
     with np.testing.assert_raises(ValueError):
@@ -47,5 +50,7 @@ for values, ddof in (([], 0), ([7], 1)):
 - 无偏估计的分母来自另一个目标。用样本均值中心化后，离差平方和的期望为 `(N−1)v`，所以当 `N > 1` 时除以 `N−1` 才使估计量的期望等于 `v`。
 
 若所有观测相同，平方离差为 0。数值函数可以返回零方差。在只允许 `v > 0` 的高斯模型里，取 `μ = x̄` 时对数似然随 `v → 0⁺` 无界增大，因此没有合法的极大似然方差。
+
+**追问 · 怎样汇总两批数据？** 对非空批次分别保存人数 `n`、均值 `μ` 和离差平方和 `M2`。设两批均值差为 `δ = μ₂ − μ₁`，合并后的 `M2 = M2₁ + M2₂ + δ²·n₁n₂/(n₁+n₂)`。最后用总人数扣掉 `ddof` 作分母。两批各自方差都为零时，只要均值不同，合并方差仍为正。用 `[0, 0]` 和 `[2, 2]` 自测，合并总体方差为 1。
 
 上一题见 [06 · 广告近期点击计数](06-recent-ad-click-counter.md)。

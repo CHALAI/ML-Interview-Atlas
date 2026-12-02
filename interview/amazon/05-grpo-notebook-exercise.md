@@ -52,8 +52,13 @@ shifted_groups = group_advantages([[0, 1], [10, 11]])
 np.testing.assert_allclose(shifted_groups[0], shifted_groups[1])
 np.testing.assert_array_equal(group_advantages([[1.1, 1.1, 1.1]]), [[0, 0, 0]])
 np.testing.assert_array_equal(group_advantages([[5], [9]]), [[0], [0]])
+
+answer_mask = np.array([[[True, True, False], [True, False, False]]])
+answer_advantage = group_advantages([[1, 0]])
+token_advantage = np.where(answer_mask, answer_advantage[..., None], 0.0)
+np.testing.assert_allclose(token_advantage, [[[1, 1, 0], [-1, 0, 0]]])
 ```
 
-**追问 · 怎样把过程奖励分配到 token？** 上面的过程分先汇总到整条回答。若要求对不同 token 做信用分配，可在每个步骤末尾给分。DeepSeekMath 的过程监督版本把同一 prompt 下各回答的有效步骤分数放在一起标准化，再把当前位置及之后的步骤分数相加，作为该 token 的优势。实现时可以先把分数写到对应步骤末尾的 token 位置，再做反向累加。这个练习计算的优势可供策略损失使用，完整训练还要处理采样策略的概率比和裁剪，以及题设指定的 KL 项。 [DeepSeekMath §4.1.2–4.1.3](https://arxiv.org/html/2402.03300#S4.SS1.SSS2)
+**追问 · 怎样把过程奖励分配到 token？** 上面的过程分先汇总到整条回答。若要求对不同 token 做信用分配，可在每个步骤末尾给分。DeepSeekMath 的过程监督版本把同一 prompt 下各回答的有效步骤分数放在一起标准化，再把当前位置及之后的步骤分数相加，作为该 token 的优势。实现时可以先把分数写到对应步骤末尾的 token 位置，再做反向累加。实际损失只归约模型生成的有效位置，prompt 和 padding 都排除在分母之外。采样策略的概率比、裁剪及参考 KL 见算法对照。 [DeepSeekMath §4.1.2–4.1.3](https://arxiv.org/html/2402.03300#S4.SS1.SSS2) · [27 · PPO、GRPO 与 GSPO](27-rlhf-ppo-grpo-gspo.md)
 
 上一题见 [04 · 多头注意力、KV Cache 与 GQA](04-multi-head-attention-kv-cache.md)。

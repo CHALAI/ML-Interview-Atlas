@@ -6,9 +6,10 @@
 
 练习约定每条记录为 `(员工 ID, 经理 ID, 工资)`，工资用整数单位。经理 ID 为 `None` 的员工是根，可以有多个根。第一问只比较有直属下属的经理，平均数并列时取 ID 字典序最小者，没有候选返回 `None`。第二问算所有层级的下属，排除经理本人。没有下属返回 `None`，未知员工 ID 抛出 `KeyError`。
 
-第一问对每位经理的直属下属求和并计数。第二问后序遍历组织树，每个节点向上返回自身和所有下属的工资总额及人数，最终扣除经理本人的工资和一个名额。合并不同分支时累加总额与人数，最后做一次除法。
+第一问对每位经理的直属下属求和并计数。第二问从叶子往上处理，每个节点等所有直属下属的汇总到齐后，再将本分支的工资总额和人数交给它的经理。查询时扣除经理本人的工资和一个名额，最后做一次除法。
 
 ```python
+from collections import deque
 from fractions import Fraction
 
 
@@ -19,43 +20,45 @@ def salary_summary(records: list[tuple[str, str | None, int]]):
             raise ValueError(f"duplicate employee: {employee}")
         salary[employee] = pay
 
-    reports = {}
-    for employee, manager, _ in records:
+    manager_of = {}
+    remaining = dict.fromkeys(salary, 0)
+    direct_pay = dict.fromkeys(salary, 0)
+    for employee, manager, pay in records:
         if manager is None:
             continue
         if manager not in salary:
             raise ValueError(f"unknown manager: {manager}")
-        reports.setdefault(manager, []).append(employee)
+        manager_of[employee] = manager
+        remaining[manager] += 1
+        direct_pay[manager] += pay
 
-    def direct_rank(manager):
-        children = reports[manager]
-        direct_total = sum(salary[child] for child in children)
-        return -Fraction(direct_total, len(children)), manager
+    best_manager = min(
+        (manager for manager, count in remaining.items() if count),
+        key=lambda manager: (-Fraction(direct_pay[manager], remaining[manager]), manager),
+        default=None,
+    )
 
-    best_manager = min(reports, key=direct_rank, default=None)
+    totals = dict(salary)
+    counts = dict.fromkeys(salary, 1)
+    ready = deque(employee for employee, count in remaining.items() if count == 0)
+    processed = 0
+    while ready:
+        employee = ready.popleft()
+        processed += 1
+        manager = manager_of.get(employee)
+        if manager is not None:
+            totals[manager] += totals[employee]
+            counts[manager] += counts[employee]
+            remaining[manager] -= 1
+            if remaining[manager] == 0:
+                ready.append(manager)
 
-    visiting = set()
-    totals = {}
-
-    def subtree(employee):
-        if employee in totals:
-            return totals[employee]
-        if employee in visiting:
-            raise ValueError(f"reporting cycle at: {employee}")
-        visiting.add(employee)
-        total, count = salary[employee], 1
-        for child in reports.get(employee, ()):
-            child_total, child_count = subtree(child)
-            total += child_total
-            count += child_count
-        visiting.remove(employee)
-        totals[employee] = (total, count)
-        return totals[employee]
-
-    descendants = {}
-    for employee in salary:
-        total, count = subtree(employee)
-        descendants[employee] = total - salary[employee], count - 1
+    if processed != len(salary):
+        raise ValueError("reporting cycle")
+    descendants = {
+        employee: (totals[employee] - pay, counts[employee] - 1)
+        for employee, pay in salary.items()
+    }
     return best_manager, descendants
 
 
@@ -78,10 +81,17 @@ assert average_for(descendants, "G") is None
 tied = [("B", None, 10), ("A", None, 10), ("x", "B", 7), ("y", "A", 7)]
 assert salary_summary(tied)[0] == "A"
 assert salary_summary([("A", None, 100)])[0] is None
+
+try:
+    salary_summary([("A", "B", 10), ("B", "A", 20), ("C", None, 30)])
+except ValueError:
+    pass
+else:
+    raise AssertionError("a disconnected reporting cycle still invalidates the input")
 ```
 
 在这个例子里，B 分支的均值是 62.5，C 分支是 80。把两个均值各占一半会得到 71.25，按实际人数加权才得到 66。
 
-`Fraction` 让第一问用精确分数比较。遍历从所有员工的记录发起，能识别没有根的环，自我汇报也是环。用缓存保证每个节点及汇报关系只汇总一次，通常按固定宽度工资计为 `O(N)` 时间和空间，预处理后查询平均值为 `O(1)`。很深的汇报链可用显式栈做后序遍历，避免 Python 递归深度限制。
+`Fraction` 让第一问用精确分数比较。叶子队列会处理森林中的每个无环节点。处理数少于员工数时，图中存在环，包括与正常组织树断开的环或自我汇报。每个节点及汇报关系只汇总一次，通常按固定宽度工资计为 `O(N)` 时间和空间，预处理后查询平均值为 `O(1)`。队列也能处理超过 Python 递归深度限制的汇报链。 [01 · 服务下线与拓扑排序](01-service-shutdown-topological-sort.md)
 
 上一题见 [09 · 手写 Sigmoid、Softmax 与 Attention](09-handwrite-sigmoid-softmax-attention.md)。

@@ -51,6 +51,13 @@ assert clicks.count("A", 60) == 3  # 右边界计入。
 assert clicks.count("A", 61) == 1
 assert clicks.count("missing", 61) == 0
 assert clicks.count("B", 10_000) == 0
+try:
+    clicks.add("B", 9_999)
+except ValueError:
+    pass
+else:
+    raise AssertionError("the ordered implementation must reject late events")
+assert clicks.count("B", 10_000) == 0
 ```
 
 一次操作若清除 `e` 条记录，期望用时 `O(e + 1)`。每条点击只入队和出队各一次，每个操作的期望摊还时间是 `O(1)`。若当前保留 `A` 条事件，队列和计数表总空间为 `O(A)`。
@@ -75,5 +82,7 @@ assert count_in_window(times_by_ad["A"], now=60, window_seconds=60) == 4
 ```
 
 单次查询为 `O(log n_ad)`，`n_ad` 是该广告保留的点击数。短窗口查询后可能紧接着查长窗口。若查询的 `now` 非递减，可以约定最大回看长度并按它统一回收历史。若允许迟到，先明确何时接受、丢弃或修正已返回的计数，再决定用有序插入还是按事件时间缓冲。直接把迟到的事件追加到 FIFO 尾端会破坏队首过期的前提。
+
+**重试语义。** 基础题把每次 `add` 看成一条独立点击，同一广告同一秒的两次点击都会计数。若消息系统会重放，事件中应另带 `event_id`，按允许重放的时限保留去重状态。用广告 ID 和秒级时间戳去重会吞掉同一秒的真实点击。
 
 上一题见 [05 · GRPO Notebook 练习](05-grpo-notebook-exercise.md)。

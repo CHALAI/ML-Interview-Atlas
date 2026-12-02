@@ -172,9 +172,29 @@ assert schema.validate({"title": None, "values": []}) == [
 assert schema.validate([]) == [("", "expected object")]
 assert compile_schema({"type": "object"}).validate({"extra": 2}) == []
 assert compile_schema({"type": "number"}).validate(float("inf"))
+
+nested = compile_schema({
+    "type": "object",
+    "properties": {
+        "items": {
+            "type": "array",
+            "items": {"type": ["integer", "null"]},
+            "maxItems": 1,
+        },
+    },
+    "required": ["items"],
+})
+assert nested.validate({"items": [None]}) == []
+assert nested.validate({}) == [("/items", "required property missing")]
+assert nested.validate({"items": [None, 1.5]}) == [
+    ("/items", "too many items"),
+    ("/items/1", "expected integer"),
+]
 ```
 
 各层只遍历当前要检查的字段或元素，另计检查必填键和构造路径字符串的开销。校验的调用栈与嵌套深度成正比，深层数据可以改用显式栈。练习编译器会拒绝未知关键字，数组长度约束使用 Python 整数。
+
+上面的嵌套例同时触发容器和元素错误。若接口只要最早一条错误，可以把遍历改成逐个产出错误，让调用方取首项。先确认顺序是否写入接口约定，再决定要不要对对象键排序。
 
 **追问 `$ref`。** 预先登记 Schema，遇到引用时，根据所在位置的 base URI（含上层 `$id` 的影响）解析目标 URI，再按片段定位子 Schema，延迟构造并缓存节点。递归校验要追踪当前栈上的 `(目标 Schema, 数据路径)`，防止引用链在同一个数据位置反复兜圈。递归到孩子时路径发生变化，可以继续校验。 [Draft-07 Core §8](https://json-schema.org/draft-07/draft-handrews-json-schema-01#rfc.section.8)
 

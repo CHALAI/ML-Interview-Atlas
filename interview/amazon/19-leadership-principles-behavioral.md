@@ -1,6 +1,6 @@
 # Amazon 面试备考 · 19 Leadership Principles 行为题
 
-**全岗位 · 电面、现场、终轮**。材料最近记录日期为 2026-10-03。Amazon 的 Applied Scientist 备考指南建议用 STAR 讲具体经历，并在适用时附上数据。科研故事也可以从一次判断、实验、协作或上线结果展开。 [Amazon · Applied Scientist Interview Prep](https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/applied-scientist)
+**行为面准备 · 电面、现场、终轮**。材料最近记录日期为 2026-10-03。Amazon 的 Applied Scientist 备考指南建议用 STAR 讲具体经历，并在适用时附上数据。科研故事也可以从一次判断、实验、协作或上线结果展开。 [Amazon · Applied Scientist Interview Prep](https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/applied-scientist)
 
 ## 16 条原则的故事矩阵
 
@@ -32,5 +32,7 @@
 - **分歧与限时决策。** 先交代双方同意的目标、你检验了什么、还有哪些信息缺失。补上谁最终拍板，你在决定之后做了什么来降低已提出的风险，以及什么信号会让你重新提出异议。
 - **故障与反馈。** 按发现、止损、定位、修复、复发检查的顺序讲线上故障，准备好每个时间点的证据。讲困难反馈时，说明你先听到了什么、改了哪个具体行为、从哪里看到变化。
 - **RS / MLE 追问。** 从自己主导的一项实验或上线改动出发，准备拆开讲清数据切分、基线与消融、失败分群和上线护栏。提前区分论文或离线评估中的提升、真实用户的变化和自己具体贡献。
+
+**用两道追问检查故事。** 同一次实验失利，用 Dive Deep 时应说出哪条观测区分了两个原因。用 Ownership 时应说明你接手了什么、怎样约定复测和后续负责人。若两种讲法最后只剩「团队把问题解决了」，回到你实际修改的实验配置、代码或交接记录，找一条你能展开的证据。
 
 上一题见 [18 · GenAI 使用与失败复盘](18-genai-usage-behavioral.md)。

@@ -15,6 +15,8 @@ def min_padded_batches(lengths: list[int], groups: int) -> tuple[int, list[list[
         return 0, []
     if not 1 <= groups <= n:
         raise ValueError("each batch must be nonempty")
+    if any(length <= 0 for length in lengths):
+        raise ValueError("document lengths must be positive")
 
     ordered = sorted(lengths)
     unreachable = n * ordered[-1] + 1
@@ -45,9 +47,12 @@ assert min_padded_batches([7, 3, 1, 4], 2) == (19, [[1, 3, 4], [7]])
 assert min_padded_batches([1, 3, 4, 7], 1) == (28, [[1, 3, 4, 7]])
 assert min_padded_batches([4, 1, 4], 3) == (9, [[1], [4], [4]])
 assert min_padded_batches([], 0) == (0, [])
+assert min_padded_batches([2, 2, 2], 2) == (6, [[2], [2, 2]])
 ```
 
 输入为正整数长度，所以任意可行方案的成本至多为 `K * max(L)`，上面的哨兵值始终大于可行成本。排序耗时 `O(K log K)`，DP 耗时 `O(GK²)`，回溯和输出用 `O(K)`。保留切点需要 `O(GK)` 空间，只求成本时可把 DP 滚动到 `O(K)` 空间。样例的最优成本是 19，实际 padding 为 `19 - (1 + 3 + 4 + 7) = 4`。
+
+如果题目要求返回原文档 ID，先对 `(长度, 原下标)` 排序，再用相同切点切下标数组。上面的代码在成本并列时保留最靠左的最后一刀，等长文档也都恰好出现一次。
 
 ## 追问 · 转移还能更快吗？
 

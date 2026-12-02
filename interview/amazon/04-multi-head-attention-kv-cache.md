@@ -68,6 +68,12 @@ for chunks in ((1,) * 6, (2, 1, 3)):
     np.testing.assert_allclose(np.concatenate(outputs, axis=1), full, atol=1e-12)
     np.testing.assert_allclose(cache, full_cache, atol=1e-12)
 
+# 因果自测。修改下标 3 起的输入后，前三个位置保持一致。
+changed = x.copy()
+changed[:, 3:] += 10
+changed_result, _ = cached_attention(changed, wq, wk, wv, wo, 4, 2)
+np.testing.assert_allclose(changed_result[:, :3], full[:, :3], atol=1e-12)
+
 # 将每个 KV 投影头复制两份，得到逐头写法的参照。
 wk_repeat = wk.reshape(8, 2, 2).repeat(2, axis=1).reshape(8, 8)
 wv_repeat = wv.reshape(8, 2, 2).repeat(2, axis=1).reshape(8, 8)
@@ -82,7 +88,7 @@ else:
     raise AssertionError("incompatible heads should be rejected")
 ```
 
-**Padding 追问。** 为缓存里的 key 保留有效位掩码，跟位置掩码一起广播到分数上，批内缓存长度不等时用各样本自己的位置。全遮挡行可约定输出零：减去行最大值时用 0 代替该行的 `-inf`，并用 1 代替 softmax 的零分母。这样可以避免 NaN。上面的无 padding 版本每行总能看到自身。
+**Padding 追问。** 为缓存里的 key 保留有效位掩码。例如批次为 2、缓存中共 5 个槽位时，`[2, 5]` 的 key 掩码要扩成 `[2, 1, 1, 1, 5]`，再同实际位置掩码组合。批内有效长度不等时，用各样本自己的位置编号。全遮挡行可约定输出零，减去行最大值时用 0 代替该行的 `-inf`，并用 1 代替 softmax 的零分母。示例的无 padding 版本每行总能看到自身。
 
 **成本。** 设 `T=P+L`。缓存每层存 `2·B·Hkv·T·d` 个标量。单 token 解码的注意力计算为 `O(B·Hq·T·d)`，完整 prefill 为 `O(B·Hq·T²·d)`，两者都另计投影和缓存复制。示例中的 `concatenate` 每次会复制历史缓存。实际服务可预分配缓冲区或按块管理，写入新 K/V 时复用已有缓存。
 

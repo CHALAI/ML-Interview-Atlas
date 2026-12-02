@@ -44,9 +44,16 @@ with torch.no_grad():
     same = torch.ones_like(q)
     torch.testing.assert_close(info_nce(same, same), q.new_tensor(log(4)))
     torch.testing.assert_close(info_nce(q[:1], k[:1]), q.new_tensor(0.0))
+
+    basis = torch.eye(3)
+    together = info_nce(basis[[2, 0, 1]], basis[[2, 0, 1]], tau=0.5)
+    aligned = info_nce(basis, basis, tau=0.5)
+    keys_shifted = info_nce(basis, basis.roll(1, dims=0), tau=0.5)
+    torch.testing.assert_close(together, aligned)
+    torch.testing.assert_close(keys_shifted - aligned, basis.new_tensor(2.0))
 ```
 
-矩阵乘法用 `O(B²D)` 时间和 `O(B²)` logits 空间。共同右乘正交矩阵保持内积和范数，因此 loss 不变。每个候选等分概率时 loss 等于 `log B`，可用全同向量构造，随机初始化的 logits 会有波动。只有一个配对时没有负例，loss 恒为 0。
+矩阵乘法用 `O(B²D)` 时间和 `O(B²)` logits 空间。共同右乘正交矩阵保持内积和范数，因此 loss 不变。两批用同一顺序打乱时正例仍在对角线。只打乱其中一批，正例标签要随映射一起更新。若在多卡先收集全部 key，再按本地 query 计算交叉熵，正例下标要加上当前卡之前的 key 数。每个候选等分概率时 loss 等于 `log B`，可用全同向量构造，随机初始化的 logits 会有波动。只有一个配对时没有负例，loss 恒为 0。
 
 ## 三个常见追问
 

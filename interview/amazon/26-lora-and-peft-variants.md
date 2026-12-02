@@ -1,6 +1,6 @@
 # Amazon 面试备考 · 26 LoRA 与 PEFT 变体
 
-**RS / MLE · Medium · 电面、项目深挖**。材料为 2026-03-29 的一则记录。讲 LoRA 时先写清矩阵形状和训练哪些参数，再选一个任务解释 rank、目标层和显存之间的取舍。
+**技术口试与实现练习 · RS / MLE · Medium**。一则记录（2026-03-29）提到 LoRA 和 PEFT。下面的 PyTorch 练习从冻结的线性层出发加入 LoRA，验证参数、梯度与合并输出，再讨论 rank、目标层和显存之间的取舍。
 
 ## 白板推导和 PyTorch 实现
 
@@ -69,6 +69,24 @@ torch.testing.assert_close(adapter(x), F.linear(x, merged_weight, adapter.base.b
 | IA³ | 用可学习向量逐通道缩放 K、V 与 FFN 的中间激活 | 可训练参数随通道数增长，留出集用来检验缩放形式是否够用。 [论文](https://arxiv.org/abs/2205.05638) |
 
 **DoRA 怎么写？** 按 PyTorch 线性层的权重布局，令第 `i` 行 `uᵢ = (W₀ + ΔW)[i,:]`，有效行是 `mᵢ·uᵢ/‖uᵢ‖₂`。`mᵢ` 初始化为原行范数并参与训练。论文实现把分母的范数从梯度图分离，前向仍按当前 `uᵢ` 重算。 [DoRA §4.3](https://arxiv.org/html/2402.09353#S4.SS3)
+
+```python
+def dora_weight(w0, update, magnitude):
+    direction = w0 + update
+    norm = direction.norm(dim=1, keepdim=True).detach()
+    return magnitude * direction / norm.clamp_min(torch.finfo(w0.dtype).tiny)
+
+
+# 接在上面的 PyTorch 练习之后运行。
+w0 = adapter.base.weight
+magnitude = nn.Parameter(w0.norm(dim=1, keepdim=True))
+torch.testing.assert_close(dora_weight(w0, torch.zeros_like(w0), magnitude), w0)
+update = adapter.scale * (adapter.b @ adapter.a)
+weight = dora_weight(w0, update, magnitude)
+torch.testing.assert_close(weight.norm(dim=1, keepdim=True), magnitude)
+```
+
+这段 DoRA 练习显式构造有效矩阵，适合检查行范数和初始化。做真实训练的显存对比时，应测实际算子实现以及较长序列的激活开销。
 
 **部署与 PPO。** 多租户可共用一个基座，按请求携带适配器 ID 并隔离运行。串行选择可用 `set_adapter`，支持的 LoRA 配置可用 `adapter_names` 混合推理，先核对变体和部署引擎。`add_weighted_adapter` 会生成组合适配器，`cat` 的新 rank 是各 rank 之和。稳定单版本可用 `merge_and_unload` 得到独立模型，量化配置先检查支持范围和合并前后精度。若用 PPO 更新 LoRA policy，policy 的适配器参与训练，基座和 reference 冻结。采样的旧 policy 也要绑定版本。 [PEFT · LoRA 前向源码](https://github.com/huggingface/peft/blob/main/src/peft/tuners/lora/layer.py) · [PEFT · 组合适配器源码](https://github.com/huggingface/peft/blob/main/src/peft/tuners/lora/model.py) · [PEFT · 合并与卸载](https://huggingface.co/docs/peft/main/conceptual_guides/lora)
 

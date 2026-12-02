@@ -6,7 +6,7 @@
 
 - **Sigmoid** 逐元素计算。对 `x ≥ 0` 用 `1 / (1 + exp(-x))`，对 `x < 0` 用 `exp(x) / (1 + exp(x))`。两支共用 `exp(-abs(x))`，指数的输入永远不大于 0。
 - **Softmax** 沿指定轴归一化。每行先减最大值，所有概率保持不变，同时最大的指数项变成 1。练习允许用 `-inf` 表示遮挡，其余 logits 为有限值。一行全部遮挡时约定输出全零。
-- **Attention** 的输入是浮点张量 `Q[B,Lq,d_k]`、`K[B,Lk,d_k]`、`V[B,Lk,d_v]`。乘出分数 `[B,Lq,Lk]`，除以 `sqrt(d_k)`。softmax 沿最后一个轴，得到每个 query 对各个 key 的权重，再乘 V 得到 `[B,Lq,d_v]`。遮罩在 softmax 之前作用，`True` 表示该 key 可见。
+- **Attention** 的输入是有限浮点张量 `Q[B,Lq,d_k]`、`K[B,Lk,d_k]`、`V[B,Lk,d_v]`。乘出分数 `[B,Lq,Lk]`，除以 `sqrt(d_k)`。softmax 沿最后一个轴，得到每个 query 对各个 key 的权重，再乘 V 得到 `[B,Lq,d_v]`。遮罩在 softmax 之前作用，`True` 表示该 key 可见。按样本不同的 key 掩码要从 `[B,Lk]` 扩成 `[B,1,Lk]`，再广播到 query 轴。
 
 ```python
 import numpy as np
@@ -23,7 +23,10 @@ def softmax(logits, axis=-1):
     peak = logits.max(axis=axis, keepdims=True)
     # 全遮挡行减 0，避免计算 -inf - (-inf)。
     peak = np.where(np.isneginf(peak), 0.0, peak)
-    weights = np.exp(logits - peak)
+    # 极端有限值减去最大值时，差值可能溢出为 -inf，对应权重 0。
+    with np.errstate(over="ignore"):
+        shifted = logits - peak
+    weights = np.exp(shifted)
     totals = weights.sum(axis=axis, keepdims=True)
     return np.divide(weights, totals, out=np.zeros_like(weights), where=totals > 0)
 
@@ -40,12 +43,21 @@ with np.errstate(over="raise", invalid="raise", divide="raise"):
     logits = np.array([[1_000, 1_000], [-1_001, -1_000]])
     np.testing.assert_allclose(softmax(logits).sum(axis=-1), [1, 1])
     np.testing.assert_allclose(softmax(logits), softmax(logits + 9_000))
+    np.testing.assert_array_equal(softmax([-1.7e308, 1.7e308]), [0.0, 1.0])
 
     q = np.array([[[1.0, 0.0], [0.0, 1.0]]])
     k = np.array([[[1.0, 0.0], [0.0, 1.0], [1.0, 1.0]]])
     v = np.array([[[2.0], [100.0], [200.0]]])
     visible = np.array([[True, False, False], [False, False, False]])
     np.testing.assert_array_equal(attention(q, k, v, visible), [[[2.0], [0.0]]])
+
+    batch_q, batch_k = np.zeros((2, 2, 1)), np.zeros((2, 3, 1))
+    batch_v = np.arange(6, dtype=float).reshape(2, 3, 1)
+    valid_keys = np.array([[True, True, False], [False, False, True]])
+    np.testing.assert_allclose(
+        attention(batch_q, batch_k, batch_v, valid_keys[:, None, :]),
+        [[[0.5], [0.5]], [[5.0], [5.0]]],
+    )
 ```
 
 **为什么除以 `sqrt(d_k)`？** 若 Q、K 的分量独立且均值为 0、方差为 1，点积的方差随 `d_k` 增长。按标准差缩放可让分数在维度变大时保持合适的量级，减少 softmax 过早饱和。面试自测可先和 SciPy 的 `expit`、`softmax` 对照，再用不同的 `Lq` 和 `Lk` 检查注意力的乘法方向。

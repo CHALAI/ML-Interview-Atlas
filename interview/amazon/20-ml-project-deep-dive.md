@@ -1,6 +1,6 @@
 # Amazon 面试备考 · 20 Applied Scientist / MLE 项目深挖
 
-**RS / MLE · 电面、现场深挖、研究面**。材料的一则记录日期为 2026-09-16。准备一个能从问题讲到实验或上线结果的项目，也准备一句博士研究方向。Amazon 的 Applied Scientist 备考指南列出了知识深度与广度、技术分享和行为面等考察内容。 [Amazon · Applied Scientist Interview Prep](https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/applied-scientist)
+**项目深挖准备 · RS / MLE · 电面、现场深挖、研究面**。材料的一则记录日期为 2026-09-16。准备一个能从问题讲到实验或上线结果的项目，也准备一句博士研究方向。Amazon 的 Applied Scientist 备考指南列出了知识深度与广度、技术分享和行为面等考察内容。 [Amazon · Applied Scientist Interview Prep](https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/applied-scientist)
 
 ## 一页项目提纲
 
@@ -25,5 +25,7 @@
 ## 用一个失败案例练追问
 
 按「观察 → 两个解释 → 能区分它们的检查 → 修复验证」讲。以最终搜索结果的 top-k 命中率下降为练习，候选召回不足和精排移走正确结果都可能造成同一个症状。有候选日志或可回放的索引时，先用固定查询集检查目标是否进候选，再查正确候选在精排后掉到了哪一位。自己的项目也沿用这个顺序，准备当时用过的样本、日志和验证结果。
+
+**核对结论强度。** 写下你准备说的一句影响或结论，旁边标出证据出处、对照条件和适用范围。比如「新表征提高检索准确率」至少要讲清查询集、候选集和 Recall@k 的口径。如果当时同时换了训练语料和模型，就报告组合改动的结果，并用只换其中一项的消融作为下一步。若有人问「你的工作环节在哪」，指回你亲自设计、实现或验收的那一步。
 
 **排练。** 用 20 分钟填一页提纲，录一遍三分钟讲稿。再留 15 分钟，只追问两个点。「你的比较改变了哪些变量？」和「哪项证据能让你推翻现在的判断？」把每个回答都压成一句结论加一条证据。准备 Dive Deep 或 Deliver Results 追问时，也可用同一项目里另一个真实决定练习 STAR。 [19 · Leadership Principles 行为题](19-leadership-principles-behavioral.md)

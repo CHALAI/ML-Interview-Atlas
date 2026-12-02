@@ -1,6 +1,6 @@
 # Amazon 面试备考 · 27 RLHF 中的 PPO、GRPO 与 GSPO
 
-**RS / MLE · Hard · 现场深挖、研究面**。材料为 2026-03-29 的单次记录。白板上先说明奖励给谁，再决定优势和概率比按 token 还是按整条回答算。
+**技术口试与白板练习 · RS / MLE · Hard**。一则记录（2026-03-29）提到 PPO、GRPO 和 GSPO。练习先说明奖励给谁，再用同一批 log-ratio 手算不同裁剪粒度下的目标值。
 
 ## 白板推导
 
@@ -23,6 +23,10 @@ def clipped_term(ratio, advantage, epsilon):
 
 
 def policy_terms(log_ratio, advantage, valid, epsilon=0.2):
+    if log_ratio.ndim != 2 or len(log_ratio) == 0 or valid.shape != log_ratio.shape:
+        raise ValueError("expected aligned, nonempty (responses, tokens) arrays")
+    if advantage.shape != log_ratio.shape[:1]:
+        raise ValueError("expected one advantage per response")
     lengths = valid.sum(axis=1)
     if np.any(lengths == 0):
         raise ValueError("each response needs at least one valid token")
@@ -39,11 +43,17 @@ valid = ~np.isnan(ratios)
 np.testing.assert_allclose(
     policy_terms(np.log(ratios), np.array([1.0, -1.0]), valid), [0.10, 0.20]
 )
+# 每条回答只有一个有效 token 时，两种粒度一致。
+single = np.log(ratios[:, :1])
+term_by_token, term_by_sequence = policy_terms(
+    single, np.array([1.0, -1.0]), np.ones_like(single, dtype=bool)
+)
+np.testing.assert_allclose(term_by_token, term_by_sequence)
 ```
 
 ## 90 秒讲一条训练链路
 
-1. **采样与版本。** 推理副本从同一策略版本给每个 prompt 采 `G` 条回答，记录有效 token、行为策略的 logprob、权重版本与采样配置。训练侧在该批上做少量更新，再同步新权重并重采，使样本保持接近当前策略。异步时明确允许的版本滞后，超出阈值重采，先在同一权重和概率口径下核对两端 logprob。裁剪可以缓和有限更新带来的偏移，离策略越远越要关注重要性比值分布和实际参与更新的样本数。 [PPO 原论文 §5](https://arxiv.org/pdf/1707.06347#page=5) · [GSPO §5.4](https://arxiv.org/html/2507.18071v2#S5.SS4)
+1. **采样与版本。** 推理副本从同一策略版本给每个 prompt 采 `G` 条回答，记录有效 token、行为策略的 logprob、权重版本与采样配置。训练侧在该批上做少量更新，再同步新权重并重采，使样本保持接近当前策略。异步时明确允许的版本滞后，超出阈值重采。排查时先让两端用同一权重、token 序列和概率口径核对 logprob，明确 temperature 或 top-p 变换在哪一步应用。如果尚未进行第一次优化更新，已出现很多远离 1 的比值，先核对采样版本、概率定义和 mask 对齐，再判断裁剪尺度。 [PPO 原论文 §5](https://arxiv.org/pdf/1707.06347#page=5) · [GSPO §5.4](https://arxiv.org/html/2507.18071v2#S5.SS4)
 2. **奖励与验收。** 开放任务可以用同一 prompt 的人工成对偏好训练奖励模型，目标为 `−log σ(score(优选)−score(劣选))`。可判定的小任务优先试独立验证器。例如整数加法先解析答案再计算对错，格式、正确性与长度分别记录。用格式正确但算错的样本检查奖励捷径。训练中把 reward 趋势和独立留出集通过率对照，按输出长度看通过率，并抽检高分样本。若分数上涨但通过率或人工质量下降，暂停扩训并排查评分规则和数据分布。 [InstructGPT 奖励模型](https://arxiv.org/pdf/2203.02155#page=8)
 3. **资源与排查。** `G=8` 且平均每条生成 2,000 token 时，每个 prompt 约需生成 16,000 token，输入 prefill、打分和反向另计。Rollout 副本看 KV 内存、队列与生成 token/s，训练侧按显存选参数分片或张量并行，MoE 额外查专家 all-to-all。把生成、评分和更新耗时分开量，确认瓶颈后再调 `G`、长度上限和同步频率。 [24 · FAR 读论文与技术讨论](24-paper-read-deepseek-v3.md)
 

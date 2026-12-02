@@ -1,6 +1,6 @@
 # Amazon 面试备考 · 24 FAR 读论文与技术讨论
 
-**RS / MLE · Hard · 现场研究面试**。2026-03-21 的一则 FAR 面经记录了提前 48 小时收到论文，现场约 30–35 分钟讨论论文，另有 20–25 分钟 Leadership Principles 行为题。练习用 DeepSeek-V3 技术报告来做一次完整拆解。
+**研究论文讨论准备 · RS / MLE**。2026-03-21 的一则 FAR 面经记录了提前 48 小时收到论文，现场约 30–35 分钟讨论论文，另有 20–25 分钟 Leadership Principles 行为题。下面用 DeepSeek-V3 技术报告作阅读练习。
 
 ## 一页读稿的七个问题
 
@@ -27,6 +27,8 @@
 ## 把论文数字变成容量问题
 
 练习假设峰值 10,000 请求/s，平均输入 2,000 token、输出 256 token，分别需要约 20M 输入 token/s 和 2.56M 输出 token/s。按实际长度分布压测 prefill 与 decode，记录首 token 延迟（TTFT）和首 token 后的请求内平均生成间隔（TPOT），比较两者的 p95、满足延迟目标的吞吐和单 token 成本。对接近容量上限的配置，再测专家热点、KV 排队和跨机带宽。报告的 H800 部署示例按 prefill 32 GPU、decode 320 GPU 组织，自己的副本容量需要测量。 [DeepSeek-V3 §3.4](https://arxiv.org/html/2412.19437v2#S3.SS4)
+
+**继续追问容量。** 假设按目标延迟压测，单个 prefill 部署单元每秒可处理 20 万输入 token，单个 decode 单元每秒可生成 4 万输出 token。仅按吞吐算，峰值至少要 100 个 prefill 单元和 64 个 decode 单元，还未留故障余量。再压测两端之间的 KV 传输和排队，并按长请求与短请求分别验收延迟。
 
 **排练。** 第一次读论文就填七点提纲并标出三张图表，随后闭卷画一次架构。用五分钟讲问题、机制和结果，再留十分钟让同伴挑战一项消融和一个上线假设。行为题用自己的事实和指标备一段 STAR。 [第 19 题 · Leadership Principles 行为题](19-leadership-principles-behavioral.md)
 

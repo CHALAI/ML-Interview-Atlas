@@ -1,6 +1,6 @@
 # Amazon 面试备考 · 21 Transformer 与 Attention 深挖
 
-**RS / MLE · Medium · 电面、研究面与项目深挖**。材料记为高频，日期为 2026-09-28。练习先写注意力的张量形状，再从模型结构讲到长上下文和推理成本。
+**技术口试 · RS / MLE · Medium**。材料记录的讨论日期为 2026-09-28。练习先写注意力的张量形状，再从模型结构讲到长上下文和推理成本。
 
 ## 白板上先写这三个式子
 
@@ -19,6 +19,8 @@
 一个 Transformer 块还包括残差连接、归一化和逐位置 FFN。以 Pre-LN 为例，先做 `x ← x + Attn(LN(x))`，再做 `x ← x + FFN(LN(x))`。在分数上用 `-∞` 遮住不可读的 key，再做 softmax。padding mask 管 key 是否有效，因果遮罩管顺序，两者可以叠加。全遮挡的 query 行需约定零输出或跳过归一化。 [原始 Transformer §3](https://arxiv.org/html/1706.03762#S3) · [BERT](https://arxiv.org/abs/1810.04805) · [LLaMA](https://arxiv.org/html/2302.13971) · [Pre-LN](https://proceedings.mlr.press/v119/xiong20b.html)
 
 解码时，greedy 每步选概率最大的 token，beam 保留多条高分候选前缀。top-p 按概率从高到低取概率和至少为 `p` 的最小集合，再按重新归一化后的概率抽样。 [Nucleus Sampling §3.1](https://arxiv.org/abs/1904.09751)
+
+**手算遮罩。** 已缓存 3 个位置，再输入包含位置 3、4 的两个 token。位置从 0 开始，缓存中的位置 1 是 padding。按顺序叠加两种遮罩后，query 3 可见的 key 是 `{0,2,3}`，query 4 可见的 key 是 `{0,2,3,4}`。下笔前算出这个例子，便于查出把新块误当成从位置 0 起算的问题。
 
 ## 多头与长上下文成本
 

@@ -4,7 +4,7 @@
 
 ## 服务下线会影响谁？
 
-每条 `(consumer, dependency)` 表示前者必须依赖后者。给定一批已下线的服务，返回因此不可用的直接和间接依赖方。这里约定返回集合，排除最初下线的服务。开写前用例子确认边方向、服务是否有备用依赖、是否保证无环，以及是否要把初始服务也算进结果。
+每条 `(consumer, dependency)` 表示前者必须依赖后者。给定一批已下线的服务，返回因此不可用的直接和间接依赖方。练习里的依赖是硬依赖，任一依赖不可用就会触发下线。结果用集合，排除最初下线的服务。开写前用例子确认边方向、服务是否有备用依赖、是否保证无环，以及是否要把初始服务也算进结果。
 
 例如 API 和 worker 都依赖数据库，dashboard 又使用 API 和 worker。数据库下线后，应返回 API、worker、dashboard。把边存成 `dependency → consumer`，从下线集合跑多源 BFS。服务第一次入队时记进 `seen`，两条依赖链汇合时也只处理一次。
 
@@ -46,7 +46,7 @@ assert shutdown_impact(dependents, {"dashboard"}) == set()
 
 ## 追问一 · 给出一个合法的课程顺序
 
-顺序需要覆盖所有课程，包括孤立节点。保持 `先修课 → 后续课` 的边方向，统计每个节点的入度。把零入度节点入队，每取出一门课，就给它的后续课减入度，减到零才入队。取出的顺序满足先修约束。重复边在建表和扣减时都按同一口径处理。
+顺序需要覆盖所有课程，包括孤立节点。练习假定关系两端都在 `courses` 中。保持 `先修课 → 后续课` 的边方向，统计每个节点的入度。把零入度节点入队，每取出一门课，就给它的后续课减入度，减到零才入队。取出的顺序满足先修约束。重复边在建表和扣减时都按同一口径处理。
 
 ```python
 def course_order(
@@ -69,6 +69,12 @@ def course_order(
                 ready.append(successor)
 
     return order if len(order) == len(indegree) else None
+
+
+order = course_order(["a", "b", "c"], [("b", "a"), ("b", "a")])
+assert order is not None and set(order) == {"a", "b", "c"}
+assert order.index("a") < order.index("b")
+assert course_order(["a", "b", "c"], [("a", "b"), ("b", "a"), ("c", "b")]) is None
 ```
 
 Kahn 的时间和额外空间都是 `O(V + E)`。只问能否修完时，检查取出的节点数是否等于课程数。另一种写法是三色 DFS 检测环并在无环时反转完成顺序。

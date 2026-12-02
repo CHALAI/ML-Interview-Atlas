@@ -42,8 +42,11 @@ assert minimum_redistribution_cost([1, 11, 1, 1, 1]) == 20
 assert minimum_redistribution_cost([0, 2, 1]) == 1
 assert minimum_redistribution_cost([3, 3, 3]) == 0
 assert minimum_redistribution_cost([42]) == 0
+assert minimum_redistribution_cost([0, 2, 2, 0]) == 4
 ```
 
 第一例的前缀和为 `[-2, 6, 4, 2, 0]`，两个方向都花 20。第二例为 `[-1, 0, 0]`，顺时针费用 2，逆时针费用 1。时间 `O(n)`，额外空间 `O(1)`。
+
+**追问 · 可以混合运输方向。** 若允许每条边独立选方向，守恒仍给出有符号的净流量 `F[i] = c + P[i]`，费用变为 `Σ|c + P[i]|`，取 `c = -median(P)` 即达最小。对 `[0, 2, 2, 0]`，两间有盈余的仓库分别往相反方向运一件，费用为 2。加回全程统一方向的约束后，最优费用为 4。
 
 上一题见 [13 · 手写 PyTorch InfoNCE](13-handwritten-infonce-pytorch.md)。
