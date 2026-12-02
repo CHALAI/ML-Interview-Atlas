@@ -2,6 +2,8 @@
 
 **岗位**　SWE / MLE　　**方向**　区间、最小堆、贪心　　**核心题**　[LC 253 · Meeting Rooms II](https://leetcode.com/problems/meeting-rooms-ii/)
 
+**练习题**　给定一组起止时刻，求最少房间数，再返回每个输入区间分到的房号。下面用半开区间，同一时刻退房后可立即复用。
+
 面经材料将这组题标为 **Very high**，最近记录为 **2026-09-29**，涉及电话筛选、技术筛选和 onsite coding。这些是材料上的记录，实际考频未知。第 1 次练习建议按「最少资源 → 实际分配 → 恰好 X 个 → 分片」顺着做，后面的变体可以单独计时。
 
 ## 1. 开场先讲清楚时间边界
@@ -21,6 +23,36 @@
 按取车时间排序，用最小堆保存每辆车的 `(最后一单的还车时间, 车辆 ID)`。如果堆顶的还车时间 `<=` 当前取车时间，弹出并复用这辆车，否则开一辆新车。写入 `订单 ID → 车辆 ID` 后，把新的还车时间和车辆 ID 放回堆。堆里每辆已启用的车恰好一项，因此最后的堆大小就是车队规模。只有最早还车的车也来不及时才增车，此时所有已启用车辆都在忙。
 
 如果车队最多 `K` 辆，首次需要第 `K+1` 辆的订单就是容量不足的见证。继续之前先约定是整批拒绝、单笔拒绝，还是允许改期。这几种返回契约会影响如何保存已经排好的订单。堆操作时间合计 `O(n log R)`，其中 `R` 是启用的车辆数。排序另计 `O(n log n)`，输出每单归属另占 `O(n)`。如果用堆实时统计**当前活动数**，到新起点前要清除所有已结束项，堆的含义与分配版不同。
+
+```python
+from heapq import heappop, heappush
+
+
+def assign_rooms(intervals: list[tuple[int, int]]) -> tuple[int, list[int | None]]:
+    """返回房间数和输入顺序的房号。空区间分配 None。"""
+    by_start = sorted(enumerate(intervals), key=lambda item: item[1][0])
+    room_by_interval: list[int | None] = [None] * len(intervals)
+    occupied_until = []
+    room_count = 0
+    for index, (start, end) in by_start:
+        if end < start:
+            raise ValueError("end must be at or after start")
+        if end == start:
+            continue
+        if occupied_until and occupied_until[0][0] <= start:
+            _, room = heappop(occupied_until)
+        else:
+            room = room_count
+            room_count += 1
+        room_by_interval[index] = room
+        heappush(occupied_until, (end, room))
+    return room_count, room_by_interval
+
+
+assert assign_rooms([(0, 30), (5, 10), (15, 20)]) == (2, [0, 1, 1])
+assert assign_rooms([(3, 5), (1, 3), (2, 2)]) == (1, [0, 0, None])
+assert assign_rooms([]) == (0, [])
+```
 
 ### 返回恰好同时有 X 个会议的所有最大时间段
 

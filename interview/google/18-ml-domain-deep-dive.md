@@ -1,6 +1,6 @@
 # Google 面试备考 · 18 ML 基础与研究深挖
 
-**MLE / RS · ML Domain Interview**。材料标为 High，最近记录为 2026-09-12，覆盖电面、技术筛选和现场技术或研究轮。练习时可按「10 分钟简历、20 分钟基础与推导、15 分钟方向题、15 分钟项目深挖」计时，实际安排以邀请为准。
+**ML 技术口试与项目追问 · MLE / RS**。最近一次材料记录为 2026-09-12，覆盖电面、技术筛选和现场技术或研究轮。练习时可按「10 分钟简历、20 分钟基础与推导、15 分钟方向题、15 分钟项目深挖」计时，实际安排以邀请为准。
 
 ## 基础题 · 每个概念准备一个判断依据
 
@@ -9,7 +9,7 @@
 | 欠拟合还是过拟合？ | 对照训练曲线、验证曲线和简单基线。训练误差也高时检查优化、特征与模型容量。训练好而验证差时检查泄漏、分布差异和样本量，再决定正则、早停或更多数据 |
 | 为什么分类常用交叉熵？ | 类别概率模型的负对数似然就是交叉熵。Logistic regression 预测 `sigmoid(w·x+b)`，阈值 0.5 对应线性决策边界。多类用 softmax，梯度见下方 |
 | SGD、Momentum、Adam 怎么选？ | 全批次梯度更稳定，每步计算更贵。小批次便于并行且保留噪声。Momentum 对历史梯度做平滑，Adam 还按坐标用二阶矩调节步长。对比时同时看学习率、训练预算和验证集效果 |
-| 为什么 L1 容易给出精确的零？ | `λ·abs(w)` 在 0 点的次梯度是 `[−λ, λ]`，可以抵消一段范围内的损失梯度，使零成为最优解。L1 约束的几何图像是角点落在坐标轴上。L2 的正则梯度随权重连续减小，通常是收缩 |
+| 为什么 L1 容易给出精确的零？ | `λ·abs(w)` 在 0 点的次梯度是 `[−λ, λ]`。如果该坐标上的损失梯度绝对值不超过 `λ`，零可以满足该坐标的一阶最优条件。L1 约束的几何图像是角点落在坐标轴上。L2 的正则梯度随权重连续减小，通常产生收缩 |
 | 似然、贝叶斯后验和困惑度怎么连起来？ | 似然是固定观察数据时的 `p(data given θ)`。最大似然估计选择让它最大的参数。贝叶斯后验还乘先验、再归一化。困惑度是 `exp(平均 token 负对数似然)`，跨模型比较时对齐语料、分词和计数方式 |
 
 ## 三个白板推导
@@ -21,10 +21,12 @@
 用下面的代码检查第一个推导。先减最大 logit，避免大正数直接取指数。
 
 ```python
-from math import exp, log
+from math import exp, isfinite, log
 
 
-def softmax_cross_entropy(logits: list[float], target: int):
+def softmax_cross_entropy(logits: list[float], target: int) -> tuple[float, list[float]]:
+    if not 0 <= target < len(logits) or not all(isfinite(z) for z in logits):
+        raise ValueError("require finite logits and a valid class index")
     peak = max(logits)
     shifted = [z - peak for z in logits]
     weights = [exp(z) for z in shifted]
@@ -36,6 +38,8 @@ def softmax_cross_entropy(logits: list[float], target: int):
 
 loss, grad = softmax_cross_entropy([1000.0, 1000.0], 0)
 assert abs(loss - log(2)) < 1e-12 and grad == [-0.5, 0.5]
+loss, grad = softmax_cross_entropy([1000.0, -1000.0], 1)
+assert loss == 2000.0 and grad == [1.0, -1.0]
 ```
 
 ## 按自己的方向加练
@@ -53,5 +57,7 @@ assert abs(loss - log(2)) < 1e-12 and grad == [-0.5, 0.5]
 ## 15 分钟项目深挖
 
 带一两个自己做过的项目，每个都能回答：问题和基线是什么？为什么这个模型比两种备选更合适？用了哪些消融或切片支持结论？哪次尝试失败，下一步怎么验证？RS 方向额外练假设、相关工作和能推翻结论的实验，MLE 方向额外练上线成本和故障回退。
+
+**把概念接到一条证据上**　先选一张自己的训练或评估图。用一句公式解释图上的异常，再说一个会造成同样现象的替代解释，以及该查哪项切片才能区分。例如验证损失上升时，把同源数据与新的来源分开评估，比较早停前后的结果，再判断主要问题来自过拟合还是来源偏移。
 
 上一题见 [17 · 行为面试（Googliness）](17-googliness-behavioral.md)。推荐建模例子见 [16 · ML 系统设计](16-ml-system-design.md)。

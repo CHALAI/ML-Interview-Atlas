@@ -1,6 +1,6 @@
 # Google 面试备考 · 13 常数时间查询区间内是否有重复
 
-**Range Duplicate Check with Constant-Time Queries · MLE/SWE · Medium**。材料标为 Low/New，报告日期为 2026-09-29，轮次为 onsite coding。
+**编程练习 · MLE/SWE · Medium**。材料报告日期为 2026-09-29。练习版将查询多、更新少作为设计前提。
 
 给定整数数组，反复询问下标从 0 开始的闭区间 `[l, r]` 内是否所有元素都不同。直接做法是从 `l` 扫到 `r`，用集合记录见过的值，遇到重复就提前返回。最坏要扫描整个区间，时间和额外空间都是 `O(r - l + 1)`。
 
@@ -52,8 +52,16 @@ assert not check.is_unique(0, 2)
 check.update(2, 3)
 assert check.is_unique(0, 2)
 assert not check.is_unique(0, 3)
+
+check = RangeDuplicateCheck([1, 2, 3, 4])
+assert check.is_unique(0, 3)
+check.update(1, 1)
+assert not check.is_unique(0, 3)  # 更新前部可能影响远处的右端点。
+assert check.is_unique(1, 3)
 ```
 
 预处理时间 `O(n)`（按哈希表操作的平均成本），空间 `O(n)`，每次查询 `O(1)`。改掉一个值后，该位置以及旧值、新值各自的下一次出现位置，其 `prev` 可能变化。变化能通过前缀最大值影响后续许多 `left`，所以每次更新直接重建，时间 `O(n)`，空间 `O(n)`。
+
+**验证方法**　每次更新后任选一个右端点，把左端点从该位置向 0 移动。查询结果应从 `True` 至多变为一次 `False`，分界可以用 `len(set(values[l:r+1])) == r-l+1` 的直接实现核对。
 
 上一题见 [12 · 用 runTest 找出所有坏对](12-find-all-bad-pairs.md)。

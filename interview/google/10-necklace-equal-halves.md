@@ -1,6 +1,6 @@
 # Google 面试备考 · 10 切开项链，平分 D 和 R
 
-Google L4 AI/ML MLE onsite · Hard · 2026-05-03 单条面经
+**编程练习 · MLE L4 · Hard**。材料来自 2026-05-03 的一条面经，练习采用两段分别平分每种珠子的约定。
 
 给定一条只含 `D` 和 `R` 的环形项链，整条项链的 `D` 和 `R` 一样多。找两个切口，把项链分成等长的两段，且两段的 `D` 数相同、`R` 数也相同。切口用珠子下标表示，`i` 表示在第 `i` 颗珠子之前切。
 
@@ -24,7 +24,7 @@ def equal_necklace_cuts(necklace: str) -> tuple[int, int] | None:
 
     target = n // 4
     d_count = sum(necklace[i] == "D" for i in range(half))
-    for start in range(n):
+    for start in range(half + 1):
         end = (start + half) % n
         if d_count == target:
             return start, end
@@ -36,8 +36,9 @@ assert equal_necklace_cuts("DRDR") == (0, 2)
 assert equal_necklace_cuts("DDRR") == (1, 3)
 assert equal_necklace_cuts("DDDRRR") is None
 assert equal_necklace_cuts("DDDDRRRR") == (2, 6)
+assert equal_necklace_cuts("DDDR") is None
 ```
 
-时间复杂度 `O(n)`，额外空间复杂度 `O(1)`。
+只需检查起点 `0` 到 `h`。这已经覆盖证明里的两扇互补窗口。如果固定扣环，算法只需检查起点 `0` 的那扇窗口。时间复杂度 `O(n)`，额外空间复杂度 `O(1)`。
 
 上一题见 [05 · 大日志中的 Top-K 高频键](05-top-k-frequent.md)。

@@ -1,6 +1,6 @@
 # Google 面试备考 · 14 多源 BFS：最近出租车与信号传播
 
-**MLE / SWE · Medium**。材料记录频次为 Low，最近一次为 2026-09-08，出现在电面和 onsite coding。
+**编程练习 · MLE / SWE · Medium**。材料最近一次报告为 2026-09-08。练习用矩形网格，主问题是找每格到最近源点的距离，追问改为让信号覆盖所有目标。
 
 网格里每走一格耗时 1，允许上下左右移动。把**所有源点同时以距离 0 入队**，再做一次 BFS。BFS 按距离递增处理，同一个格子第一次入队时，就已经找到了离它最近的源点。01 Matrix 与最近出租车返回每格距离。烂橘子与信号传播取所有目标的最大距离，若有目标不可达则返回 `-1`，没有目标则返回 0。[LC 542 · 01 Matrix](https://leetcode.com/problems/01-matrix/) · [LC 994 · Rotting Oranges](https://leetcode.com/problems/rotting-oranges/)
 
@@ -62,12 +62,15 @@ def best_signal_time(grid):
 
 assert source_distances(["S..S"]) == [[0, 1, 1, 0]]
 assert signal_time(["STT", "TTB", "BTT"]) == 4
+assert signal_time(["..T"]) == -1
 assert signal_time(["S.."]) == 0
 assert best_signal_time(["SBT"]) == 2
 assert best_signal_time(["TBSBT"]) == -1
 ```
 
 单次 BFS 的时间和空间均为 `O(RC)`。允许拆最多一个障碍时，分别测试不拆和拆掉每个候选，比较可行结果。若有 `B` 个障碍，时间 `O((B+1)RC)`、空间 `O(RC)`。在 `TBSBT` 中，每个目标各自拆一格都能到达，但全图只能共用一个拆除点，所以整体无解。
+
+**拆障碍的验证方法**　先画 `SBT`，拆中间一格后，源到目标仍需走两条边，结果为 2。再用已有直达路径且障碍在旁路的图验证「最多一个」包含不拆的方案。
 
 **移动源追问**　只新增源点时，可以从这些点继续传播距离的下降。源点移走时，原来由它覆盖的距离可能变大。需要精确值时可重新做 BFS，允许结果有时间延迟时可以定期重算。更新间隔限制的是数据有多旧，距离误差需要另外定义。
 
