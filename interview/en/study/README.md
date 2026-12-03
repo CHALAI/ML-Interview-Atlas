@@ -58,6 +58,8 @@ Passing 2 candidates keeps `b` for a retention rate of `1/2` and costs 2 scores.
 
 </details>
 
+Scale the hand-worked example to 500 test requests and inspect what the adaptive budget misses. [Run the retrieval budget lab](../../labs/retrieval-budget.ipynb)
+
 ## Track what you can do from memory
 
 Keep one line per session with **the clue → your approach and assumptions → what happened when the problem changed → what to retest**. For example, “Unit edge weights → BFS → unequal edge weights can break shortest paths → next time, explain when to use Dijkstra's algorithm.” Move on once you can solve the base problem from memory, pass edge cases, and explain how to adapt the solution for one variation. If you've only read a problem, retest it the next day.
