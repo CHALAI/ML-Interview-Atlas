@@ -1,6 +1,6 @@
 # Amazon 面试备考
 
-[English](../en/amazon/README.md)
+[学习路线](../study/README.md) · [English](../en/amazon/README.md)
 
 ## 概览
 

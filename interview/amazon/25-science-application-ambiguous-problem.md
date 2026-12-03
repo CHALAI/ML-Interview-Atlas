@@ -1,5 +1,7 @@
 # Amazon 面试备考 · 25 Science Application 开放题
 
+[同类练习与自测](../study/04-ml-systems.md#1-把模糊需求变成可测的检索任务)
+
 **开放式问题演练 · RS / MLE · 现场研究讨论**。一则面试记录（2026-04-29）提到 Science Application 讨论。把一句业务需求变成可检验的目标，并讲清为什么这样选。官方备考页也强调建模假设、实验与可扩展实现。 [Amazon · Applied Scientist Interview Prep](https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/applied-scientist)
 
 ## 开场先问五个问题

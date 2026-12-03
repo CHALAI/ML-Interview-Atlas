@@ -1,5 +1,7 @@
 # Google 面试备考 · 14 多源 BFS：最近出租车与信号传播
 
+[同类练习与自测](../study/01-algorithms.md#图遍历和依赖)
+
 **编程练习 · MLE / SWE · Medium**。材料最近一次报告为 2026-09-08。练习用矩形网格，主问题是找每格到最近源点的距离，追问改为让信号覆盖所有目标。
 
 网格里每走一格耗时 1，允许上下左右移动。把**所有源点同时以距离 0 入队**，再做一次 BFS。BFS 按距离递增处理，同一个格子第一次入队时，就已经找到了离它最近的源点。01 Matrix 与最近出租车返回每格距离。烂橘子与信号传播取所有目标的最大距离，若有目标不可达则返回 `-1`，没有目标则返回 0。[LC 542 · 01 Matrix](https://leetcode.com/problems/01-matrix/) · [LC 994 · Rotting Oranges](https://leetcode.com/problems/rotting-oranges/)

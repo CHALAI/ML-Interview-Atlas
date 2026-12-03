@@ -1,5 +1,7 @@
 # Amazon Interview Prep · 18 GenAI Use and Lessons from Failure
 
+[Related practice and self-checks](../study/05-interview-practice.md#3-turn-the-same-project-into-a-behavioral-story)
+
 **Behavioral interview prep · Phone screen, on-site, and final round.** An interview report dated 2026-09-13 mentions GenAI use and reflecting on the experience. Prepare three examples from your own work that answer how you used GenAI, what went wrong, and why you chose your approach. Give a clear 90-second STAR answer, then be ready to elaborate on your own judgment, verification, and next steps.
 
 ## Three STAR Stories

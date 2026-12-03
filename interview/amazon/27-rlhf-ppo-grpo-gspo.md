@@ -1,5 +1,7 @@
 # Amazon 面试备考 · 27 RLHF 中的 PPO、GRPO 与 GSPO
 
+[同类练习与自测](../study/03-transformers.md#5-把奖励优势和训练目标连起来)
+
 **技术口试与白板练习 · RS / MLE · Hard**。一则记录（2026-03-29）提到 PPO、GRPO 和 GSPO。练习先说明奖励给谁，再用同一批 log-ratio 手算不同裁剪粒度下的目标值。
 
 ## 白板推导

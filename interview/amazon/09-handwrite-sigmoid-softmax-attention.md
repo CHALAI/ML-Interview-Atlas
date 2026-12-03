@@ -1,5 +1,7 @@
 # Amazon 面试备考 · 09 手写 Sigmoid、Softmax 与 Attention
 
+[同类练习与自测](../study/03-transformers.md#1-先写数值运算)
+
 **RS · Medium · 电面**。材料为 2026-07-20 的单次记录。这三道小题穿插在项目深挖里。练习时用 NumPy 一次写出三个函数，并能边写边说清归一化轴、矩阵形状和数值稳定性。
 
 ## 三个原语

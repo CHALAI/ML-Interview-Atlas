@@ -1,5 +1,7 @@
 # Apple Interview Prep · 04 U-Net Debugging
 
+[Related practice and self-checks](../study/02-ml-foundations.md#4-debug-from-shapes-and-evidence)
+
 **MLE · Medium · phone screen**. The source identifies this as a single report dated 2026-02-25.
 
 ## Prompt and four checks

@@ -1,5 +1,7 @@
 # TikTok Interview Prep · 13 LLM Safety Project Deep Dive
 
+[Related practice and self-checks](../study/05-interview-practice.md#1-practice-a-project-deep-dive-from-a-one-page-brief)
+
 **MLE / RS · Onsite project deep dive and technical screen.** The source notes rate the frequency as Low. The latest report is dated October 19, 2026. You can practice with the examples and decision processes below. Use projects and metrics you can substantiate when describing your own work.
 
 Use this outline to discuss a safety project. For general project preparation, see the [interview prep overview](../README.md). This note focuses on policy changes, error costs, and the validation work you owned.

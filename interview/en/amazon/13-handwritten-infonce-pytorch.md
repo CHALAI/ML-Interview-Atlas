@@ -1,5 +1,7 @@
 # Amazon Interview Prep · 13 Implementing InfoNCE in PyTorch from Scratch
 
+[Related practice and self-checks](../study/02-ml-foundations.md#3-from-similarity-ranking-to-learning-embeddings)
+
 **RS / MLE · Medium · Phone screen, live coding.** Based on an Applied Scientist internship interview report dated 2026-02-10. Given two batches of nonzero floating-point vectors `q, k ∈ ℝ^{B×D}` on the same device, treat pairs with matching indices as positives and all other pairs within the batch as negatives. Return a scalar that supports backpropagation.
 
 ## Formulate the Pairings as Two Classification Problems

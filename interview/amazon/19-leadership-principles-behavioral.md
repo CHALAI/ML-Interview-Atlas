@@ -1,5 +1,7 @@
 # Amazon 面试备考 · 19 Leadership Principles 行为题
 
+[同类练习与自测](../study/05-interview-practice.md#3-从同一项目提炼行为故事)
+
 **行为面准备 · 电面、现场、终轮**。材料最近记录日期为 2026-10-03。Amazon 的 Applied Scientist 备考指南建议用 STAR 讲具体经历，并在适用时附上数据。科研故事也可以从一次判断、实验、协作或上线结果展开。 [Amazon · Applied Scientist Interview Prep](https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/applied-scientist)
 
 ## 16 条原则的故事矩阵

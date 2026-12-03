@@ -1,5 +1,7 @@
 # TikTok Interview Prep · 10 Résumé Project Deep Dive
 
+[Related practice and self-checks](../study/05-interview-practice.md#1-practice-a-project-deep-dive-from-a-one-page-brief)
+
 **MLE / RS · Medium.** The source notes rate the frequency as Very high. The latest report is dated October 29, 2026. The topic comes up in phone screens, onsite coding rounds, project deep dives, and final rounds. A common format is a brief introduction followed by 15–30 minutes on one project. Some rounds spend most of the time on the project. A research scientist interview may open with about 15 minutes on a paper.
 
 Use this note as a script for practicing the oral review of your résumé projects. For general project and behavioral preparation, see the [interview prep overview](../README.md). Here, practice connecting your decisions to concrete implementation details and experiments.

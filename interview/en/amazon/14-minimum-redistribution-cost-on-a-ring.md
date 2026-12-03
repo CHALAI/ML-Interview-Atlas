@@ -1,5 +1,7 @@
 # Amazon Interview Prep · 14 Minimum Inventory Redistribution Cost on a Ring
 
+[Related practice and self-checks](../study/01-algorithms.md#sliding-windows-runs-and-rings)
+
 **SWE / MLE · Medium · Online assessment.** Based on an interview report dated 2026-06-09. Given at least one warehouse and a nonnegative integer stock count for each warehouse, moving one item across one edge between adjacent warehouses costs 1. Choose one direction for the entire operation and bring every warehouse to the average stock count at minimum cost. The problem guarantees that the total stock is divisible by the number of warehouses.
 
 ## Conservation Determines the Flow Across Each Edge

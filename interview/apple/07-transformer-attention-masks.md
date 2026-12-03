@@ -1,5 +1,7 @@
 # Apple 面试备考 · 07 Transformer 多头注意力与掩码
 
+[同类练习与自测](../study/03-transformers.md#2-给同一段注意力加多头和掩码)
+
 **MLE · Medium**。材料记录频次为 Low，最近一次为 2026-06-16，出现在电面和 onsite coding。
 
 ## 白板先写维度

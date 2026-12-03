@@ -1,5 +1,7 @@
 # Amazon Interview Prep · 26 LoRA and PEFT Variants
 
+[Related practice and self-checks](../study/03-transformers.md#4-track-which-weights-change-during-fine-tuning)
+
 **Technical interview and implementation exercise · RS / MLE · Medium**. An interview report dated 2026-03-29 mentions LoRA and PEFT. The PyTorch exercise adds LoRA to a frozen linear layer, checks its parameters, gradients, and merged output, then examines the trade-offs among rank, target layers, and GPU memory.
 
 ## Whiteboard derivation and PyTorch implementation

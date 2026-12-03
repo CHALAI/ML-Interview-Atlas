@@ -1,5 +1,7 @@
 # Apple 面试备考 · 02 词袋相似度搜索
 
+[同类练习与自测](../study/02-ml-foundations.md#3-从相似度排序到训练向量)
+
 **MLE · Medium · phone screen**。材料标为单次报告，日期为 2026-05-05。
 
 ## 题目与约定

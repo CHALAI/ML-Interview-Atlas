@@ -1,5 +1,7 @@
 # Apple 面试备考 · 08 向量化 K-Means
 
+[同类练习与自测](../study/02-ml-foundations.md#2-从手算更新到训练循环)
+
 **MLE · Medium**。材料标为低频（Low），最近一次记录为 2026-03-25，阶段为电话筛选或现场编程（`phone-screen` · `onsite-coding`）。
 
 ## 题目与约定

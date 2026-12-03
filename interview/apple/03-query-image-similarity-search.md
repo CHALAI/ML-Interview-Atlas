@@ -1,5 +1,7 @@
 # Apple 面试备考 · 03 查询图像相似度搜索
 
+[同类练习与自测](../study/02-ml-foundations.md#3-从相似度排序到训练向量)
+
 **MLE · Medium**。材料记为单次报告，日期为 2026-03-30。同一份材料把轮次分别写成现场编码和电面，备考按一道图像检索编码题处理。
 
 给定预训练特征提取器 `extract_features(images)`，输入形状为 `[B, 3, H, W]`，输出 `[B, D]`。用同一套预处理和同一版本的模型编码语料与查询。语料向量分批提取、归一化后缓存，查询向量在线编码。单位向量的点积就是余弦相似度，对单位向量按欧氏距离从小到大排也等价，因为平方距离为 `2 − 2·dot`。[PyTorch normalize](https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.normalize.html)

@@ -1,5 +1,7 @@
 # Apple Interview Prep · 01 Kubernetes Service Filtering and Dependency Chains
 
+[Related practice and self-checks](../study/01-algorithms.md#graph-traversal-and-dependencies)
+
 **MLE / Infra Eng / SWE · Medium · onsite coding**. The source labels this as a single report dated 2026-05-14.
 
 The exercise uses a snapshot keyed by string service IDs. Each record has `attrs`, `status`, and `depends_on`. The first task returns the IDs of services that match all specified attributes. An empty filter matches every record. The second task takes a starting service and a direction and returns the statuses of reachable services, traversal edges, missing dependencies, and back edges. Confirm the direction before following a chain. `api → db` means the API depends on the database. An upstream query from `api` follows the original edges. A downstream query from `db` follows the reverse edges to find the services affected. In a real environment, `namespace/name` can serve as a unique ID within a cluster. Specify where service dependency data and health status each come from. A native Service object provides access to backend endpoints. [Kubernetes Service documentation](https://kubernetes.io/docs/concepts/services-networking/service/)

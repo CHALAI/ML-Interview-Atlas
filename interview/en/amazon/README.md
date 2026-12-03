@@ -1,6 +1,6 @@
 # Amazon Interview Prep
 
-[简体中文](../../amazon/README.md)
+[Study guide](../study/README.md) · [简体中文](../../amazon/README.md)
 
 ## Overview
 

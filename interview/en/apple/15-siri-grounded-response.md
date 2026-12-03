@@ -1,5 +1,7 @@
 # Apple Interview Prep · 15 Siri Voice Responses Grounded in Tool Evidence
 
+[Related practice and self-checks](../study/04-ml-systems.md#4-answer-from-evidence-and-handle-incomplete-results)
+
 **MLE · Medium.** The source material lists the frequency as Low and the most recent report as 2026-03-28. The question appeared in phone and onsite system design interviews.
 
 **Practice prompt.** Design a voice assistant that answers questions using tools. The user may leave the entity ambiguous, a tool may return incomplete or stale data, and the response must be short enough to understand when heard once. Explain when to ask for clarification, when to answer, and how to verify numbers and qualifiers before speaking.

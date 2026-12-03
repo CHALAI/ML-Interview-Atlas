@@ -1,5 +1,7 @@
 # Apple Interview Prep · 03 Query Image Similarity Search
 
+[Related practice and self-checks](../study/02-ml-foundations.md#3-from-similarity-ranking-to-learning-embeddings)
+
 **MLE · Medium**. The source lists this as a single report dated 2026-03-30. It describes the round as both onsite coding and a phone screen, so treat it as an image retrieval coding exercise for preparation.
 
 Given a pretrained feature extractor `extract_features(images)` with input shape `[B, 3, H, W]` and output shape `[B, D]`, use the same preprocessing and model version to encode the corpus and the queries. Extract corpus vectors in batches, normalize them, and cache them. Encode query vectors online. The dot product of unit vectors equals their cosine similarity. Ranking unit vectors by ascending Euclidean distance yields the same ordering because the squared distance is `2 − 2·dot`. [PyTorch normalize](https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.normalize.html)

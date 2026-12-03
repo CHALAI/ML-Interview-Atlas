@@ -1,5 +1,7 @@
 # TikTok Interview Prep · 09 Dynamic K from Retrieval to Ranking
 
+[Related practice and self-checks](../study/04-ml-systems.md#2-retrieve-rank-and-measure-user-benefit)
+
 **MLE / RS · Hard.** The source notes list one report, dated January 28, 2026, from an onsite system design or research round.
 
 ## Define the reference results

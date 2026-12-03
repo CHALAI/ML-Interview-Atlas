@@ -1,5 +1,7 @@
 # Apple Interview Prep · 06 Image Filtering from Scratch
 
+[Related practice and self-checks](../study/02-ml-foundations.md#4-debug-from-shapes-and-evidence)
+
 **MLE · Medium**. The material cites a single report dated 2025-12-02. The body describes the third onsite round, while the stage field says `phone-screen`.
 
 ## Problem and conventions

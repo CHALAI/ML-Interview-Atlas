@@ -1,5 +1,7 @@
 # Apple Interview Prep · 19 ML Systems Codebase Deep Dive
 
+[Related practice and self-checks](../study/05-interview-practice.md#1-practice-a-project-deep-dive-from-a-one-page-brief)
+
 **MLE · Medium · Phone screen / technical screen.** The source notes record one report, dated 2026-07-01. The hiring manager's technical screen may focus on one project throughout. Choose a project for which you can explain the interfaces, where it writes data, and how to reproduce a failure.
 
 Use one real request to connect your answers. Prepare a sanitized input example, the main state transitions, and the acceptance test results. Mark the interfaces you defined and the upstream and downstream components you took ownership of. Use the same diagram to show the successful path and where execution resumes when a step fails.

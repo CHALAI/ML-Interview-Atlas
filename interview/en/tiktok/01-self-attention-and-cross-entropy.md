@@ -1,5 +1,7 @@
 # TikTok Interview Practice · 01 Self-Attention and Binary Cross-Entropy
 
+[Related practice and self-checks](../study/03-transformers.md#1-implement-the-numerical-primitives)
+
 **MLE / RS · Hard.** The practice material rates the frequency as Medium, with the latest report dated 2026-10-15. The problem appeared in phone screens and onsite coding rounds. Start by implementing scaled dot-product attention and BCE, then reuse the attention function for multi-head attention and a decoder block.
 
 **Problem.** Given floating-point tensors `Q[B,Tq,d_k]`, `K[B,Tk,d_k]`, and `V[B,Tk,d_v]` and an optional Boolean mask, return the weighted values with shape `[B,Tq,d_v]`. The multi-head version adds a head axis between the batch and sequence axes. Separately, given binary classification logits and labels of shape `[B]`, compute the mean BCE.

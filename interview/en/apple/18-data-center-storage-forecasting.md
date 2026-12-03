@@ -1,5 +1,7 @@
 # Apple Interview Prep · 18 Data Center Storage Demand Forecasting
 
+[Related practice and self-checks](../study/02-ml-foundations.md#1-from-array-statistics-to-reliable-evaluation)
+
 **MLE · Senior iCloud role · 45-minute phone screen.** The source notes record one report, dated 2026-09-11. The prompt leaves the data definitions, model, and metrics open. First explain which capacity decision the forecast supports, then address a single data center, 100 data centers, and a new data center.
 
 **Verbal exercise.** Spend one minute establishing when the forecast is issued, which data centers it covers, and what quantity it predicts. Then explain how you would use historical data to simulate one forecast issue time. The exercise below uses end-of-day storage usage. If the business needs estimates of new writes or capacity to purchase, adjust both the target and the acceptance criteria.

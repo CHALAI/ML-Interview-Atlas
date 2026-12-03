@@ -1,5 +1,7 @@
 # Apple Interview Prep · 05 Online Text Classification and Word Embedding Updates
 
+[Related practice and self-checks](../study/02-ml-foundations.md#3-from-similarity-ranking-to-learning-embeddings)
+
 **MLE · Medium · phone screen**. The source identifies this as a single report dated 2025-12-11.
 
 The exercise uses labeled texts that arrive one at a time. Labels are integer IDs in a predefined range, and each training record is read once. `predict(text)` returns the class. `observe(text, label)` returns the **cross-entropy before the update** and immediately takes one SGD step. The model starts without a prebuilt vocabulary and hashes each word deterministically into a fixed bucket, even on its first occurrence. Words that collide share the same parameter row. The number of buckets trades off memory use against collisions.

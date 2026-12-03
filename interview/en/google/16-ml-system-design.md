@@ -1,5 +1,7 @@
 # Google Interview Prep · 16 ML System Design
 
+[Related practice and self-checks](../study/04-ml-systems.md#2-retrieve-rank-and-measure-user-benefit)
+
 **MLE / RS · L4–L5.** The notes rate this topic as High frequency, with the latest account dated 2026-10-02. It appears in technical screens and onsite system design interviews. The traffic, budgets, and model choices below are assumptions for a mock interview.
 
 ## 60-minute whiteboard exercise · Design Watch-next recommendations

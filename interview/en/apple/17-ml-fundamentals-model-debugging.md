@@ -1,5 +1,7 @@
 # Apple Interview Prep · 17 ML Fundamentals and Model Debugging
 
+[Related practice and self-checks](../study/02-ml-foundations.md#4-debug-from-shapes-and-evidence)
+
 **MLE · Medium.** The most recent report in the source material is dated 2026-09-01. The topics span phone screens, onsite deep dives, system design, and final rounds. One summer intern report was published in 2026 for an interview held in 2025.
 
 Use this note to practice answering ML questions aloud. Define each concept in one sentence, then explain how it changes a decision in training, deployment, or debugging. The debugging scenarios and figures below are for practice.

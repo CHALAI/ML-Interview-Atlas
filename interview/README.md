@@ -1,6 +1,6 @@
 # MLE / RS 面试练习
 
-[English](en/README.md)
+[学习路线与自测](study/README.md) · [English](en/README.md)
 
 ## 先看公司概览
 

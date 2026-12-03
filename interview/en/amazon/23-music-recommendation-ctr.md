@@ -1,5 +1,7 @@
 # Amazon Interview Prep · 23 Music Recommendation and CTR Modeling
 
+[Related practice and self-checks](../study/04-ml-systems.md#2-retrieve-rank-and-measure-user-benefit)
+
 **Modeling discussion · RS / MLE · Phone screen.** An interview account dated September 16, 2026, mentions music CTR modeling. The exercise is to predict the click probability of song cards on the home page, then test whether the change improves actual listening. First agree on what counts as an impression, how clicks are attributed, and how success is measured.
 
 ## From Impression Logs to Ranking

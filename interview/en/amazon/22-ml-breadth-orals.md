@@ -1,5 +1,7 @@
 # Amazon Interview Prep · 22 Machine Learning Breadth Questions
 
+[Related practice and self-checks](../study/02-ml-foundations.md#2-from-a-hand-calculation-to-a-training-loop)
+
 **Technical oral interview · RS / MLE.** The source is dated September 28, 2026. For each question, define the model or statistic, write an equation, and use an assumption or a real failure mode to explain when the result can be misleading.
 
 ## Linear and logistic regression

@@ -1,5 +1,7 @@
 # Amazon Interview Prep · 17 Distributed Training Data Pipeline
 
+[Related practice and self-checks](../study/04-ml-systems.md#3-process-batches-budget-throughput-and-recover-after-failure)
+
 **System design exercise · MLE / RE / Infra Eng · Hard.** A FAR interview report dated 2026-03-21 mentions a distributed training data pipeline. The exercise is to turn 1 PB of raw corpus data into reproducible, verifiable training shards within 72 hours. In decimal units, a single pass over the raw input requires sustained reads of about 3.86 GB/s, before accounting for decompression, intermediate reads and writes, and cross-node shuffles. Clarify how raw size is measured, the rerun deadline, the deduplication scope, and how quickly training consumes data.
 
 ```mermaid

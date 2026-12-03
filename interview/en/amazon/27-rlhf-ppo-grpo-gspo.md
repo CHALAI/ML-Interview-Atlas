@@ -1,5 +1,7 @@
 # Amazon Interview Prep · 27 PPO, GRPO, and GSPO in RLHF
 
+[Related practice and self-checks](../study/03-transformers.md#5-connect-rewards-advantages-and-the-training-objective)
+
 **Technical interview and whiteboard exercise · RS / MLE · Hard**. An interview report dated 2026-03-29 mentions PPO, GRPO, and GSPO. This exercise starts by identifying which outputs receive rewards, then uses one batch of log ratios to calculate objective values by hand at different clipping granularities.
 
 ## Whiteboard derivation

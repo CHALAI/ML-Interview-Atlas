@@ -1,5 +1,7 @@
 # Google Interview Prep · 13 Constant-Time Range Duplicate Queries
 
+[Related practice and self-checks](../study/01-algorithms.md#sliding-windows-runs-and-rings)
+
 **Coding exercise · MLE/SWE · Medium**. The source report is dated 2026-09-29. This exercise assumes frequent queries and infrequent updates.
 
 Given an integer array, repeatedly answer whether all elements in a zero-indexed inclusive range `[l, r]` are distinct. The direct approach scans from `l` to `r` and tracks seen values in a set, returning as soon as it finds a duplicate. In the worst case, it scans the entire range and takes `O(r - l + 1)` time and extra space.

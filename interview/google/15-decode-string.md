@@ -1,5 +1,7 @@
 # Google 面试备考 · 15 字符串解码
 
+[同类练习与自测](../study/01-algorithms.md#解析校验与切分)
+
 **编程练习 · MLE/SWE · Medium**。材料报告日期为 2026-07-29。
 
 把每个 `k[group]` 展开为 `group` 的解码结果重复 `k` 次。组可以嵌套，`k` 可以有多位。题目保证输入合法，只包含小写英文字母、方括号和用于表示正整数重复次数的数字。方括号成对出现，每个重复次数后面紧跟一个左括号，实现可以直接依赖这些条件。[LeetCode 394 · Decode String](https://leetcode.com/problems/decode-string/)

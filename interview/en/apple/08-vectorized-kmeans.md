@@ -1,5 +1,7 @@
 # Apple Interview Prep · 08 Vectorized K-Means
 
+[Related practice and self-checks](../study/02-ml-foundations.md#2-from-a-hand-calculation-to-a-training-loop)
+
 **MLE · Medium**. The source marks this as low frequency, last reported on 2026-03-25 in a phone screen or onsite coding interview (`phone-screen` · `onsite-coding`).
 
 ## Problem and conventions

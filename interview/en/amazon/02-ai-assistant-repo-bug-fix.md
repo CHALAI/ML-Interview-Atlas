@@ -1,5 +1,7 @@
 # Amazon Interview Prep · 02 AI-Assisted Repository Debugging
 
+[Related practice and self-checks](../study/05-interview-practice.md#4-simulate-the-assessment-format-youve-confirmed)
+
 **SWE / MLE · Medium · Online assessment.** The latest report listed in the source material is dated September 30, 2026. It describes a roughly 60-minute debugging exercise in an existing codebase. To practice, use a small project with a README, tests, and two or three bugs. Work from a failing assertion back to the first point where the behavior diverges from what the code promises.
 
 ## A 60-minute workflow

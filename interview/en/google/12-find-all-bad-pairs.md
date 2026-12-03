@@ -1,5 +1,7 @@
 # Google Interview Prep · 12 Find All Bad Pairs with runTest
 
+[Related practice and self-checks](../study/01-algorithms.md#constrained-search-and-partitioning)
+
 **Coding exercise · RS / PhD Intern · Hard.** Based on a single interview report dated November 27, 2025.
 
 Treat each test item as a vertex and each bad pair as an undirected edge. `runTest(S)` returns `True` exactly when `S` contains no edge. The goal is to find **all** bad pairs while minimizing the number of queries. If the bad pairs are `(1,2)` and `(1,3)`, removing 1 and 2 after finding the first pair would cause you to miss the second. [Related hidden-graph query model by Angluin and Chen](https://doi.org/10.1016/J.JCSS.2007.06.006)

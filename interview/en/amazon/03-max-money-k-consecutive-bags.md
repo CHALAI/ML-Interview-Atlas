@@ -1,5 +1,7 @@
 # Amazon Interview Prep · 03 Maximum Money in K Consecutive Bags
 
+[Related practice and self-checks](../study/01-algorithms.md#time-boundaries-and-interval-queries)
+
 **SWE / MLE · Medium · Online assessment.** The source material rates this question as moderately frequent, with the latest report dated September 30, 2026. The exercise gives you nonoverlapping closed intervals `[start, end]`. Each position in an interval holds a nonnegative integer amount `money` of at most `10⁶`, and positions in gaps hold zero. Choose exactly `k` consecutive integer positions on the infinite number line and find the maximum total, then return it modulo `10⁹ + 7`. There are up to `2 × 10⁵` intervals. Positions and `k` can be as large as `10⁹`.
 
 ## Sparse prefix sums

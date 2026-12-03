@@ -1,5 +1,7 @@
 # Amazon Interview Prep · 12 Recursive Schema Validation
 
+[Related practice and self-checks](../study/01-algorithms.md#parsing-validation-and-segmentation)
+
 **RE / MLE · Hard · Live coding.** Based on an interview report dated 2026-03-21. Agree on the interface first. The input is an already parsed JSON tree, a schema is compiled once and reused, and validation returns a list of errors. An empty list means the input passed.
 
 ## Supported Rules

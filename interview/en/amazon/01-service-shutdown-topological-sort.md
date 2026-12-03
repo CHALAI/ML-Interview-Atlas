@@ -1,5 +1,7 @@
 # Amazon Interview Prep · 01 Service Shutdown and Topological Sort
 
+[Related practice and self-checks](../study/01-algorithms.md#graph-traversal-and-dependencies)
+
 **MLE / SWE · Medium · Phone screen and live coding.** The source material lists this as a frequent question, with the latest report dated August 16, 2026.
 
 ## Which services does a shutdown affect?

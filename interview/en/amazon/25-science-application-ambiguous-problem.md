@@ -1,5 +1,7 @@
 # Amazon Interview Prep · 25 Science Application Open-Ended Questions
 
+[Related practice and self-checks](../study/04-ml-systems.md#1-turn-a-vague-request-into-a-measurable-search-task)
+
 **Open-ended problem practice · RS / MLE · Onsite research discussion.** An interview account dated April 29, 2026, mentions a Science Application discussion. Turn a one-sentence business request into a testable goal and explain why you chose it. The official prep page also emphasizes modeling assumptions, experimentation, and scalable implementations. [Amazon · Applied Scientist Interview Prep](https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/applied-scientist)
 
 ## Open with Five Clarifying Questions

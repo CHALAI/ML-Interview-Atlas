@@ -1,5 +1,7 @@
 # Apple Interview Prep · 12 App Store Search System Design
 
+[Related practice and self-checks](../study/04-ml-systems.md#2-retrieve-rank-and-measure-user-benefit)
+
 **MLE.** A single candidate report dated 2026-04-08 lists this question in a phone screen and an onsite system design round (`phone-screen` · `onsite-system-design`).
 
 ## Design prompt and scale

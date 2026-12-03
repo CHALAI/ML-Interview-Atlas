@@ -1,5 +1,7 @@
 # Amazon 面试备考 · 15 摩斯码编解码与 Word Break
 
+[同类练习与自测](../study/01-algorithms.md#解析校验与切分)
+
 **MLE / RS / RE · Hard · 电面、现场编码**。材料为 2026-03-21 的一则记录。练习约定输入字母为小写 `a–z`，有分隔符时用空白分开字母码，无分隔符时用给定词表恢复单词或词序列。词表中的词可以重复使用。 [ITU-R M.1677-1 字母表](https://www.itu.int/dms_pubrec/itu-r/rec/m/R-REC-M.1677-1-200910-I%21%21PDF-E.pdf#page=4)
 
 ## 从字母表到可行切点

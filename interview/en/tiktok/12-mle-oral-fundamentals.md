@@ -1,5 +1,7 @@
 # TikTok Interview Prep · 12 MLE Fundamentals Oral Exam
 
+[Related practice and self-checks](../study/02-ml-foundations.md#1-from-array-statistics-to-reliable-evaluation)
+
 **MLE / RS · Medium.** The source notes rate the frequency as High. The latest report is dated October 15, 2026. The material comes up in phone screens, onsite coding rounds, and project deep dives. Answer each concept in 30–60 seconds. Define it, explain how it works, then name one limitation or a way to check the result.
 
 ## Regularization, normalization, and loss functions

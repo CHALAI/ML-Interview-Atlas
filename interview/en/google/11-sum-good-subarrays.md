@@ -1,5 +1,7 @@
 # Google Interview Prep · 11 Sum the Elements of Constant-Step Subarrays
 
+[Related practice and self-checks](../study/01-algorithms.md#sliding-windows-runs-and-rings)
+
 **Coding exercise · MLE L5 · Medium.** Based on a single interview report dated February 8, 2026.
 
 Given an array of integers, find all contiguous subarrays whose adjacent differences are either all `+1` or all `-1`, and add up the element sums of those subarrays. A single element always qualifies. Count each subarray once per index range. For `[3,5,6,7,6]`, the answer is **82**. The subarray `[6,7,6]` changes direction, so it does not count even though both differences have absolute value 1.

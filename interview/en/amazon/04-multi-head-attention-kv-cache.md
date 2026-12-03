@@ -1,5 +1,7 @@
 # Amazon Interview Prep · 04 Multi-Head Attention, the KV Cache, and GQA
 
+[Related practice and self-checks](../study/03-transformers.md#3-turn-a-full-pass-into-incremental-inference)
+
 **RS · Live coding.** Based on an AGI Applied Scientist interview report dated September 26, 2026. This exercise uses single-layer causal self-attention. Requests in a batch have the same length, each input contains at least one valid token, and both K and V have per-head dimension `d`.
 
 ## The sequence and head axes

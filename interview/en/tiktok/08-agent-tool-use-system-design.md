@@ -1,5 +1,7 @@
 # TikTok Interview Prep · 08 Agent Tool Use System Design
 
+[Related practice and self-checks](../study/04-ml-systems.md#4-answer-from-evidence-and-handle-incomplete-results)
+
 **RS / MLE · Hard.** The source notes list one ByteDance AML (Volcano Engine) report, dated March 20, 2026, covering onsite system design and research rounds. The example uses a read-only assistant that can consult authorized company documents and a release catalog.
 
 **Design exercise.** The assistant needs to chain several lookups for a single request and return an answer with verifiable sources. Establish user permissions, how current the evidence must be, and the latency budget before choosing how to retrieve tools, save checkpoints, and handle partial failures. Use the release catalog as the practice scenario.

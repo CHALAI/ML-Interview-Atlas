@@ -1,5 +1,7 @@
 # Amazon Interview Prep · 10 Org Chart Salary Aggregation
 
+[Related practice and self-checks](../study/01-algorithms.md#graph-traversal-and-dependencies)
+
 **MLE · Medium · Live coding, final round.** Based on an interview report dated 2026-06-27. Before writing code, ask whether the average salary covers direct reports or all descendants in the org chart, and whether it includes the manager.
 
 ## Two Questions About the Same Org Chart

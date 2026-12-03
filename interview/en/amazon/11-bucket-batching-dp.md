@@ -1,5 +1,7 @@
 # Amazon Interview Prep · 11 Dynamic Programming for GPU Document Batching
 
+[Related practice and self-checks](../study/01-algorithms.md#constrained-search-and-partitioning)
+
 **RS / MLE · Hard · Phone screen.** Based on a single interview report dated 2026-04-28. Sort `K` documents by length and split them into exactly `G` nonempty contiguous batches. Pad every document in a batch to that batch's maximum length. The sum of the original document lengths is fixed, so minimizing the total padded length also minimizes the amount of padding. A nonempty input requires `1 ≤ G ≤ K`, and the exercise allows empty input with zero batches.
 
 ## From Two Batches to G Batches

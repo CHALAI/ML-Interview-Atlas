@@ -1,5 +1,7 @@
 # Google Interview Prep · 18 ML Fundamentals and Research Deep Dive
 
+[Related practice and self-checks](../study/02-ml-foundations.md#4-debug-from-shapes-and-evidence)
+
 **ML oral exam and project follow-ups · MLE / RS**. The latest record is dated 2026-09-12 and covers phone interviews, technical screens, and on-site technical or research rounds. For a timed practice session, spend 10 minutes on your résumé, 20 on fundamentals and derivations, 15 on your specialty, and 15 on a project deep dive. Follow the format in your interview invitation for the actual round.
 
 ## Fundamentals · Prepare one diagnostic for each concept

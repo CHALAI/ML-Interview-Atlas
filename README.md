@@ -1,3 +1,5 @@
 # OceanOfSeas
 
-[MLE / RS 面试练习（中文版）](interview/README.md) · [MLE / RS interview practice (English)](interview/en/README.md)
+**MLE / RS** · [学习路线](interview/study/README.md) · [Study Guide](interview/en/study/README.md)
+
+[公司面试目录](interview/README.md) · [Company interview guides](interview/en/README.md)

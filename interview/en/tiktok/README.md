@@ -1,6 +1,6 @@
 # TikTok / ByteDance Interview Prep for MLEs and Research Scientists
 
-[简体中文](../../tiktok/README.md)
+[Study guide](../study/README.md) · [简体中文](../../tiktok/README.md)
 
 If you’re switching from another company’s interview formats, start with the [shared interview preparation guide](../README.md).
 

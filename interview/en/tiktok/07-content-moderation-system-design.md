@@ -1,5 +1,7 @@
 # TikTok Interview Prep · 07 Content Moderation System Design
 
+[Related practice and self-checks](../study/04-ml-systems.md#3-process-batches-budget-throughput-and-recover-after-failure)
+
 **MLE / SWE · Hard.** The source notes rate the frequency as Medium. The most recent report is dated August 12, 2026, and describes an onsite system design round.
 
 **Design exercise.** Design content moderation for a short-video platform, from upload and automated decisions to human review and appeals. A follow-up might change just one stage, such as adding rolling review of livestreams or re-reviewing historical content after a new rule takes effect. The throughput and latency figures below are whiteboard estimates.

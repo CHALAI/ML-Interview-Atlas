@@ -1,5 +1,7 @@
 # Amazon Interview Prep · 09 Implement Sigmoid, Softmax, and Attention from Scratch
 
+[Related practice and self-checks](../study/03-transformers.md#1-implement-the-numerical-primitives)
+
 **RS · Medium · Phone screen.** A single report dated July 20, 2026 describes three short exercises interleaved with a project deep dive. Practice writing all three functions in NumPy and explaining the normalization axis, matrix shapes, and numerical stability as you go.
 
 ## Three primitives

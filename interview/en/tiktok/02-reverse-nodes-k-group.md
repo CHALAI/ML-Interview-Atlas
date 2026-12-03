@@ -1,5 +1,7 @@
 # TikTok Interview Practice · 02 Reverse Nodes in K-Group
 
+[Related practice and self-checks](../study/01-algorithms.md#updating-state-and-rewiring-pointers)
+
 **MLE / SWE · Hard.** The practice material rates the frequency as Medium, with the latest report dated 2026-08-06. The problem appeared in phone screens and onsite coding rounds.
 
 Given the head of an acyclic singly linked list and a positive integer `k`, rewrite the `next` pointers in place and return the new head. Values can repeat. Before coding, confirm whether to reverse the nodes within each group or reverse the order of the groups, and ask how to handle a final group with fewer than `k` nodes. The list `1 → 2 → 3 → 4 → 5` with `k=3` illustrates the three conventions.

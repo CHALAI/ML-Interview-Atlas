@@ -1,5 +1,7 @@
 # Google Interview Prep · 19 Google Hiring Assessment
 
+[Related practice and self-checks](../study/05-interview-practice.md#4-simulate-the-assessment-format-youve-confirmed)
+
 **Online assessment prep · MLE / RS.** The latest candidate report in the materials is dated 2026-09-03. It describes a version that covers work style and workplace judgment. Use the actual invitation and assessment page to confirm the question types, number of questions, deadline, and rules. The two practice scenarios below are designed to help you reflect on how you make decisions.
 
 ## Question formats and how to answer

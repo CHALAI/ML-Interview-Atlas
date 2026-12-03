@@ -1,5 +1,7 @@
 # TikTok 面试备考 · 04 递减收益鱼塘的最大渔获
 
+[同类练习与自测](../study/01-algorithms.md#top-k选择和贪心)
+
 **RS · Medium**。材料标为单次报告，日期为 2026-10-09，轮次为技术筛选。
 
 第 `i` 个鱼塘当前每小时能捕 `M[i]` 条鱼。每捕鱼一小时，只有被选鱼塘的下一小时收益减 1。给定总时长 `K`，返回最大渔获的精确整数。先确认收益是否可以为负。下面约定 `M[i]` 和 `K` 为非负整数，收益最低为 0，全部耗尽后的剩余小时收益为 0。[LC 1648 · Sell Diminishing-Valued Colored Balls](https://leetcode.com/problems/sell-diminishing-valued-colored-balls/)

@@ -1,5 +1,7 @@
 # Amazon Interview Prep · 24 FAR Paper Reading and Technical Discussion
 
+[Related practice and self-checks](../study/05-interview-practice.md#2-build-a-research-defense-around-the-evidence)
+
 **Research paper discussion preparation · RS / MLE.** A FAR interview account dated March 21, 2026, describes receiving a paper 48 hours in advance. The interview included about 30–35 minutes on the paper and 20–25 minutes on Leadership Principles. Use the DeepSeek-V3 technical report as the reading exercise below.
 
 ## Seven Questions for a One-Page Outline

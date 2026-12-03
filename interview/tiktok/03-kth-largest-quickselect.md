@@ -1,5 +1,7 @@
 # TikTok 面试备考 · 03 数组中的第 K 大元素
 
+[同类练习与自测](../study/01-algorithms.md#top-k选择和贪心)
+
 **MLE · Medium · phone screen**。材料标为单次报告，日期为 2026-10-13，出现在 TikTok Ads / Search 面试。题设禁用堆，只需找到第 `k` 大的值。重复值也占名次，例如 `[8, 8, 3]` 的第 2 大仍是 8。开写前确认能否原地修改数组，以及线性时间要求是期望还是最坏情况。[LC 215](https://leetcode.com/problems/kth-largest-element-in-an-array/)
 
 ## 随机三路 Quickselect

@@ -1,5 +1,7 @@
 # Apple Interview Prep · 07 Transformer Multi-Head Attention and Masks
 
+[Related practice and self-checks](../study/03-transformers.md#2-add-heads-and-masks-to-the-same-attention-function)
+
 **MLE · Medium**. The source records this as low frequency, last reported on 2026-06-16 in phone screens and onsite coding interviews.
 
 ## Start with tensor shapes on the whiteboard

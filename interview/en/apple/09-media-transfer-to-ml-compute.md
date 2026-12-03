@@ -1,5 +1,7 @@
 # Apple Interview Prep · 09 Large-Scale Media Migration and GPU Data Pipelines
 
+[Related practice and self-checks](../study/04-ml-systems.md#3-process-batches-budget-throughput-and-recover-after-failure)
+
 **MLE / Infra Eng / SWE · Hard · tech screen**. The source records one report, dated 2026-08-08.
 
 Move 200 TB of images and videos from an on-premises data center to a cloud GPU cluster. First ask whether this is a one-time migration or an ongoing incremental transfer, what read rate the source disks can sustain, what bandwidth is available on dedicated and shared links, how file sizes are distributed, and whether the deadline includes verification and handoff. Assume **verification must finish within 72 hours**. Reserve 12 hours for setup, wrap-up, and recovery from failures, leaving 60 hours for the bulk transfer.

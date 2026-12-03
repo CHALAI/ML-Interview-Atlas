@@ -1,5 +1,7 @@
 # Amazon Interview Prep · 16 Search Ranking and Online Experimentation
 
+[Related practice and self-checks](../study/04-ml-systems.md#2-retrieve-rank-and-measure-user-benefit)
+
 **System design exercise · RS / MLE · Hard.** An Applied Scientist L5 interview report dated 2026-04-29 mentions search ranking and experimentation. The exercise is to design an e-commerce product search that returns relevant, purchasable products for a query and to test whether a revised ranking increases orders.
 
 ## From a Million Products to One Page of Results

@@ -1,5 +1,7 @@
 # Apple 面试备考 · 12 App Store 搜索系统设计
 
+[同类练习与自测](../study/04-ml-systems.md#2-从召回到排序再验证用户收益)
+
 **MLE**。材料记为单次报告，日期为 2026-04-08，轮次标为电话筛选和现场系统设计（`phone-screen` · `onsite-system-design`）。
 
 ## 题目与规模

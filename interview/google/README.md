@@ -1,6 +1,6 @@
 # Google 与 Google DeepMind 面试备考
 
-[English](../en/google/README.md)
+[学习路线](../study/README.md) · [English](../en/google/README.md)
 
 [跨公司备考总览](../README.md)
 

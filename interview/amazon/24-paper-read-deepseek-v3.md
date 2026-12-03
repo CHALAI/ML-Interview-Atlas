@@ -1,5 +1,7 @@
 # Amazon 面试备考 · 24 FAR 读论文与技术讨论
 
+[同类练习与自测](../study/05-interview-practice.md#2-从项目证据到论文答辩)
+
 **研究论文讨论准备 · RS / MLE**。2026-03-21 的一则 FAR 面经记录了提前 48 小时收到论文，现场约 30–35 分钟讨论论文，另有 20–25 分钟 Leadership Principles 行为题。下面用 DeepSeek-V3 技术报告作阅读练习。
 
 ## 一页读稿的七个问题

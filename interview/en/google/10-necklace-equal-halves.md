@@ -1,5 +1,7 @@
 # Google Interview Prep · 10 Cut a Necklace to Split D and R Evenly
 
+[Related practice and self-checks](../study/01-algorithms.md#sliding-windows-runs-and-rings)
+
 **Coding exercise · MLE L4 · Hard.** Based on an interview report dated May 3, 2026. This exercise interprets an even split as giving each half the same number of beads of each type.
 
 Given a circular necklace containing equal numbers of `D` and `R` beads and no other types, find two cuts that divide it into segments of equal length, with equal counts of `D` across the segments and equal counts of `R` across the segments. The cuts are given as bead indices, where `i` means a cut just before bead `i`.

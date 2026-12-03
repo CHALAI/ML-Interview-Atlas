@@ -1,6 +1,6 @@
 # MLE and Research Scientist Interview Practice
 
-[简体中文](../README.md)
+[Study guide and self-checks](study/README.md) · [简体中文](../README.md)
 
 ## Company Guides
 

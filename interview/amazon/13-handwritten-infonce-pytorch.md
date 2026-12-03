@@ -1,5 +1,7 @@
 # Amazon 面试备考 · 13 手写 PyTorch InfoNCE
 
+[同类练习与自测](../study/02-ml-foundations.md#3-从相似度排序到训练向量)
+
 **RS / MLE · Medium · 电面、现场编码**。材料为 2026-02-10 的一则 Applied Scientist 实习面试记录。给同一设备上的两批非零浮点向量 `q, k ∈ ℝ^{B×D}`，下标相同的是正例，其余组内配对是负例。返回可反向传播的标量。
 
 ## 把配对写成两个分类问题

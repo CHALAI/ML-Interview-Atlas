@@ -1,5 +1,7 @@
 # Apple Interview Prep · 16 Prioritization, Collaboration, and Team Fit
 
+[Related practice and self-checks](../study/05-interview-practice.md#3-turn-the-same-project-into-a-behavioral-story)
+
 **Behavioral / HM · MLE / RS.** The source material lists the frequency as High and the most recent report as 2026-10-07. These questions can appear in a phone screen, an onsite behavioral interview, or a project deep dive. Choose real projects of your own that relate to the target team's product, collaborators, and technical constraints.
 
 Use this note to practice behavioral and team-fit interviews. Write down the project facts first, then select a story that answers the prompt at hand. For interview rounds and preparation order, see the [Apple interview guide](README.md).

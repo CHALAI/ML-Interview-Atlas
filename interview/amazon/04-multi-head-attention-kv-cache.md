@@ -1,5 +1,7 @@
 # Amazon 面试备考 · 04 多头注意力、KV Cache 与 GQA
 
+[同类练习与自测](../study/03-transformers.md#3-把整段前向改成增量推理)
+
 **RS · 现场编码**。材料记录为 2026-09-26 的一次 AGI Applied Scientist 面试。练习采用单层因果自注意力，同一批请求长度相同，每次输入至少一个有效 token，K 和 V 的每头宽度均为 `d`。
 
 ## 两个容易写错的轴

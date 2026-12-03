@@ -1,5 +1,7 @@
 # Google Interview Prep · 05 Top-K Frequent Keys in Large Logs
 
+[Related practice and self-checks](../study/01-algorithms.md#top-k-selection-and-greedy-algorithms)
+
 **SWE / MLE · Medium**. The interview reports list the frequency as Medium. The latest recorded appearance was 2026-07-19, and the problem appeared in phone interviews and onsite coding rounds.
 
 Given an integer array or a log, return the `K` keys with the highest frequency. For a log, first confirm whether the keys are users, IP addresses, or words and whether ties at rank `K` can be broken arbitrarily. For example, if the message counts are `A:3, B:1, C:1` and `K=2`, either `[A,B]` or `[A,C]` is valid when either tied key can be chosen. [LC 347](https://leetcode.com/problems/top-k-frequent-elements/)

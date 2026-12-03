@@ -1,5 +1,7 @@
 # TikTok Interview Prep · 11 Hiring Manager Final Round and Behavioral Interview
 
+[Related practice and self-checks](../study/05-interview-practice.md#3-turn-the-same-project-into-a-behavioral-story)
+
 **MLE / RS · Medium.** The source notes rate the frequency as High. The latest report is dated August 17, 2026, and describes a final round or onsite behavioral interview. Some interviewers explicitly ask for a project you haven't discussed in earlier rounds. Prepare a backup project so you can switch on the spot.
 
 For general STAR preparation, see the [interview prep overview](../README.md). This note covers how to pick evidence that answers a follow-up from a direct manager or director.

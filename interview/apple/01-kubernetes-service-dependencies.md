@@ -1,5 +1,7 @@
 # Apple 面试备考 · 01 Kubernetes 服务过滤与依赖链
 
+[同类练习与自测](../study/01-algorithms.md#图遍历和依赖)
+
 **MLE / Infra Eng / SWE · Medium · onsite coding**。材料标为单次报告，日期为 2026-05-14。
 
 练习用一个按字符串服务 ID 索引的快照。每条记录有 `attrs`、`status` 和 `depends_on`。第一问筛出匹配全部指定属性的服务 ID，空过滤条件匹配全部记录。第二问给定起点和方向，返回可达服务的状态、遍历边、缺失依赖和回边。查链前确认方向，`api → db` 表示 API 依赖数据库。查 `api` 的上游沿原边走，查 `db` 的下游则沿反边找受影响的服务。真实环境里可以用 `namespace/name` 作单集群唯一 ID，服务依赖和健康状态要明确各自的数据来源。原生 Service 对象用于访问后端端点。[Kubernetes Service 文档](https://kubernetes.io/docs/concepts/services-networking/service/)

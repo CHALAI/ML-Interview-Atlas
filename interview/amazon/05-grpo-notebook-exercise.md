@@ -1,5 +1,7 @@
 # Amazon 面试备考 · 05 GRPO Notebook 练习
 
+[同类练习与自测](../study/03-transformers.md#5-把奖励优势和训练目标连起来)
+
 **RS · 现场编码**。材料是 2026-09-26 的一则 AGI Applied Scientist 面试记录，提到用 NumPy 处理过程奖励与 `shape reward`。题面没有给出后者的定义或函数签名。先问分数属于整条回答、一步还是一个 token，并确认 `shape` 指格式约束还是对已有奖励做调整。
 
 ## 先写出一个可验证的奖励

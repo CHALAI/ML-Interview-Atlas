@@ -1,5 +1,7 @@
 # Apple 面试备考 · 14 Apple News 搜索系统设计（无 ML）
 
+[同类练习与自测](../study/04-ml-systems.md#1-把模糊需求变成可测的检索任务)
+
 **MLE**。材料标为单次报告，日期为 2025-12-18，轮次为电话筛选和现场系统设计（`phone-screen` · `onsite-system-design`）。
 
 ## 系统设计题与规模假设

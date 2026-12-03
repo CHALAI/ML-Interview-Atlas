@@ -1,5 +1,7 @@
 # Google 面试备考 · 01 区间调度与资源分配
 
+[同类练习与自测](../study/01-algorithms.md#时间边界和区间查询)
+
 **岗位**　SWE / MLE　　**方向**　区间、最小堆、贪心　　**核心题**　[LC 253 · Meeting Rooms II](https://leetcode.com/problems/meeting-rooms-ii/)
 
 **练习题**　给定一组起止时刻，求最少房间数，再返回每个输入区间分到的房号。下面用半开区间，同一时刻退房后可立即复用。

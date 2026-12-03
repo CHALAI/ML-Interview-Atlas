@@ -1,5 +1,7 @@
 # Google Interview Prep · 15 Decode String
 
+[Related practice and self-checks](../study/01-algorithms.md#parsing-validation-and-segmentation)
+
 **Coding exercise · MLE/SWE · Medium**. The source report is dated 2026-07-29.
 
 Expand each `k[group]` to `k` copies of the decoded `group`. Groups can nest, and `k` can have multiple digits. The input is guaranteed to be valid and contains only lowercase English letters, square brackets, and digits representing positive repetition counts. Brackets are balanced, and an opening bracket immediately follows each repetition count. The implementation can rely on these guarantees. [LeetCode 394 · Decode String](https://leetcode.com/problems/decode-string/)

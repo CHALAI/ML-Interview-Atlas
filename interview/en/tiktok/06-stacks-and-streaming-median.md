@@ -1,5 +1,7 @@
 # TikTok Interview Practice · 06 MinStack, MaxStack, and Streaming Median
 
+[Related practice and self-checks](../study/01-algorithms.md#updating-state-and-rewiring-pointers)
+
 **MLE / SWE · Hard.** The notes rate the frequency as low and list 2026-10-20 as the report date. This exercise appeared in phone screens and on-site coding rounds.
 
 **Problem.** Design a stack that supports top, minimum, and maximum queries, then design a median finder that accepts insertions in any order. The follow-up also allows deletion by insertion ID. Reading from an empty structure raises `IndexError`. Removing an unregistered ID raises `KeyError`.

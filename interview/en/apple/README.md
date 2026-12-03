@@ -1,6 +1,6 @@
 # Apple MLE / RS Interview Prep
 
-[简体中文](../../apple/README.md)
+[Study guide](../study/README.md) · [简体中文](../../apple/README.md)
 
 [Back to the interview guides and shared preparation](../README.md)
 

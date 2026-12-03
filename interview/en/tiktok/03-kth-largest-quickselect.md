@@ -1,5 +1,7 @@
 # TikTok Interview Practice · 03 Kth Largest Element in an Array
 
+[Related practice and self-checks](../study/01-algorithms.md#top-k-selection-and-greedy-algorithms)
+
 **MLE · Medium · Phone screen.** The practice material cites one report dated 2026-10-13 from a TikTok Ads / Search interview. The problem rules out heaps and asks for the kth largest value. Duplicates count toward the rank. For example, the second largest value in `[8, 8, 3]` is 8. Before coding, confirm whether you can modify the array in place and whether the linear-time requirement is in expectation or in the worst case. [LC 215](https://leetcode.com/problems/kth-largest-element-in-an-array/)
 
 ## Randomized Three-Way Quickselect

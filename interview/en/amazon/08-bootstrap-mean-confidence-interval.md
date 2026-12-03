@@ -1,5 +1,7 @@
 # Amazon Interview Prep · 08 Bootstrapping a Confidence Interval for the Mean
 
+[Related practice and self-checks](../study/02-ml-foundations.md#1-from-array-statistics-to-reliable-evaluation)
+
 **RS / MLE · Medium · Phone screen.** Based on a single report dated August 14, 2026. Agree on a one-dimensional sample of finite values, the number of resamples `B`, the confidence level, and the random seed. This exercise assumes independent and identically distributed observations and uses a percentile interval.
 
 ## From a loop to NumPy

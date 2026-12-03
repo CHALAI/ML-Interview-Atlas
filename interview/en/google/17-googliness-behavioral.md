@@ -1,5 +1,7 @@
 # Google Interview Prep · 17 Behavioral Interview (Googliness)
 
+[Related practice and self-checks](../study/05-interview-practice.md#3-turn-the-same-project-into-a-behavioral-story)
+
 **Behavioral interview prep · MLE / RS.** The latest account in the notes is dated 2026-10-16. Candidates describe a standalone 45-minute behavioral interview, brief behavioral questions within a technical round, and an entire round spent discussing one project. Check the recruiter's instructions for the format and number of questions. For these exercises, choose stories from projects you worked on and prepare evidence you can verify.
 
 ## Prepare STAR stories from firsthand experience

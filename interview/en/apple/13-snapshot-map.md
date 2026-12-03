@@ -1,5 +1,7 @@
 # Apple Interview Prep · 13 Key-Value Store with Snapshots
 
+[Related practice and self-checks](../study/01-algorithms.md#time-boundaries-and-interval-queries)
+
 **MLE · single candidate report.** The report is dated 2025-12-09 and places the exercise in a phone screen or onsite system design round.
 
 **Coding exercise.** Implement `SnapshotMap`. `put` sets the current value and `get` reads it. `snapshot()` returns an ID starting at 0, freezes the current state, and must run in `O(1)`. `getSnapshot(id, key)` reads from the specified snapshot and returns an empty string if the key was unset at the time. Assume every snapshot ID used in a query has already been created.

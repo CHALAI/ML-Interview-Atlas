@@ -1,6 +1,6 @@
 # Google and Google DeepMind Interview Prep
 
-[简体中文](../../google/README.md)
+[Study guide](../study/README.md) · [简体中文](../../google/README.md)
 
 [Interview preparation across companies](../README.md)
 

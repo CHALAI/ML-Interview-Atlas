@@ -1,5 +1,7 @@
 # Amazon Interview Prep · 21 Transformers and Attention Deep Dive
 
+[Related practice and self-checks](../study/03-transformers.md#3-turn-a-full-pass-into-incremental-inference)
+
 **Technical oral interview · RS / MLE · Medium.** The source records a discussion dated September 28, 2026. Start by writing out the attention tensor shapes, then explain how the architecture affects long contexts and inference costs.
 
 ## Three equations to write on the whiteboard

@@ -1,5 +1,7 @@
 # Apple Interview Prep · 10 RAG Chatbot System Design
 
+[Related practice and self-checks](../study/04-ml-systems.md#4-answer-from-evidence-and-handle-incomplete-results)
+
 **MLE.** A single candidate report dated 2026-06-10 lists this question in a phone screen and an onsite system design round (`phone-screen` · `onsite-system-design`). The onsite also had a multimodal GenAI variant.
 
 ## Design prompt and practice assumptions

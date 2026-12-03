@@ -1,5 +1,7 @@
 # Apple 面试备考 · 04 U-Net 调试
 
+[同类练习与自测](../study/02-ml-foundations.md#4-用形状和证据定位故障)
+
 **MLE · Medium · phone screen**。材料标为单次报告，日期为 2026-02-25。
 
 ## 题目与四处检查

@@ -1,5 +1,7 @@
 # Amazon Interview Prep · 05 GRPO Notebook Exercise
 
+[Related practice and self-checks](../study/03-transformers.md#5-connect-rewards-advantages-and-the-training-objective)
+
 **RS · Live coding.** An AGI Applied Scientist interview report dated September 26, 2026 mentions using NumPy for process rewards and a `shape reward`. The prompt gives neither a definition nor a function signature for the latter. Confirm whether a score applies to a whole completion, a step, or a token, and whether `shape` refers to a formatting constraint or shaping an existing reward.
 
 ## Define a reward you can test

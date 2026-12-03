@@ -1,5 +1,7 @@
 # Amazon 面试备考 · 20 Applied Scientist / MLE 项目深挖
 
+[同类练习与自测](../study/05-interview-practice.md#1-用一张项目卡练深挖)
+
 **项目深挖准备 · RS / MLE · 电面、现场深挖、研究面**。材料的一则记录日期为 2026-09-16。准备一个能从问题讲到实验或上线结果的项目，也准备一句博士研究方向。Amazon 的 Applied Scientist 备考指南列出了知识深度与广度、技术分享和行为面等考察内容。 [Amazon · Applied Scientist Interview Prep](https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/applied-scientist)
 
 ## 一页项目提纲

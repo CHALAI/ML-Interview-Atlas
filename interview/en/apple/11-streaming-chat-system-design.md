@@ -1,5 +1,7 @@
 # Apple Interview Prep · 11 Streaming Chat System Design
 
+[Related practice and self-checks](../study/04-ml-systems.md#4-answer-from-evidence-and-handle-incomplete-results)
+
 **MLE · phone screen / onsite system design.** A single candidate report dated 2026-05-26 also describes a similar question in an SWE round. The exercise is to design a conversational assistant that streams replies and preserves conversations across devices.
 
 ## Requirements and performance targets

@@ -1,5 +1,7 @@
 # Apple Interview Prep · 02 Bag-of-Words Similarity Search
 
+[Related practice and self-checks](../study/02-ml-foundations.md#3-from-similarity-ranking-to-learning-embeddings)
+
 **MLE · Medium · phone screen**. The source labels this as a single report dated 2026-05-05.
 
 ## Problem and Conventions

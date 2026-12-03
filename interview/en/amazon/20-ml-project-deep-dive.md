@@ -1,5 +1,7 @@
 # Amazon Interview Prep · 20 Applied Scientist / MLE Project Deep Dive
 
+[Related practice and self-checks](../study/05-interview-practice.md#1-practice-a-project-deep-dive-from-a-one-page-brief)
+
 **Project deep-dive preparation · RS / MLE · Phone screens, onsite deep dives, and research interviews.** One interview account is dated September 16, 2026. Prepare a project you can explain from the original problem through experiment or deployment results. Prepare a sentence about your PhD research area as well. Amazon's Applied Scientist prep guide lists technical breadth and depth, technical presentations, and behavioral interviews among its assessment areas. [Amazon · Applied Scientist Interview Prep](https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/applied-scientist)
 
 ## One-Page Project Outline

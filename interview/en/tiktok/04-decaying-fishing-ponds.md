@@ -1,5 +1,7 @@
 # TikTok Interview Practice · 04 Maximum Catch from Diminishing-Return Fishing Ponds
 
+[Related practice and self-checks](../study/01-algorithms.md#top-k-selection-and-greedy-algorithms)
+
 **RS · Medium.** The practice material cites one technical screen report dated 2026-10-09.
 
 Pond `i` currently yields `M[i]` fish per hour. After each hour of fishing, only the chosen pond's yield for the next hour drops by 1. Given `K` total hours, return the exact maximum catch as an integer. Confirm whether yields can be negative. Here `M[i]` and `K` are nonnegative integers, yields bottom out at 0, and any hours left after all ponds are exhausted contribute 0 fish. [LC 1648 · Sell Diminishing-Valued Colored Balls](https://leetcode.com/problems/sell-diminishing-valued-colored-balls/)

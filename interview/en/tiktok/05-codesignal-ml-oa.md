@@ -1,5 +1,7 @@
 # TikTok Interview Practice · 05 CodeSignal ML / RS Online Assessment
 
+[Related practice and self-checks](../study/02-ml-foundations.md#2-from-a-hand-calculation-to-a-training-loop)
+
 **MLE / RS · Hard · Online assessment.** A single report dated 2026-01-04 describes a 70-minute, 10-question assessment for a ByteDance research scientist internship. In a mock session, allow 24 minutes for the six concept questions, 8 minutes each for the hand calculation and array exercises, 12 minutes each for bagging and K-means, and 6 minutes to review.
 
 Use the four worked exercises and interfaces below to check your understanding. When you get the actual template, check the input shapes, return types, and tie-breaking rules first.

@@ -1,5 +1,7 @@
 # Google Interview Prep · 01 Interval Scheduling and Resource Allocation
 
+[Related practice and self-checks](../study/01-algorithms.md#time-boundaries-and-interval-queries)
+
 **Roles**　SWE / MLE　　**Topics**　Intervals, min-heaps, greedy algorithms　　**Core problem**　[LC 253 · Meeting Rooms II](https://leetcode.com/problems/meeting-rooms-ii/)
 
 **Practice problem**　Given a list of start and end times, find the minimum number of rooms, then return the room assigned to each input interval. The examples below use half-open intervals, so a room becomes available as soon as the previous booking ends.

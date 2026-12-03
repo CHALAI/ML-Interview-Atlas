@@ -1,5 +1,7 @@
 # Amazon Interview Prep · 19 Leadership Principles Behavioral Interviews
 
+[Related practice and self-checks](../study/05-interview-practice.md#3-turn-the-same-project-into-a-behavioral-story)
+
 **Behavioral interview preparation · Phone screens, onsite interviews, and final rounds.** The latest entry in the notes is dated October 3, 2026. Amazon's Applied Scientist prep guide suggests using STAR to describe specific experiences and including data where applicable. A research story can start with a judgment call, an experiment, a collaboration, or a deployment outcome. [Amazon · Applied Scientist Interview Prep](https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/applied-scientist)
 
 ## Story Matrix for the 16 Principles

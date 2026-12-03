@@ -1,5 +1,7 @@
 # Google Interview Prep · 20 DeepMind Research Scientist Paper Presentation and Defense
 
+[Related practice and self-checks](../study/05-interview-practice.md#2-build-a-research-defense-around-the-evidence)
+
 **Research presentation and defense · RS.** A candidate report dated 2026-08-13 describes a round where you present a paper you contributed to and answer follow-up questions about the research. Use your invitation to confirm the presentation length and format. Bring your actual results figures, ablation experiments, and records of who did what, and rehearse with the framework below.
 
 ## Summarize the paper in five sentences

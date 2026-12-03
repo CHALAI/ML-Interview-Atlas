@@ -1,5 +1,7 @@
 # Amazon Interview Prep · 15 Morse Code Encoding, Decoding, and Word Break
 
+[Related practice and self-checks](../study/01-algorithms.md#parsing-validation-and-segmentation)
+
 **MLE / RS / RE · Hard · Phone screen, live coding.** Based on an interview report dated 2026-03-21. In this exercise, the input alphabet is lowercase `a–z`. When delimiters are present, whitespace separates letter codes. When there are no delimiters, use a supplied vocabulary to recover a single word or a sequence of words. Each vocabulary word can be used repeatedly. [ITU-R M.1677-1 · Alphabet](https://www.itu.int/dms_pubrec/itu-r/rec/m/R-REC-M.1677-1-200910-I%21%21PDF-E.pdf#page=4)
 
 ## From the Alphabet to Feasible Split Points

@@ -1,5 +1,7 @@
 # Google 面试备考 · 05 大日志中的 Top-K 高频键
 
+[同类练习与自测](../study/01-algorithms.md#top-k选择和贪心)
+
 **SWE / MLE · Medium**。材料记录频次为 Medium，最近一次为 2026-07-19，出现在电面和 onsite coding。
 
 给定整数数组或日志，返回出现次数最多的 `K` 个键。日志题先确认取用户、IP 还是单词，以及第 `K` 名并列时能否任选。例：发言计数为 `A:3, B:1, C:1`，`K=2`，允许并列任选时返回 `[A,B]` 或 `[A,C]`。[LC 347](https://leetcode.com/problems/top-k-frequent-elements/)

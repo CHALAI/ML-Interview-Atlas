@@ -1,5 +1,7 @@
 # Amazon Interview Prep · 07 NumPy Mean, Variance, and Maximum Likelihood
 
+[Related practice and self-checks](../study/02-ml-foundations.md#1-from-array-statistics-to-reliable-evaluation)
+
 **RS / MLE · Live coding.** An Applied Scientist interview report dated September 1, 2026 describes a maximum likelihood follow-up after the coding exercise. First confirm the reduction axis, the variance denominator, and how to handle empty inputs.
 
 ## Compute the mean, then sum the squared deviations

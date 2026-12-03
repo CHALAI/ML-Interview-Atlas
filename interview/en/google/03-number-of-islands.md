@@ -1,5 +1,7 @@
 # Google Interview Prep · 03 Number of Islands
 
+[Related practice and self-checks](../study/01-algorithms.md#graph-traversal-and-dependencies)
+
 **SWE / MLE · Medium**. The interview reports list the frequency as Medium. The latest recorded appearance was 2026-09-30, and the problem appeared in phone interviews and onsite coding rounds.
 
 **Practice problem**　Given a rectangular binary grid, return the number of four-connected groups of land cells while preserving the input grid. For the follow-up, start with a map entirely covered by water, add one land cell at a time, and report the current number of islands after each addition.

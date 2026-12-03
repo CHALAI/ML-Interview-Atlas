@@ -1,5 +1,7 @@
 # Google Interview Prep · 14 Multi-Source BFS for Nearest Taxis and Signal Propagation
 
+[Related practice and self-checks](../study/01-algorithms.md#graph-traversal-and-dependencies)
+
 **Coding exercise · MLE / SWE · Medium**. The most recent source report is dated 2026-09-08. The exercise uses a rectangular grid. The main problem asks for the distance from each cell to its nearest source. The follow-up asks how long a signal takes to reach every target.
 
 Moving one cell takes one unit of time, and you can move up, down, left, or right. **Enqueue every source at distance 0**, then run BFS once. BFS processes cells in order of increasing distance, so a cell's first enqueue already gives its distance from the nearest source. 01 Matrix and the nearest-taxi problem return the distance for each cell. Rotting Oranges and the signal propagation problem take the maximum distance among the targets. Return `-1` if any target is unreachable and 0 if there are no targets. [LC 542 · 01 Matrix](https://leetcode.com/problems/01-matrix/) · [LC 994 · Rotting Oranges](https://leetcode.com/problems/rotting-oranges/)

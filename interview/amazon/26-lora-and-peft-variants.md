@@ -1,5 +1,7 @@
 # Amazon 面试备考 · 26 LoRA 与 PEFT 变体
 
+[同类练习与自测](../study/03-transformers.md#4-微调时追踪哪些权重在变)
+
 **技术口试与实现练习 · RS / MLE · Medium**。一则记录（2026-03-29）提到 LoRA 和 PEFT。下面的 PyTorch 练习从冻结的线性层出发加入 LoRA，验证参数、梯度与合并输出，再讨论 rank、目标层和显存之间的取舍。
 
 ## 白板推导和 PyTorch 实现

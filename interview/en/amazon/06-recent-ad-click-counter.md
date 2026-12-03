@@ -1,5 +1,7 @@
 # Amazon Interview Prep · 06 Counting Recent Ad Clicks
 
+[Related practice and self-checks](../study/01-algorithms.md#time-boundaries-and-interval-queries)
+
 **RS / MLE · Phone screen.** Based on a report dated September 11, 2026. Given a stream of `(ad_id, time)` events, support queries for an ad's click count over a recent time window. Confirm the time unit, whether the window size is fixed, whether the left endpoint is included, and whether events can arrive late.
 
 ## Fixed window with a deque and a count map

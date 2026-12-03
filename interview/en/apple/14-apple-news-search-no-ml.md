@@ -1,5 +1,7 @@
 # Apple Interview Prep · 14 Apple News Search System Design Without ML
 
+[Related practice and self-checks](../study/04-ml-systems.md#1-turn-a-vague-request-into-a-measurable-search-task)
+
 **MLE.** A single candidate report dated 2025-12-18 lists this question in a phone screen and an onsite system design round (`phone-screen` · `onsite-system-design`).
 
 ## Design prompt and scale assumptions
