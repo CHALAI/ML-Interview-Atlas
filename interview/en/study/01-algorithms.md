@@ -2,7 +2,7 @@
 
 [Study guide](README.md) · [简体中文](../../study/01-algorithms.md)
 
-Start with graph traversal. For each topic, try the first core problem and then do the transfer exercise from memory. Before optimizing, write a brute-force check for tiny inputs. When you review, name the state or invariant in one sentence and give an input for which it would fail.
+Start with graph traversal. For each topic, try the first core problem and then attempt the transfer exercise. Refer to the other notes in the group when you encounter an unfamiliar operation. Before optimizing, write a brute-force check for tiny inputs. When you review, name the state or invariant in one sentence and give an input for which it would fail.
 
 ## Graph Traversal and Dependencies
 
@@ -10,7 +10,7 @@ Start with graph traversal. For each topic, try the first core problem and then 
 
 **Extra practice** · [Kubernetes Service Dependencies](../apple/01-kubernetes-service-dependencies.md) → [Org Chart Salary Aggregation](../amazon/10-org-chart-salary-aggregation.md)
 
-In Number of Islands, track which nodes the queue has already discovered. For multiple sources, enqueue all of them first so the first visit establishes the shortest distance. In a dependency graph, establish edge direction before finding downstream impacts, processing services in dependency order, or rolling up `(sum, headcount)` from a subtree.
+In Number of Islands, mark nodes as visited as soon as you discover them. With unit-length edges, enqueue all sources first so the first visit establishes the shortest distance. In a dependency graph, establish edge direction before finding downstream impacts, processing services in dependency order, or rolling up `(sum, headcount)` from a subtree.
 
 **Try it.** Both `api` and `worker` depend on `db`, and `web` depends on both `api` and `worker`. List the services affected when `db` goes down and give one valid startup order. In an open `2×2` grid, start at the top left and bottom right simultaneously and find every cell's distance to its nearest source.
 
@@ -46,7 +46,7 @@ The results are `(unset,0), (on,2), (on,0), (off,1)`. Keep only the last setting
 
 For both core problems, ask how far left you can extend a subarray ending at the current position. In the uniqueness problem, the last occurrence of a value advances the window. In the good-subarray problem, a change in the step ends the previous run. On a ring, identify whether you need a fixed-length window count or the flow across each edge.
 
-**Try it.** For `[1,2,1,2]`, write the left endpoint of the longest distinct window ending at each index. Then enumerate the good subarrays whose adjacent differences are all `+1` or all `-1` and add their element sums.
+**Try it.** For `[1,2,1,2]`, write the left endpoint of the longest distinct window ending at each index. Then list the singletons and every longer subarray whose adjacent differences are all `+1` or all `-1`. Add their element sums.
 
 <details>
 <summary>Check your result</summary>
