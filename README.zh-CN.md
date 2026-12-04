@@ -1,4 +1,4 @@
-# OceanOfStars
+# ML Interview Atlas
 
 **机器学习工程师与研究科学家面试实战指南。** 73 篇中英双语笔记，涵盖 Google、Apple、TikTok 和 Amazon。每篇都附上同类练习，方便你在换一个条件后，再试一次自己的解法。
 

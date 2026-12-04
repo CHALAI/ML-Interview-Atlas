@@ -1,4 +1,4 @@
-# OceanOfStars
+# ML Interview Atlas
 
 **A practical field guide to machine learning engineer and research scientist interviews.** Work through 73 bilingual notes across Google, Apple, TikTok, and Amazon. Each note links to exercises that ask you to use the same idea on a different problem.
 
