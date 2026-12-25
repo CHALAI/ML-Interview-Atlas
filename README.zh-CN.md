@@ -4,6 +4,16 @@
 
 [English](README.md) · [从 35 分钟入门练习开始](interview/study/README.md) · [按公司查阅](interview/README.md)
 
+**[在线模拟练习](https://chalai.github.io/ML-Interview-Atlas/#zh/practice)** · [中英文题库](https://chalai.github.io/ML-Interview-Atlas/#zh/bank) · [排序实验](https://chalai.github.io/ML-Interview-Atlas/#zh/lab) · [Python 编程练习](practice/coding/README.zh-CN.md) · [离线版](https://github.com/CHALAI/ML-Interview-Atlas/releases/tag/v1.0.0)
+
+## 先做一轮 20 分钟练习
+
+试着讲清楚跨分片检索怎样合并候选、带冷却时间的烤箱怎样分配，以及怎样比较同一批读者的两次阅读用时。先写下自己的推理，再看参考解法。根据三项标准记录本次自评，系统会安排下次复习。
+
+[![模拟练习页面，包含计时器、作答区、提示和三题练习清单](practice/atlas.zh.png)](https://chalai.github.io/ML-Interview-Atlas/#zh/practice)
+
+73 篇笔记各配一道原创双语题，可按主题或公司筛选。另有 8 道可在本地运行的 [Python 编程题](practice/coding/README.zh-CN.md)，含起步代码、参考实现和 71 个检查点。[查看使用方法和数据说明](practice/README.md#中文使用说明)
+
 ## 一次请求，值得给多少个候选打分？
 
 召回给出 `a, b, c, d` 四个候选，完整排序的前两名是 `d, b`。只把前两个候选送去排序，打分量减半，第一名也被漏掉了。能不能在排序之前，判断哪些请求值得多算几个候选？
