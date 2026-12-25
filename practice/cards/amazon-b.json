@@ -1,0 +1,379 @@
+[
+  {
+    "id": "amazon-15",
+    "track": "coding",
+    "minutes": 8,
+    "en": {
+      "title": "Count the robot routines",
+      "question": "A robot records a step as A, a hop as AB, a spin as AB and a slide as BA. Moves can repeat. How many distinct routines could produce ABABA without separators? Describe an algorithm that counts them without listing every routine.",
+      "hint": "Two moves can reach the same next position and still count separately.",
+      "answer": "Let ways(i) count routines that produce the suffix starting at index i. The empty suffix has one completion. Work backward, adding ways(i + 1) for A, twice ways(i + 2) for AB, and once ways(i + 2) for BA whenever the corresponding prefix matches. The counts from index 5 back to 0 are 1, 1, 1, 3, 1, 7. So seven routines fit. A lone B has zero completions. With these fixed codes, only the next two counts need to be kept.",
+      "follow": "How would you use the counts to find the fifth routine in a fixed move order without generating the first four?",
+      "checks": [
+        "Count hop and spin separately.",
+        "Trace the recurrence to seven routines.",
+        "Give one completion for an empty suffix and zero for B."
+      ]
+    },
+    "zh": {
+      "title": "还原机器人的动作序列",
+      "question": "机器人用 A 记录迈步，AB 记录跳跃，AB 也可以记录转圈，BA 记录滑行。各动作可以重复。记录中没有分隔符，ABABA 对应多少种不同的动作序列？怎样只计数而不用把序列全部列出来？",
+      "hint": "两个动作即使让你读到同一位置，也要分别计数。",
+      "answer": "设 ways(i) 表示从下标 i 开始的后缀有多少种还原方法。空后缀有一种完成方式。从后往前算，若开头匹配 A，就加上 ways(i + 1)。匹配 AB 时加上两倍的 ways(i + 2)，匹配 BA 时加上一倍的 ways(i + 2)。下标从 5 到 0 的计数依次为 1、1、1、3、1、7，因此共有七种。单独一个 B 无法还原。给定这些编码，计算时只需保留后面两个位置的计数。",
+      "follow": "如果动作有固定的先后顺序，怎样利用计数直接找到第五种序列，跳过前四种？",
+      "checks": [
+        "分别计入跳跃和转圈。",
+        "用递推算出七种序列。",
+        "说明空后缀有一种完成方式，单独一个 B 则没有。"
+      ]
+    }
+  },
+  {
+    "id": "amazon-16",
+    "track": "systems",
+    "minutes": 9,
+    "en": {
+      "title": "Test a library search ranking",
+      "question": "A library network wants to rank available books higher in search. Each of 24 towns has its own readers and copies, with no transfers. Reserving the last copy changes what other readers can see. How would you serve the results and test whether the new ranking raises the average monthly pickup rate across towns, giving each town equal weight?",
+      "hint": "Ask whose available results change when one reader reserves a copy.",
+      "answer": "Retrieve relevant titles, rank available copies higher and recheck availability before offering a reservation. A reader in treatment could take the last copy from a control reader in the same town. Pair similar towns by membership and prior pickup rates, then randomly assign one town per pair to the new ranking. For a fixed month, measure the fraction of members eligible at the start of the month who collect a book, including members with no visits. Compare paired town rates with equal weight per town and estimate uncertainty across the 12 pairs. Track empty results and failed reservations.",
+      "follow": "How would you change assignment if neighboring towns started sharing copies overnight?",
+      "checks": [
+        "Explain how the last copy creates interference.",
+        "Randomize towns and estimate uncertainty across 12 pairs.",
+        "Retain eligible readers with zero visits."
+      ]
+    },
+    "zh": {
+      "title": "检验图书馆搜索排序",
+      "question": "图书馆联盟想让可借的书在搜索结果中排得更靠前。24 个镇各有自己的读者和馆藏，镇间不调书。一位读者预约最后一本后，其他人看到的结果也会变。你会怎样提供搜索结果？如果每个镇权重相同，怎样检验新排序能否提高各镇月度取书率的平均值？",
+      "hint": "想一想，一人预约后还会影响哪些人的可借书目。",
+      "answer": "先召回相关书目，让有可借副本的书排在前面，展示预约入口前再核对库存。同镇实验组读者可能抢先预约对照组读者想借的最后一本。按会员数和历史取书率把镇两两配对，每对随机选一个镇用新排序。预先确定有资格的会员，统计其中一个月内取过书的比例，没来过的会员也计入分母。每镇等权，比较配对镇的取书率差异，用 12 对镇估计不确定性。同时监测空结果率和预约失败率。",
+      "follow": "如果邻镇之间开始每晚调拨图书，你会如何调整随机分组方式？",
+      "checks": [
+        "解释最后一本书如何造成组间干扰。",
+        "按镇随机分组，用 12 对镇估计不确定性。",
+        "把从未到访的合格读者也计入分母。"
+      ]
+    }
+  },
+  {
+    "id": "amazon-17",
+    "track": "systems",
+    "minutes": 8,
+    "en": {
+      "title": "Rebuild an audio training set",
+      "question": "Six workers each decode 50 MB/s from a fixed 1.44 TB audio archive. Shared storage reads at most 180 MB/s. Using decimal units, can one full pass finish in two hours? Design reproducible training shards if a retry uses fewer workers and a worker crashes just after uploading a shard.",
+      "hint": "Separate the aggregate read limit from the number of workers.",
+      "answer": "Reading 1,440,000 MB in 7,200 seconds requires 200 MB/s. The workers can decode 300 MB/s together, but storage needs at least 8,000 seconds. Adding workers cannot close the gap. Pin the input versions and decoder settings. Assign clip IDs to fixed logical partitions, sort each partition by ID and write deterministic shards. Verify counts and checksums. Publish one complete manifest atomically. A retry can verify and reuse an uploaded shard under its logical key. Training reads only the published manifest, so a crash cannot expose partial results.",
+      "follow": "If one worker is unavailable and one fifth of the bytes must be reread, what storage rate would make the deadline feasible in principle?",
+      "checks": [
+        "Derive the lower bound of 8,000 seconds.",
+        "Keep shard boundaries independent of worker count.",
+        "Explain recovery after upload but before publication."
+      ]
+    },
+    "zh": {
+      "title": "重建音频训练集",
+      "question": "一份固定版本的音频档案有 1.44 TB。6 个工作进程各能解码 50 MB/s，共享存储最多读取 180 MB/s。按十进制单位，两小时能读完一遍吗？如果重试时进程变少，或者某个进程刚上传完分片就崩溃，怎样保证训练分片仍可复现？",
+      "hint": "把共享存储的总读取上限和工作进程数分开考虑。",
+      "answer": "7,200 秒内读完 1,440,000 MB 需要 200 MB/s。进程合计能解码 300 MB/s，但存储读取至少要 8,000 秒，增加进程也无济于事。固定输入版本和解码配置，按音频片段 ID 分配到固定的逻辑分区，在分区内按 ID 排序，以确定的方式生成分片。校验记录数和校验和后，原子发布完整清单。重试时可按逻辑标识找到已上传的分片，核验后复用。训练只读取已发布的清单，因此崩溃不会暴露半成品。",
+      "follow": "如果少一个工作进程，还要重读五分之一的数据，存储读取速率至少要达到多少才有可能按时完成？",
+      "checks": [
+        "推导出读取至少需要 8,000 秒。",
+        "说明如何让分片边界不随进程数变化。",
+        "解释如何从上传后、发布前的崩溃中恢复。"
+      ]
+    }
+  },
+  {
+    "id": "amazon-18",
+    "track": "behavior",
+    "minutes": 5,
+    "en": {
+      "title": "Reconsider an AI caption pilot",
+      "question": "You ran a pilot drafting accessibility captions for 20 diagrams. The manual workflow took 80 minutes. AI drafts took 12 minutes, review took 50 and corrections took 26. Reviewers caught two reversed arrows. How would you report the result and decide what to try next?",
+      "hint": "Compare the time to an accepted caption, including every correction.",
+      "answer": "I would report 88 minutes for the assisted workflow, eight minutes or 10% longer than the manual run. I would keep manual review because reversing an arrow changes the meaning. I would add the affected diagrams to a regression set and try letting the model draft labels while a reviewer describes direction. For a fresh comparison, match diagram difficulty and vary which workflow reviewers try first. Use the same acceptance rubric and measure total time and missed direction errors. The two caught mistakes tell us little about errors that escaped review.",
+      "follow": "How would you estimate the error rate among captions that reviewers approved without edits?",
+      "checks": [
+        "Include review and repairs in the 88 minutes.",
+        "Link the arrow error to a specific safeguard.",
+        "Distinguish caught mistakes from undetected errors."
+      ]
+    },
+    "zh": {
+      "title": "复盘 AI 图示说明试点",
+      "question": "你负责试用 AI 为 20 张示意图撰写无障碍文字说明。纯人工流程耗时 80 分钟。AI 起草用了 12 分钟，人工审核用了 50 分钟，修订又用了 26 分钟。审核员发现两处箭头方向写反了。你会怎样汇报结果并决定下一步？",
+      "hint": "比较说明达到验收标准所需的全部时间，把每次修订都算进去。",
+      "answer": "我会汇报辅助流程总耗时 88 分钟，比人工多 8 分钟，慢了 10%。箭头方向写反会改变含义，所以我会保留人工审核，把涉及的示意图加入回归测试，并尝试让模型只起草标签，方向由人描述。下一轮用新图，平衡两组图的难度，让一半审核员先试纯人工流程，另一半先试辅助流程。统一验收标准，记录总耗时和漏检的方向错误。只知道抓住了两处错误，无法判断还有多少遗漏。",
+      "follow": "对于审核员未做修改就通过的说明，你会怎样估计其中的错误率？",
+      "checks": [
+        "把审核和返工都计入 88 分钟。",
+        "针对箭头方向错误提出具体的防范办法。",
+        "区分已发现的错误和漏检的错误。"
+      ]
+    }
+  },
+  {
+    "id": "amazon-19",
+    "track": "behavior",
+    "minutes": 5,
+    "en": {
+      "title": "Disagree on a subtitle rollout",
+      "question": "Subtitles lost their last line on 9 of 60 portrait videos. You asked to delay launch. The lead declined a full delay but accepted your proposal to pilot landscape videos only. You ran the pilot and saw two failures in 200 videos. The stop rule was three failures. Give a brief account of your decision.",
+      "hint": "Specify which risk the narrower pilot could actually test.",
+      "answer": "I asked to delay because 15% of the portrait sample lost dialogue. When the lead chose to proceed, I proposed excluding portrait videos and ran the agreed landscape pilot. Two of 200 videos failed, or 1%. That stayed below our stop rule, so I would continue only within the pilot scope. The two samples differ in orientation, so I cannot claim the bug rate fell from 15% to 1%. I would stop and reopen the decision at the third failure and require a separate portrait retest before expanding.",
+      "follow": "How would you respond if a delayed report revealed a third failure just as the lead announced expansion?",
+      "checks": [
+        "Separate your proposal from the lead’s decision.",
+        "Report both failure rates without claiming a fix.",
+        "State what happens at exactly three failures."
+      ]
+    },
+    "zh": {
+      "title": "字幕上线前的分歧",
+      "question": "60 段竖屏视频中有 9 段丢失了最后一行字幕。你提议延期，负责人没有同意全面延期，但采纳了你只试点横屏视频的方案。你负责试点，200 段视频中发现 2 段出错，事先约定出错达到 3 段就停止。请简述你的判断和行动。",
+      "hint": "说明缩小范围后的试点究竟能检验哪一类风险。",
+      "answer": "我建议延期，因为竖屏样本中有 15% 丢失了对白。负责人决定继续后，我提议暂时排除竖屏视频，并负责执行横屏试点。200 段中有 2 段出错，错误率为 1%，未达到停止条件，因此我只会在现有范围内继续试点。两批视频的方向不同，不能据此声称错误率从 15% 降到 1%。一旦发现第 3 段出错，我会停止试点并重新讨论决策。扩大范围前还要单独复测竖屏视频。",
+      "follow": "如果负责人刚宣布扩大试点，你就收到一份迟到的报告，确认出现了第 3 段错误视频，你会怎么处理？",
+      "checks": [
+        "区分自己的提议和负责人的决定。",
+        "报告两组错误率，说明为何不能据此断言问题已修复。",
+        "说明恰好有 3 段出错时的处理办法。"
+      ]
+    }
+  },
+  {
+    "id": "amazon-20",
+    "track": "behavior",
+    "minutes": 6,
+    "en": {
+      "title": "Defend your arrival time model",
+      "question": "You trained a new parcel arrival predictor while a teammate cleaned address features. On the same held-out week, mean absolute error in minutes was 8 for the baseline, 7 with your predictor alone, 5 with cleaning alone and 5.2 with both. How would you explain your contribution and recommend a release?",
+      "hint": "Compare predictors twice, holding the address data fixed each time.",
+      "answer": "My predictor cut error by one minute on the original inputs. With cleaned addresses, it added 0.2 minutes compared with the old predictor. Claiming all 2.8 minutes of improvement would take credit for my teammate’s work and hide how the two changes interact. I would prioritize the old predictor with cleaned inputs for a pilot. First verify that corrections were available at prediction time, since addresses edited after delivery would leak future information. Repeat the paired comparison over more weeks and check the error distribution for incomplete addresses before deciding whether to keep training my model.",
+      "follow": "How would you revise the recommendation if the new predictor halved the worst prediction error but increased mean error?",
+      "checks": [
+        "Compute the effect of changing predictors on both inputs.",
+        "Credit the teammate and identify the best observed combination.",
+        "Check for address changes made after delivery."
+      ]
+    },
+    "zh": {
+      "title": "讲清到件时间模型的贡献",
+      "question": "你训练了新的包裹到达时间预测模型，同事清洗了地址特征。在同一周的留出数据上，基线的平均绝对误差为 8 分钟，只换模型为 7 分钟，只做清洗为 5 分钟，两项同时改动时为 5.2 分钟。你会怎样说明自己的贡献并推荐上线方案？",
+      "hint": "分别固定两个版本的地址数据，各比较一次新旧模型。",
+      "answer": "在原始输入上，我的模型把误差降低了 1 分钟。在清洗后的输入上，新模型比旧模型多了 0.2 分钟误差。把全部 2.8 分钟的改善归给自己，会掩盖同事的贡献以及两项改动之间的相互影响。我会优先试点旧模型搭配清洗后的输入。先确认预测时就能获得这些修正，避免使用签收后才修改的地址造成信息泄漏。再用更多周的数据做配对比较，单独查看地址不全时的误差分布，决定是否继续训练新模型。",
+      "follow": "如果新模型把最大的预测误差减半，却提高了平均误差，你会如何调整建议？",
+      "checks": [
+        "分别计算两种输入下更换模型的效果。",
+        "指出同事的贡献和实测误差最小的组合。",
+        "检查是否使用了签收后修改的地址。"
+      ]
+    }
+  },
+  {
+    "id": "amazon-21",
+    "track": "ml",
+    "minutes": 6,
+    "en": {
+      "title": "Mask a streaming subtitle window",
+      "question": "A subtitle decoder uses softmax attention over the current position and the two preceding positions. For query 7, keys at positions 4 through 8 have scaled scores 9, ln(3), 9, 0, 9 and scalar values 50, 4, 50, 12, 50. Position 6 is padding. What output should cached decoding produce?",
+      "hint": "Decide which positions are visible before normalizing the scores.",
+      "answer": "The window spans positions 5, 6 and 7. Remove padding at 6, leaving keys 5 and 7. Position 4 is too old and position 8 is in the future. Exponentiating the two visible scores gives 3 and 1, so the output is 0.75 × 4 + 0.25 × 12 = 6. Compare cached and full decoding at the same absolute position. Perturbing any excluded value must leave the result unchanged. If every key is masked, define a zero output and skip normalization.",
+      "follow": "If the window counts the last three valid tokens, which keys must the cache retain through a long run of padding?",
+      "checks": [
+        "Identify only positions 5 and 7 as visible.",
+        "Normalize the two weights and obtain 6.",
+        "Define a result for a completely masked row."
+      ]
+    },
+    "zh": {
+      "title": "给实时字幕的注意力窗口加掩码",
+      "question": "字幕解码器在当前位置和前两个位置上计算 softmax 注意力。对于位置 7 的查询，位置 4 到 8 的键对应的缩放后分数依次为 9、ln(3)、9、0、9，标量值依次为 50、4、50、12、50。位置 6 是填充位。使用缓存解码时应输出多少？",
+      "hint": "先确定可见位置，再归一化分数。",
+      "answer": "窗口覆盖位置 5、6、7。去掉填充位 6，只剩位置 5 和 7 的键。位置 4 太早，位置 8 属于未来。两个可见分数取指数后得到 3 和 1，所以输出为 0.75 × 4 + 0.25 × 12 = 6。可以在同一绝对位置比较缓存解码与完整解码的结果。任意改变被屏蔽位置的值，结果都应保持不变。如果所有键都被屏蔽，可以约定输出零并跳过归一化。",
+      "follow": "如果窗口按最近三个有效词元计算，遇到很长一段连续填充位时，缓存必须保留哪些键？",
+      "checks": [
+        "指出只有位置 5 和 7 可见。",
+        "对两个权重做归一化并算出结果为 6。",
+        "为整行都被屏蔽的情况定义输出。"
+      ]
+    }
+  },
+  {
+    "id": "amazon-22",
+    "track": "ml",
+    "minutes": 6,
+    "en": {
+      "title": "Spend one inspection slot",
+      "question": "A factory can inspect at most one of three parts. Inspection costs 2 units and prevents all defect losses on that part. Parts A, B and C have calibrated defect probabilities of 0.7, 0.3 and 0.1. Their respective defect losses are 4, 16 and 20 units. Which part minimizes expected cost?",
+      "hint": "Compare the expected loss avoided by each inspection with its cost.",
+      "answer": "For defect probability p and loss L, inspection saves p times L minus 2 in expectation. The net savings are 0.8 for A, 2.8 for B and zero for C. Inspect B even though A is more likely to be defective. Without inspection the expected loss is 9.6 units. Inspecting B leaves 2.8 for A, 2 for C and the inspection fee of 2, totaling 6.8. If only C were available, either choice would have equal expected cost. I would leave the slot unused in a tie.",
+      "follow": "How would you estimate whether the probabilities stay calibrated if only inspected parts receive reliable defect labels?",
+      "checks": [
+        "Compute the net savings for all three parts.",
+        "Verify the expected cost falls to 6.8 with B.",
+        "Handle an inspection with exactly zero net benefit."
+      ]
+    },
+    "zh": {
+      "title": "把唯一的质检名额给谁",
+      "question": "工厂在三个零件中最多能检查一个。每次检查花费 2 个单位，能避免该零件因缺陷造成的全部损失。A、B、C 的缺陷概率已经校准，分别为 0.7、0.3、0.1。若有缺陷，对应损失分别为 4、16、20 个单位。检查哪个零件能使期望成本最低？",
+      "hint": "比较检查每个零件能避免的期望损失与检查成本。",
+      "answer": "设缺陷概率为 p，缺陷损失为 L，检查的期望净收益就是 p 乘以 L 再减 2。A、B、C 的净收益分别为 0.8、2.8 和 0。虽然 A 的缺陷概率最高，仍应检查 B。不检查时的期望损失为 9.6。检查 B 后，A 和 C 的期望损失分别为 2.8 和 2，再加上检查费 2，总计 6.8。如果只剩 C 可选，检查与否的期望成本相同，平局时我会保留名额。",
+      "follow": "如果只有接受检查的零件才有可靠的缺陷标签，你会怎样评估概率是否仍然校准？",
+      "checks": [
+        "算出三个零件各自的检查净收益。",
+        "验证检查 B 后的期望成本降至 6.8。",
+        "说明检查净收益恰好为零时如何决策。"
+      ]
+    }
+  },
+  {
+    "id": "amazon-23",
+    "track": "ml",
+    "minutes": 7,
+    "en": {
+      "title": "Recommend lessons learners finish",
+      "question": "Each learner saw one randomly assigned lesson card. Among 500 views per card with complete follow-up, A had 100 opens and 30 completions, B had 75 opens and 45 completions. A completion requires an open within five minutes and finishing within 24 hours of opening. What should drive ranking and how would you label fresh views?",
+      "hint": "Multiply the chance of opening by the chance of finishing after opening.",
+      "answer": "Rank by predicted completions per visible card. For A, 20% open the lesson and 30% of those finish, yielding 6%. For B, 15% open and 60% of those finish, yielding 9%. B leads on this sample. Count each exposure once. A view with no timely open becomes negative once five minutes of logs are complete. A timely open still unfinished after one hour is pending. Wait for its full 24 hours before assigning a negative. Train with features available at display time and test on a later cohort with complete follow-up.",
+      "follow": "How would you give a new lesson with no interaction history a fair chance to gather completion data?",
+      "checks": [
+        "Calculate completion rates of 6% and 9% per view.",
+        "Explain why ranking by opens favors the other card.",
+        "Keep a recent unfinished open out of the negative labels."
+      ]
+    },
+    "zh": {
+      "title": "推荐学习者能上完的课",
+      "question": "每个学习者随机看到一张课程卡片。两张卡片各有 500 次已完整跟踪的曝光。A 有 100 次打开、30 次完课，B 有 75 次打开、45 次完课。只有曝光后 5 分钟内打开、打开后 24 小时内学完才算完课。应该按什么排序？新曝光的数据怎样打标签？",
+      "hint": "把打开概率乘以打开后的完课概率。",
+      "answer": "按每次有效曝光的预测完课概率排序。A 的打开率是 20%，打开后有 30% 完课，所以每次曝光的完课率是 6%。B 的打开率为 15%，打开后有 60% 完课，对应 9%。这批样本中 B 更好。每次曝光只计一次。若前 5 分钟的日志已收齐且没有打开，就标为负例。按时打开但一小时后仍未学完的样本应暂缓标注，满 24 小时仍未完成才能标为负例。训练只用曝光时已知的特征，用后续已完整跟踪的数据测试。",
+      "follow": "新课没有交互历史，怎样给它公平的曝光机会来收集完课数据？",
+      "checks": [
+        "算出两张卡片每次曝光的完课率为 6% 和 9%。",
+        "解释按打开率排序为何会得到相反的结果。",
+        "避免把刚打开还没学完的样本标为负例。"
+      ]
+    }
+  },
+  {
+    "id": "amazon-24",
+    "track": "research",
+    "minutes": 9,
+    "en": {
+      "title": "Challenge a routing speed claim",
+      "question": "A paper credits a 75% throughput gain to doubling experts from 8 to 16. Each expert has five million weights and each token uses two experts. The baseline produced 800 tokens per second on two GPUs. The variant produced 1,400 on four identical GPUs. What evidence would convince you?",
+      "hint": "Separate stored expert weights, active weights and hardware allocation.",
+      "answer": "Expert storage doubles from 40 to 80 million weights. Each token still activates 10 million expert weights. Aggregate throughput rises 75%, but throughput per GPU falls from 400 to 350 tokens per second. Neither comparison isolates expert count because scaling across GPUs may change communication costs. Rerun both models on four GPUs with matched precision, batch size, sequence lengths and shared layers. Compare throughput at matched quality and tail latency. Include a workload that routes most tokens to one expert and measure queue times per expert because averages can hide congestion.",
+      "follow": "How would you separate the effect of extra experts from a new routing rule if the paper changed both together?",
+      "checks": [
+        "Distinguish stored weights from the 10 million active per token.",
+        "Compute both per-GPU rates and propose a matched rerun.",
+        "Include a heavily skewed routing workload."
+      ]
+    },
+    "zh": {
+      "title": "审视专家路由的提速结论",
+      "question": "一篇论文把吞吐量提升 75% 归因于专家数从 8 个增至 16 个。每个专家有 500 万个权重，每个词元调用两个专家。基线用两块 GPU 每秒生成 800 个词元，新方案用四块同型号 GPU 每秒生成 1,400 个。什么证据才能让你信服？",
+      "hint": "分别考察存储的专家权重、激活的权重和硬件配置。",
+      "answer": "专家权重总数从 4,000 万增至 8,000 万，每个词元仍只激活 1,000 万个专家权重。总吞吐量提高了 75%，但每块 GPU 的吞吐量从每秒 400 个词元降到 350 个。增加 GPU 可能改变通信成本，两种比较都无法单独识别专家数的作用。应在同样的四块 GPU 上复测两个模型，固定精度、批大小、序列长度和共享层，在质量与尾延迟相当时比较吞吐量。再测试多数词元都路由到同一专家的负载，逐个测量排队时间，以免平均值掩盖拥堵。",
+      "follow": "如果论文同时修改了路由规则，怎样把规则变化的影响和增加专家的影响分开？",
+      "checks": [
+        "区分存储的专家权重和每个词元激活的 1,000 万个权重。",
+        "算出两种单卡吞吐量并提出对照复测方案。",
+        "纳入路由高度集中的极端负载。"
+      ]
+    }
+  },
+  {
+    "id": "amazon-25",
+    "track": "research",
+    "minutes": 8,
+    "en": {
+      "title": "Shorten a museum queue",
+      "question": "A museum asks you to shorten its entry queue. You can change signs at two gates that share a line. Logs contain only ticket scan times. What would you clarify, measure and test before proposing a model?",
+      "hint": "Consider a visitor who joins the line but never reaches a scanner.",
+      "answer": "Ask whether the goal is faster admission or fewer people waiting outside. For faster admission, agree on a target such as the share of all arrivals admitted within ten minutes. Observe arrivals before the signs, link them anonymously to scans and record walkaways. Scan timestamps alone miss both waiting time and abandonment. Time queue stages to distinguish gate confusion from slow scanning. If confusion dominates, randomize the sign layout for both gates together by day, balancing weekdays. Compare admission rates across assigned days, verify abandonment did not rise and allow each queue to clear before switching.",
+      "follow": "How would you redesign the test if an overnight event kept the queue from clearing between assigned days?",
+      "checks": [
+        "Specify the start, end and denominator of the wait metric.",
+        "Propose a check that distinguishes two causes of delay.",
+        "Count visitors who leave before a scan."
+      ]
+    },
+    "zh": {
+      "title": "缩短博物馆入场队伍",
+      "question": "博物馆请你缩短入场队伍。两个闸口共用一条队伍，你只能修改闸口指示牌。现有日志只记录验票时间。在提出建模方案前，你会问清哪些问题、补采哪些数据、做什么试验？",
+      "hint": "想想排过队却没走到验票口的游客。",
+      "answer": "先问清目标是让游客更快入场，还是减少馆外排队人数。若目标是加快入场，可以约定衡量全部到达者中 10 分钟内入场的比例。在游客看到标牌前记录到达时间，匿名关联验票记录，并登记中途离队者。单靠验票时间看不出等了多久，也看不到放弃排队的人。分段计时，判断瓶颈在选择闸口还是验票过慢。若主要是走错闸口，按天随机分配标牌方案，两个闸口同时切换，平衡星期几的影响。按分组日期比较入场率，核查放弃率是否上升，切换前确保上一批队伍已清空。",
+      "follow": "如果通宵活动让相邻两个试验日之间的队伍无法清空，你会怎样重新设计试验？",
+      "checks": [
+        "明确等待指标的起点、终点和分母。",
+        "提出能区分两种延误原因的检查方法。",
+        "把验票前离开的游客也计入统计。"
+      ]
+    }
+  },
+  {
+    "id": "amazon-26",
+    "track": "ml",
+    "minutes": 7,
+    "en": {
+      "title": "Merge two small adapters",
+      "question": "Two rank-one LoRA adapters add B₁A₁ and B₂A₂ to a frozen weight matrix with unit scaling. A₁ and A₂ are rows (1, 0) and (0, 1). Each B is its corresponding row transposed. A teammate proposes (B₁ + B₂)(A₁ + A₂). Is this exact, and what rank is necessary?",
+      "hint": "Apply both updates to the first coordinate vector.",
+      "answer": "The desired sum is the 2 × 2 identity matrix. The proposed product adds two cross terms, giving a matrix of ones. Applied to the column (1, 0), the intended update returns (1, 0) while the proposal returns (1, 1). The identity has two independent columns, so a rank-one update cannot reproduce it. Stack the A rows vertically and place the B columns side by side for an exact rank-two adapter. If the B columns were proportional, their sum of outer products could instead fit in rank one.",
+      "follow": "For uncorrelated inputs with zero means and variances 9 and 1, which rank-one update minimizes expected squared output error?",
+      "checks": [
+        "Give an input that exposes the cross terms.",
+        "Justify rank two and show how to stack both factors.",
+        "Explain the exception for proportional B columns."
+      ]
+    },
+    "zh": {
+      "title": "合并两个低秩适配器",
+      "question": "两个秩一 LoRA 适配器分别给冻结权重矩阵加上 B₁A₁ 和 B₂A₂，缩放系数都为 1。A₁ 和 A₂ 分别是行向量 (1, 0) 和 (0, 1)，每个 B 都是对应行向量的转置。同事提议改用 (B₁ + B₂)(A₁ + A₂)。这样等价吗？精确合并至少需要多大的秩？",
+      "hint": "把两种更新分别作用在第一个坐标轴的单位向量上。",
+      "answer": "目标更新是二阶单位矩阵。同事的方案多出了两个交叉项，得到的是全 1 矩阵。输入列向量 (1, 0) 时，目标更新输出 (1, 0)，同事的方案输出 (1, 1)。单位矩阵有两个线性无关的列，秩一更新无法精确表示。把两个 A 上下堆叠，把两个 B 左右拼接，就能得到精确的秩二适配器。如果两个 B 列向量成比例，那么两个外积之和用秩一适配器就能表示。",
+      "follow": "若输入两维互不相关、均值都为零、方差分别为 9 和 1，哪种秩一更新能最小化输出的期望平方误差？",
+      "checks": [
+        "给出能暴露交叉项的输入。",
+        "说明为什么至少需要秩二以及如何拼接两个因子。",
+        "解释两个 B 列向量成比例时的例外。"
+      ]
+    }
+  },
+  {
+    "id": "amazon-27",
+    "track": "ml",
+    "minutes": 8,
+    "en": {
+      "title": "Find a hidden policy change",
+      "question": "A response has advantage A = −1. Its valid token probability ratios under the new versus sampling policy are 0.5 and 2. A padding slot contains 9. Score r by the smaller of rA and clip(r, 0.8, 1.2) × A, where clip limits r to that range. Compare mean token score with scoring the geometric mean once.",
+      "hint": "Multiplying by a negative advantage reverses the ordering of the two candidate values.",
+      "answer": "Discard padding before either reduction. For 0.5 the candidates are −0.5 and −0.8, so the score is −0.8. For 2 they are −2 and −1.2, so the score is −2. The GRPO token average gives −1.4. The geometric mean is the square root of 0.5 × 2, which equals 1, so the GSPO sequence score is −1. The two log changes cancel at sequence level despite large token changes. Track token ratios alongside sequence scores. If no valid tokens remain, exclude that response before taking a mean.",
+      "follow": "How far apart can these two scores get if the two positive token ratios vary freely but their product stays one?",
+      "checks": [
+        "Use the smaller signed value for each token.",
+        "Obtain −1.4 and −1 and explain the cancellation.",
+        "Ignore padding and handle a response with no valid tokens."
+      ]
+    },
+    "zh": {
+      "title": "找出被抵消的策略变化",
+      "question": "一条回复的优势值 A = −1。两个有效词元在新策略下的概率与采样策略下的概率之比分别为 0.5 和 2，另有一个填充位存了 9。分数取 rA 和 clip(r, 0.8, 1.2) × A 中较小的一个，其中 clip 将比率 r 限制在该区间内。逐词元计分后取平均，与先取几何平均再计一次分，结果有何不同？",
+      "hint": "乘以负的优势值后，两个候选值的大小关系会反过来。",
+      "answer": "两种算法都先排除填充位。比率为 0.5 时，候选值为 −0.5 和 −0.8，取 −0.8。比率为 2 时，候选值为 −2 和 −1.2，取 −2。GRPO 逐词元计分后取平均，得到 −1.4。两个比率的几何平均是 0.5 × 2 的平方根，等于 1，因此 GSPO 按序列计分得到 −1。两个词元的概率变化都很大，但在序列层面，对数比率刚好抵消。监测序列分数时也应查看词元比率。如果整条回复没有有效词元，应在求平均前排除它。",
+      "follow": "如果两个词元的概率比可以取任意正数，但乘积始终为 1，这两种得分最多能相差多少？",
+      "checks": [
+        "逐个词元比较带符号的候选值并取较小者。",
+        "算出 −1.4 和 −1，并解释抵消的原因。",
+        "忽略填充位，并处理没有有效词元的回复。"
+      ]
+    }
+  }
+]

@@ -1,0 +1,408 @@
+[
+  {
+    "id": "amazon-01",
+    "track": "coding",
+    "minutes": 7,
+    "en": {
+      "title": "Which artwork needs rebuilding?",
+      "question": "A map and a legend both use a palette. A poster uses the map, legend and seal. The seal uses the poster. A flyer uses the seal. An index stands alone. If the palette changes, which other assets become stale, and which are actually on a dependency cycle?",
+      "hint": "Draw arrows from each input to its users, then separate reachability from mutual reachability.",
+      "answer": "Start a queue with the palette and mark each asset when enqueuing it. The map and legend both lead to the poster, which leads to the seal and then the flyer. Those five assets are stale. The index is untouched. A traversal with visited marks terminates even when the seal points back to the poster. Only the poster and seal can reach each other. The flyer must wait for the cycle to be resolved but has no path back into it.",
+      "follow": "How would you find all cyclic assets in a large graph that can also contain self-loops?",
+      "checks": [
+        "Name all five stale assets without including the palette.",
+        "Explain why the poster enters the queue once.",
+        "Distinguish the blocked flyer from the two cyclic assets."
+      ]
+    },
+    "zh": {
+      "title": "哪些图稿需要重新生成",
+      "question": "地图和图例都使用同一套配色。海报使用地图、图例和徽章，徽章又使用海报。传单使用徽章，索引页独立生成。配色变更后，还有哪些图稿需要重新生成？其中哪些图稿本身处在依赖环上？",
+      "hint": "从素材向使用它的图稿连边，再区分单向可达和相互可达。",
+      "answer": "先把配色放进队列，所有节点都在入队时标记。地图和图例都指向海报，海报指向徽章，徽章又指向传单。这五份图稿都要更新，索引页不受影响。即使徽章还指回海报，访问标记也能防止重复入队。只有海报和徽章相互可达。传单需要等依赖环解除后才能重新生成，但从传单出发没有路径回到环上。",
+      "follow": "如果大图里还有节点依赖自身，怎样找出所有处在环上的图稿？",
+      "checks": [
+        "列出五份需要更新的图稿，不把配色算在内。",
+        "说明海报为什么只入队一次。",
+        "区分受阻的传单和环上的两份图稿。"
+      ]
+    }
+  },
+  {
+    "id": "amazon-02",
+    "track": "coding",
+    "minutes": 6,
+    "en": {
+      "title": "The wrong library shelf",
+      "question": "A catalog stores shelf locations by branch and book ID. With an empty cache, lookup of book 8 at East returns E4. A subsequent West lookup returns E4 without querying storage, which says W2. The cache uses only book ID. An assistant suggests a shorter expiry. How would you test and fix this?",
+      "hint": "Reverse the request order and predict which shelf will appear twice.",
+      "answer": "Start with a fresh cache and assert E4 then W2. In a second test reverse the branches. If W2 now appears twice, the first lookup determines both answers. A shorter lifetime still permits collisions before expiry. Use the pair of branch and book ID for cache reads, writes and invalidations. Rerun both orders and repeat the West request to confirm a correct cache hit. Moving the West copy should invalidate its entry while leaving East unchanged.",
+      "follow": "How could you deploy the new key format while old servers still write the original keys?",
+      "checks": [
+        "Predict the failure in both request orders.",
+        "Identify all three operations that need the composite key.",
+        "Test that moving one copy leaves the other branch unaffected."
+      ]
+    },
+    "zh": {
+      "title": "同一本书，不同的书架",
+      "question": "馆藏系统按分馆和图书编号记录书架位置。缓存为空时，查询东馆的 8 号书返回 E4。随后查询西馆的同一本书，系统没查数据库就返回 E4，而库里写的是 W2。缓存只用图书编号做键。编程助手建议缩短过期时间。你会怎样验证并修复这个问题？",
+      "hint": "把查询顺序反过来，预测哪个书架编号会出现两次。",
+      "answer": "清空缓存，先查东馆再查西馆，断言依次得到 E4 和 W2。再次清空缓存，调换查询顺序。如果这次连续得到两个 W2，就说明首次查询决定了两次结果。缩短有效期仍会在过期前发生冲突。缓存的读取、写入和失效操作都要用分馆与图书编号组成的键。重跑两种顺序，再查一次西馆，确认命中正确的缓存。西馆的书换架时只应清除西馆的记录，东馆不受影响。",
+      "follow": "如果旧版服务器仍在写入原来的键，怎样逐步上线新键格式？",
+      "checks": [
+        "预测两种查询顺序各自的错误结果。",
+        "指出需要改用组合键的三种操作。",
+        "验证一个分馆换架不会影响另一个分馆。"
+      ]
+    }
+  },
+  {
+    "id": "amazon-03",
+    "track": "coding",
+    "minutes": 9,
+    "en": {
+      "title": "A six-second recording window",
+      "question": "A recorder scores 2 points per second during seconds 1 through 4 and 7 points per second during seconds 7 and 8. Other seconds score zero. Which six consecutive integer seconds maximize the score? How would you handle many disjoint bursts separated by years of silence?",
+      "hint": "When the recording shifts one second, only the entering and departing scores matter.",
+      "answer": "Record seconds 3 through 8 for 2 × 2 + 2 × 7 = 18 points. Starting at the first second of either burst misses this optimum. Represent each burst by its start and the first second after it ends. For each boundary b, test starts b and b − 6. The one-second change in score stays constant between these candidates, so an endpoint attains the maximum. Sort the bursts, store cumulative scores and use binary searches to subtract the score before x from that before x + 6.",
+      "follow": "How would you find the earliest optimal recording if overlapping bursts contribute additively and at least one score is positive?",
+      "checks": [
+        "Give the winning start and total score.",
+        "Explain why checking burst starts alone fails.",
+        "Count silent seconds as zero without expanding the gaps."
+      ]
+    },
+    "zh": {
+      "title": "录下得分最高的六秒",
+      "question": "录音机在第 1 到第 4 秒每秒得 2 分，在第 7 和第 8 秒每秒得 7 分，其余时间得零分。连续录制哪六秒能使总分最高？如果有许多互不重叠的信号段，段与段之间可能沉寂数年，怎样高效求解？",
+      "hint": "录音窗口右移一秒时，只有新进入和刚离开的两秒会改变得分。",
+      "answer": "录第 3 到第 8 秒，得分为 2 × 2 + 2 × 7 = 18。从任一信号段的起点开录都会错过最优解。把每段的起点和结束后的第一秒记为边界。对每个边界 b，尝试从 b 和 b − 6 开始录音。相邻候选点之间，每右移一秒的分数变化量恒定，所以端点能取得最大值。把各段排序并保存累计分数，用二分查找求出第 x + 6 秒之前和第 x 秒之前的累计分数，再相减。",
+      "follow": "如果信号段重叠时分数相加，且至少有一秒得分为正，怎样找出最早的最优开录时刻？",
+      "checks": [
+        "给出最优起点和总分。",
+        "解释为什么只检查信号段起点会漏解。",
+        "让静默期贡献零分，无须逐秒展开。"
+      ]
+    }
+  },
+  {
+    "id": "amazon-04",
+    "track": "systems",
+    "minutes": 8,
+    "en": {
+      "title": "Evicting a transcription cache",
+      "question": "One decoder layer has cached positions 20 through 22 for one stream. Positions 23 and 24 arrive together. Each query sees itself and its two predecessors. Six query heads share two KV heads in equal contiguous groups. Each key and value contains four two-byte scalars per KV head. Which positions are visible, and what does retaining three positions cost?",
+      "hint": "Decide visibility for each query before trimming the cache for the next chunk.",
+      "answer": "Position 23 sees 21, 22 and 23. Position 24 sees 22, 23 and 24. Keeping only the final three positions before computing both outputs loses position 21 too early. Drop 20, preserve 21 until the first output is computed, and mask 24 for that query. Afterwards store positions 22 through 24. Three query heads share each KV head, so the stored keys and values occupy 3 × 2 × 2 × 4 × 2 = 96 bytes, excluding metadata.",
+      "follow": "How would you test the same eviction rule when streams of unequal lengths share a padded batch?",
+      "checks": [
+        "List the three visible positions for each query.",
+        "Explain why early eviction corrupts the first output.",
+        "Compute 96 bytes using two KV heads."
+      ]
+    },
+    "zh": {
+      "title": "转写时何时淘汰缓存",
+      "question": "解码器的一层为一路语音缓存了位置 20 到 22，现在位置 23 和 24 一起到达。每个查询只能看到自身和前两个位置。六个查询头按顺序均分为两组，共享两个 KV 头。每个 KV 头在每个位置的键和值各含四个双字节标量。两个查询分别能看到哪些位置？保留三个位置需要多少字节？",
+      "hint": "先确定每个查询能看到的位置，再为下一批输入裁剪缓存。",
+      "answer": "位置 23 能看到 21、22、23，位置 24 能看到 22、23、24。若在计算两个输出前只留下最后三个位置，位置 21 就会被提前丢弃。可以先淘汰 20，等第一个输出算完再丢弃 21，并对第一个查询屏蔽 24。算完后保留 22 到 24。每三个查询头共用一个 KV 头，所以键和值占用 3 × 2 × 2 × 4 × 2 = 96 字节，不含元数据。",
+      "follow": "多路长度不同的语音补齐后放在同一个批次里，怎样测试这条缓存淘汰规则？",
+      "checks": [
+        "列出每个查询能看到的三个位置。",
+        "解释过早淘汰缓存为什么会影响第一个输出。",
+        "按两个 KV 头算出 96 字节。"
+      ]
+    }
+  },
+  {
+    "id": "amazon-05",
+    "track": "ml",
+    "minutes": 7,
+    "en": {
+      "title": "When longer routes dominate",
+      "question": "A route generator samples two plans per map. Rewards are 1 and 3 on map A and 10 and 10 on map B. Subtract each map's mean and divide by its population standard deviation, using zero for ties. On map A the first plan generates three tokens and the second generates one. Compare the mean advantage on A under equal weighting by plan and by generated token.",
+      "hint": "Write each plan's advantage once per generated token before averaging.",
+      "answer": "On A the mean is 2 and the standard deviation is 1, so the advantages are −1 and +1. On B both advantages are zero because there is no within-map preference. The two plans on A average to zero with equal weight. Copying each score onto its generated tokens gives −1, −1, −1 and +1, averaging −0.5. For equal plan weights, average valid token contributions within each plan first, then average plans. Exclude prompt tokens and padding from both the sums and counts.",
+      "follow": "How would you adapt the reduction if a plan ended before producing any token?",
+      "checks": [
+        "Calculate both advantages for map A.",
+        "Handle zero variance on map B without division.",
+        "Show why the token mean on A is −0.5."
+      ]
+    },
+    "zh": {
+      "title": "长路线为何权重更大",
+      "question": "路线生成器为每张地图采样两个方案。地图 A 的奖励是 1 和 3，地图 B 的奖励是 10 和 10。每组奖励减去组内均值，再除以组内总体标准差，整组同分时优势值置零。A 的两个方案分别生成了三个和一个词元。在地图 A 上，从每个方案等权改为每个生成词元等权，平均优势值会怎样变化？",
+      "hint": "先把每个方案的优势值按生成词元数重复写出来，再求平均。",
+      "answer": "A 的均值为 2，标准差为 1，优势值分别是 −1 和 +1。B 的两个方案在组内没有优劣之分，优势值都为零。A 的两个方案若等权，平均优势值为零。按生成词元展开后得到 −1、−1、−1、+1，均值变成 −0.5。要让两个方案权重相同，可以先在每个方案内部对有效词元的贡献求平均，再对各方案求平均。求和和计数时都要排除提示词元和填充词元。",
+      "follow": "如果某个方案还没生成任何词元就结束了，怎样调整求平均的方式？",
+      "checks": [
+        "算出地图 A 上两个方案的优势值。",
+        "处理地图 B 的零方差，避免除以零。",
+        "说明按词元计算时 A 的均值为何是 −0.5。"
+      ]
+    }
+  },
+  {
+    "id": "amazon-06",
+    "track": "coding",
+    "minutes": 6,
+    "en": {
+      "title": "Distinct bikes still reporting",
+      "question": "Bike A sends a ping at seconds 1 and 4, B at 2 and C at 6. Count distinct bikes with a ping strictly after t − 5 and through t. What counts should queries at 6, 7, 9 and 11 return? Assume all operations arrive in time order, with pings before queries at equal times.",
+      "hint": "A bike can still be active when its oldest ping expires.",
+      "answer": "The counts are 3, 2, 1 and 0. At 6 the ping from A at 1 expires, but A still has its ping at 4. At 7 the ping from B expires exactly at the cutoff. At 9 only C remains, and at 11 even C has expired. Keep pings in a queue and a frequency map by bike. Before every operation, remove pings at or before the cutoff, deleting a bike only when its frequency reaches zero. Each ping enters and leaves once.",
+      "follow": "How would you limit memory to one timestamp per active bike while still expiring bikes efficiently?",
+      "checks": [
+        "Return all four counts in order.",
+        "Keep A active when its first ping expires.",
+        "Expire C on a query with no intervening pings."
+      ]
+    },
+    "zh": {
+      "title": "还有多少辆车在线",
+      "question": "单车 A 在第 1 秒和第 4 秒上报位置，B 在第 2 秒上报，C 在第 6 秒上报。查询时刻 t，统计在 t − 5 秒之后、截至 t 至少上报过一次的不同车辆数。第 6、7、9、11 秒的结果分别是多少？所有操作按时间顺序到达，同一秒先上报再查询。",
+      "hint": "一辆车最早的上报记录过期时，它可能仍然在线。",
+      "answer": "结果依次为 3、2、1、0。第 6 秒，A 在第 1 秒的记录过期，但第 4 秒的记录仍然有效。第 7 秒，B 的记录正好到达左边界，被移除。第 9 秒只剩 C，到第 11 秒 C 也过期了。用队列保存上报记录，用哈希表记录每辆车的有效上报次数。每次操作前移除时间不晚于左边界的记录，次数减到零才删除车辆。每条记录只入队、出队各一次。",
+      "follow": "如果每辆在线单车只能保留一个时间戳，怎样高效淘汰已离线的车？",
+      "checks": [
+        "按顺序给出四次查询的结果。",
+        "A 的第一条记录过期时仍把它算作在线。",
+        "即使没有新上报，也能在查询时淘汰 C。"
+      ]
+    }
+  },
+  {
+    "id": "amazon-07",
+    "track": "ml",
+    "minutes": 8,
+    "en": {
+      "title": "Merging two calibration runs",
+      "question": "Two runs independently sampled sensor errors from one Gaussian distribution. Only the count, mean and sum of squared deviations from each run's own mean survive. The first run reports 2, 1 and 2. The second reports 4, 4 and 8. Recover the combined mean and maximum likelihood variance. What would the unbiased variance be?",
+      "hint": "Recenter each run at the combined mean and account for the shift of its center.",
+      "answer": "The combined mean is (2 × 1 + 4 × 4) / 6 = 3. Within each run the deviations about its own mean sum to zero, so the cross term vanishes when we recenter. Add 2 × (1 − 3)² and 4 × (4 − 3)² to the two original sums. This gives 22. The Gaussian variance estimate divides by six, giving 11/3. The unbiased estimate divides by five, giving 22/5. Even runs with zero internal spread can disagree in their means.",
+      "follow": "If all six errors were identical, would a Gaussian model restricted to positive variance have a maximum likelihood solution?",
+      "checks": [
+        "Compute the count-weighted mean of 3.",
+        "Obtain 11/3 and 22/5 with the correct denominators.",
+        "Explain why two constant runs can have positive combined variance."
+      ]
+    },
+    "zh": {
+      "title": "合并两轮传感器校准结果",
+      "question": "两轮校准都从同一个高斯分布独立抽取传感器误差样本。每轮只保留样本数、均值和相对于该轮均值的离差平方和。第一轮的三个数是 2、1、2，第二轮是 4、4、8。怎样还原合并后的均值和方差的极大似然估计？方差的无偏估计又是多少？",
+      "hint": "把每轮数据的中心移到合并均值，算出中心偏移带来的额外平方和。",
+      "answer": "合并均值为 (2 × 1 + 4 × 4) / 6 = 3。每轮数据相对于本轮均值的离差之和为零，因此换中心后展开平方，交叉项求和为零。在原有两份平方和的基础上，再加上 2 × (1 − 3)² 和 4 × (4 − 3)²，得到 22。高斯方差的极大似然估计除以 6，得 11/3。无偏估计除以 5，得 22/5。即使每轮内部都没有波动，两轮的均值也可能不同。",
+      "follow": "如果六个误差完全相同，且高斯模型要求方差严格为正，极大似然估计还存在吗？",
+      "checks": [
+        "按样本数加权算出均值 3。",
+        "选对两个分母，算出 11/3 和 22/5。",
+        "解释两轮数据各自为常数时合并方差为何仍可能为正。"
+      ]
+    }
+  },
+  {
+    "id": "amazon-08",
+    "track": "research",
+    "minutes": 7,
+    "en": {
+      "title": "Paired reading time savings",
+      "question": "Three independent readers try both page layouts. Their old and new reading times in minutes are A (8, 7), B (13, 9) and C (6, 8). Estimate mean time saved and describe a 90% percentile bootstrap interval. What value does the resample B, B, A contribute?",
+      "hint": "Keep both measurements from the same reader together in every draw.",
+      "answer": "Subtract new time from old time for each reader. The savings are 1, 4 and −2 minutes, so the observed mean is 1. For every replicate draw three readers with replacement and average their savings. B, B, A contributes (4 + 4 + 1) / 3 = 3. Take the 5th and 95th percentiles of many replicate means. Sampling the two layouts independently would destroy the pairing. With only three readers the distribution is coarse, and more draws cannot add new readers.",
+      "follow": "If each reader completed several trials per layout, how would you resample while giving each reader equal weight?",
+      "checks": [
+        "Compute a one-minute mean saving with the correct sign.",
+        "Count B twice to get a three-minute replicate.",
+        "Use the 5th and 95th percentiles and state the small-sample limitation."
+      ]
+    },
+    "zh": {
+      "title": "配对估计阅读节省的时间",
+      "question": "三名相互独立的读者分别试用两种版式。旧版和新版的阅读用时以分钟计，A 为 (8, 7)，B 为 (13, 9)，C 为 (6, 8)。平均节省了多少时间？如何用百分位自助法构造 90% 置信区间？一次抽到 B、B、A 时得到什么值？",
+      "hint": "每次抽样都把同一读者的两次测量放在一起。",
+      "answer": "对每名读者用旧版用时减去新版用时，得到 1、4、−2 分钟，样本均值为 1 分钟。每轮有放回地抽取三名读者，计算这三次抽取对应的平均节省时间。抽到 B、B、A 时得到 (4 + 4 + 1) / 3 = 3 分钟。重复多轮，取各轮均值的第 5 和第 95 百分位数作为区间端点。两种版式分别独立抽样会破坏配对关系。只有三名读者时，重采样分布很粗，增加抽样轮数也无法增加读者人数。",
+      "follow": "如果每名读者对每种版式都试了多次，怎样重采样才能让每名读者的权重相同？",
+      "checks": [
+        "正确处理正负号，算出平均节省 1 分钟。",
+        "重复计入 B，得到这一轮的均值 3 分钟。",
+        "选取第 5 和第 95 百分位数，并说明小样本的局限。"
+      ]
+    }
+  },
+  {
+    "id": "amazon-09",
+    "track": "ml",
+    "minutes": 6,
+    "en": {
+      "title": "Blending only live sensors",
+      "question": "A controller takes a softmax-weighted average of three readings, then multiplies it by sigmoid(0). Readings are 4, 12 and 500. Their scores are 1000, 1000 + ln(3) and 2000. The third sensor is offline. Compute the output stably. The controller must return zero when every sensor is offline.",
+      "hint": "Choose the maximum score only after removing offline sensors.",
+      "answer": "Keep just the first two scores. Subtract their maximum, giving −ln(3) and 0. Exponentiating produces 1/3 and 1, so the normalized weights are 1/4 and 3/4. The weighted reading is 10. The sigmoid gate halves it to 5. If the offline score set the maximum, both valid exponentials could underflow to zero. If there are no live readings, return zero before finding a maximum or attempting normalization.",
+      "follow": "How would you evaluate the sigmoid gate safely if its input ranged from −1000 to 1000?",
+      "checks": [
+        "Exclude the offline score before computing the maximum.",
+        "Recover weights 1/4 and 3/4 and output 5.",
+        "Return zero without dividing when the live set is empty."
+      ]
+    },
+    "zh": {
+      "title": "只融合在线传感器的读数",
+      "question": "控制器先用 softmax 权重对三个读数求加权平均，再乘以 sigmoid(0)。读数为 4、12、500，对应分数为 1000、1000 + ln(3)、2000。第三个传感器已离线。怎样稳定地算出输出？所有传感器均离线时，控制器必须返回零。",
+      "hint": "先排除离线传感器，再从剩下的分数中找最大值。",
+      "answer": "只保留前两个分数，减去二者的最大值后得到 −ln(3) 和 0。取指数后得到 1/3 和 1，归一化后的权重分别是 1/4 和 3/4。加权读数为 10，经过 sigmoid 门控减半，输出 5。如果用离线传感器的分数作为最大值，两个有效分数取指数时都可能下溢为零。如果没有在线传感器，直接返回零，无须求最大值或归一化。",
+      "follow": "如果门控输入在 −1000 到 1000 之间变化，怎样稳定地计算 sigmoid？",
+      "checks": [
+        "在取最大值前排除离线传感器的分数。",
+        "算出权重 1/4、3/4 和输出 5。",
+        "在线集合为空时直接返回零，避免除零。"
+      ]
+    }
+  },
+  {
+    "id": "amazon-10",
+    "track": "coding",
+    "minutes": 7,
+    "en": {
+      "title": "Rolling up test results",
+      "question": "A test suite is a tree. Only leaves run tests. Folder X contains leaves that pass 9 of 10 and 0 of 2 tests. Folder Y has one leaf passing its only test and another with no tests. X and Y form the root. How would you precompute the pass rate for every folder?",
+      "hint": "Decide what a parent needs to know besides each child's pass rate.",
+      "answer": "Traverse children before parents. Each leaf supplies its passed and executed counts. Add both counts separately at every folder, storing the pair for later queries. X contributes (9, 12), Y contributes (1, 1), and the root has 10 passes in 13 tests. Averaging 75% and 100% gives 87.5%, overweighting Y. An empty branch contributes (0, 0) and has an undefined rate. Visit each node once, then answer a folder query with one lookup and at most one division.",
+      "follow": "If a leaf reruns with different counts, how would you update the stored results without traversing unrelated folders?",
+      "checks": [
+        "Give the root rate as 10/13.",
+        "Show why equally weighting X and Y gives 87.5%.",
+        "Distinguish no tests from zero passes on a nonempty suite."
+      ]
+    },
+    "zh": {
+      "title": "逐层汇总测试通过率",
+      "question": "测试套件是一棵树，只有叶节点会执行测试。目录 X 下有两个叶节点，一个执行 10 项通过 9 项，另一个执行 2 项全部失败。目录 Y 下也有两个叶节点，一个执行 1 项并通过，另一个没执行测试。根目录只包含 X 和 Y。怎样预先算好每个目录的通过率？",
+      "hint": "除了子目录的通过率，父目录还需要知道什么？",
+      "answer": "先遍历子节点，再处理父节点。每个叶节点提供通过数和执行数，目录分别累加这两个数并保存，方便后续查询。X 贡献 (9, 12)，Y 贡献 (1, 1)，因此根目录共执行 13 项、通过 10 项。把 75% 和 100% 直接平均会得到 87.5%，高估了 Y 的权重。空分支贡献 (0, 0)，自身通过率未定义。预处理时每个节点访问一次，之后查询只需查表，最多做一次除法。",
+      "follow": "如果一个叶节点重跑后计数发生变化，怎样只更新受影响的目录？",
+      "checks": [
+        "算出根目录通过率为 10/13。",
+        "说明把 X 和 Y 等权平均为什么得到 87.5%。",
+        "区分没有执行测试和执行了测试但全部失败。"
+      ]
+    }
+  },
+  {
+    "id": "amazon-11",
+    "track": "coding",
+    "minutes": 10,
+    "en": {
+      "title": "Cutting two label rolls",
+      "question": "Four labels must print in order, with widths 4, 1, 7 and 2. Each uses one unit of length. A roll's width equals its widest label. Split the queue across exactly two nonempty rolls to minimize paper area. Which cut wins, and how would you solve this for g rolls?",
+      "hint": "Fix the beginning of the last roll and solve the shorter prefix optimally.",
+      "answer": "The three cuts use areas 4 + 21 = 25, 8 + 14 = 22 and 21 + 2 = 23. Cut after the second label. Let D(r,i) be the least area for the first i labels on r rolls. Minimize D(r − 1,j) plus (i − j) times the maximum width from j + 1 through i over final cuts j from r − 1 through i − 1. Set D(0,0) to zero and impossible states to infinity. Scan j backwards to maintain that maximum in O(g n²) total time for n labels.",
+      "follow": "How would you reconstruct the optimal cuts if no roll could hold more than three labels?",
+      "checks": [
+        "Find the area 22 while preserving print order.",
+        "Give a recurrence that tracks the widest label on the last roll.",
+        "Mark states with more rolls than labels as impossible."
+      ]
+    },
+    "zh": {
+      "title": "标签打印如何分卷",
+      "question": "四张标签必须按顺序打印，宽度依次为 4、1、7、2，每张占用一个单位的长度。每卷纸的宽度等于该卷最宽标签的宽度。要恰好分成两个非空纸卷，在哪里分卷最省纸？如果要分成 g 卷，怎样求最小用纸面积？",
+      "hint": "先确定最后一卷从哪张标签开始，再求前面那些标签的最优分法。",
+      "answer": "三个切分位置对应的面积分别为 4 + 21 = 25、8 + 14 = 22、21 + 2 = 23，因此在第二张后分卷。用 D(r,i) 表示前 i 张分成 r 卷的最小面积。枚举从 r − 1 到 i − 1 的切分点 j，把 D(r − 1,j) 加上 (i − j) 乘以第 j + 1 张到第 i 张的最大宽度，再取最小值。令 D(0,0) 为零，不可行状态为无穷大。倒序枚举 j 就能随时更新最大宽度，处理 n 张标签的总时间为 O(g n²)。",
+      "follow": "如果每卷最多容纳三张标签，怎样还原最优方案的全部切分位置？",
+      "checks": [
+        "保留打印顺序并算出最小面积 22。",
+        "写出使用最后一卷最大宽度的递推式。",
+        "把卷数多于标签数的状态标为不可行。"
+      ]
+    }
+  },
+  {
+    "id": "amazon-12",
+    "track": "coding",
+    "minutes": 8,
+    "en": {
+      "title": "Finding faulty gallery entries",
+      "question": "An album requires a nonempty items list of albums or photos. A photo requires a caption field containing text or null. The root album contains, in order, a photo with no caption field, an album with an empty items list, a photo with caption 7 and a photo with null. Report every error using zero-based paths like /items/0/caption.",
+      "hint": "Check whether a field exists before testing the type of its value.",
+      "answer": "Report a missing field at /items/0/caption, an empty list at /items/1/items and an invalid type at /items/2/caption. The final photo passes because it explicitly contains null. Pass the current path and a shared error list into a recursive visitor. At an album, check the list first, then visit each child with its index appended to the items path. At a photo, check presence first and type second. A malformed child should never stop validation of its siblings.",
+      "follow": "How would you preserve this error order if very deep nesting required an explicit stack?",
+      "checks": [
+        "Give all three error paths with zero-based indices.",
+        "Accept an explicit null and reject an absent caption.",
+        "Continue past the empty album to catch the numeric caption."
+      ]
+    },
+    "zh": {
+      "title": "定位相册中的无效条目",
+      "question": "相册必须有非空的 items 列表，列表元素可以是相册或照片。照片必须有 caption 字段，值可以是文本或 null。根相册依次包含一张缺少 caption 字段的照片、一个 items 列表为空的相册、一张 caption 为 7 的照片和一张 caption 为 null 的照片。请用 /items/0/caption 这样的路径列出所有错误，下标从零开始。",
+      "hint": "先检查字段是否存在，再检查字段值的类型。",
+      "answer": "在 /items/0/caption 报告字段缺失，在 /items/1/items 报告列表为空，在 /items/2/caption 报告类型错误。最后一张照片显式提供了 null，因此通过校验。递归遍历时传入当前路径和共享的错误列表。遇到相册先检查列表，再把每个元素的下标追加到 items 路径后，逐个检查子节点。遇到照片先查字段是否存在，再查类型。一个子节点出错也要继续校验其余同级节点。",
+      "follow": "如果嵌套太深，必须改用显式栈，怎样保持当前的错误输出顺序？",
+      "checks": [
+        "用从零开始的下标给出三条错误路径。",
+        "接受显式的 null 并拒绝缺失的 caption 字段。",
+        "遇到空相册后继续检查，找出数值型的 caption。"
+      ]
+    }
+  },
+  {
+    "id": "amazon-13",
+    "track": "ml",
+    "minutes": 7,
+    "en": {
+      "title": "Two valid audio captions",
+      "question": "An audio search model scores three captions for one clip. Their exponentiated similarity scores are 2, 2 and 1. Either of the first two captions is correct. Compare the negative log probability of just the first caption with that of retrieving either correct caption. How can you compute the second loss from large raw scores?",
+      "hint": "Sum the probabilities of the acceptable outcomes before taking the logarithm.",
+      "answer": "All three captions share a denominator of 5. Treating only the first as positive gives −ln(2/5) = ln(5/2). Accepting either correct caption gives −ln(4/5) = ln(5/4). The difference is ln(2), even though the second caption is equally useful. For all scores and for correct scores, find each set’s maximum m and compute L = ln Σ exp(s − m) within that set. Evaluate (m_all − m_correct) + (L_all − L_correct). Subtracting the maxima first avoids losing a small difference when both are huge. If all captions are correct, the loss is zero.",
+      "follow": "How would the gradients differ if you averaged the two individual positive losses instead of pooling their probabilities?",
+      "checks": [
+        "Use all three captions in the denominator.",
+        "Recover ln(5/2) and ln(5/4) from the two definitions.",
+        "Obtain zero loss when every caption is acceptable."
+      ]
+    },
+    "zh": {
+      "title": "同一音频有两条正确描述",
+      "question": "音频检索模型为一段录音的三条文字描述打分，相似度分数取指数后依次为 2、2、1。前两条描述都正确。只把第一条视为正确答案时，负对数概率是多少？只要检索到前两条中的任意一条就算正确时又是多少？原始分数很大时，怎样稳定地计算第二种损失？",
+      "hint": "先把所有可接受结果的概率相加，再取对数。",
+      "answer": "三条描述的归一化分母都是 5。只有第一条算正样本时，损失为 −ln(2/5) = ln(5/2)。前两条中任意一条都算正确时，损失为 −ln(4/5) = ln(5/4)。两种损失相差 ln(2)。对全部分数和正样本分数分别求最大值 m，再各自计算 L = ln Σ exp(s − m)。损失为 (m_all − m_correct) + (L_all − L_correct)。先求两个最大值之差，避免给大数加上小量时损失精度。如果每条描述都正确，损失为零。",
+      "follow": "如果分别计算两个正样本的损失再求平均，与先合并概率的做法相比，梯度会有什么不同？",
+      "checks": [
+        "把三条描述全部计入分母。",
+        "分别算出 ln(5/2) 和 ln(5/4)。",
+        "验证所有描述都正确时损失为零。"
+      ]
+    }
+  },
+  {
+    "id": "amazon-14",
+    "track": "coding",
+    "minutes": 10,
+    "en": {
+      "title": "Sizing a circular conveyor",
+      "question": "Five stations on a ring have net parcel surpluses of 4, −1, −4, 3 and −2 in clockwise order. Each belt joins neighboring stations and can carry parcels in either direction. Parcels may cross several belts. What smallest common integer capacity per belt can balance all stations in one shipment?",
+      "hint": "Write signed clockwise flow on every belt in terms of the flow entering station one.",
+      "answer": "Let c be signed flow from station five to one. Outgoing flow minus incoming flow equals the station's surplus. The five outgoing flows are therefore c + 4, c + 3, c − 1, c + 2 and c. The largest and smallest differ by 5 for every c. Capacity 2 only permits flows from −2 to 2, a span of 4, so it cannot work. Taking c = −2 gives flows 2, 1, −3, 0 and −2. Negative flows run counterclockwise. Every magnitude is at most 3, proving that capacity 3 suffices.",
+      "follow": "Among the feasible flows at minimum capacity, which one minimizes the total number of parcel crossings?",
+      "checks": [
+        "Derive all five flows from conservation.",
+        "Rule out capacity 2 using the required span.",
+        "Give a capacity-3 solution and interpret negative flow as counterclockwise."
+      ]
+    },
+    "zh": {
+      "title": "环形传送带需要多大运量",
+      "question": "五个站点围成一圈，按顺时针顺序，包裹净盈余依次为 4、−1、−4、3、−2。每条传送带连接相邻两站，两个方向都能运送，包裹可以中转多次。若要在一批调运中让各站供需平衡，每条传送带统一设置的整数运量上限最小是多少？",
+      "hint": "把顺时针方向记为正，用流入第一站的净流量表示每条传送带的流量。",
+      "answer": "设从第五站到第一站的有符号流量为 c。各站流出量减去流入量应等于本站净盈余，所以顺时针依次经过的五条边的流量为 c + 4、c + 3、c − 1、c + 2 和 c。无论怎样选 c，最大值与最小值都相差 5。若上限为 2，流量只能从 −2 到 2，跨度只有 4，因此不可行。取 c = −2，得到 2、1、−3、0、−2，负数代表逆时针运输。所有流量的绝对值都不超过 3，所以最小上限为 3。",
+      "follow": "在满足最小运量上限的方案中，哪一种能使包裹跨越传送带的总次数最少？",
+      "checks": [
+        "用流量守恒推导出五条边的流量。",
+        "根据流量跨度排除上限为 2 的方案。",
+        "给出上限为 3 的可行方案，并解释负流量表示逆时针运输。"
+      ]
+    }
+  }
+]

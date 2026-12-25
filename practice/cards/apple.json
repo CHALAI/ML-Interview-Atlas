@@ -1,0 +1,553 @@
+[
+  {
+    "id": "apple-01",
+    "track": "coding",
+    "minutes": 7,
+    "en": {
+      "title": "Trace a spreadsheet change",
+      "question": "Cell P reads X. Q reads X and Z. R reads P and Q. S reads R. Only Q and S are published. X changes and Z is missing. How would you identify affected published cells, report missing inputs, and tell whether the two routes to R form a cycle?",
+      "hint": "Separate the direction of propagation from the direction of a formula reference.",
+      "answer": "Build a reverse index from each input to its readers. From X follow P and Q, then R and S. Apply the publication filter after traversal so P and R can carry the change. Return Q and S. Check each reached formula’s original inputs against the cell table and flag Q’s missing Z. During depth-first traversal, mark a cell active on entry and finished on exit. The second visit to a finished R is harmless. Only an edge to an active ancestor closes a cycle.",
+      "follow": "How would you return a shortest explanation for each affected output when several inputs change together?",
+      "checks": [
+        "Find Q and S without pruning unpublished intermediates.",
+        "Report Z as missing from Q.",
+        "Explain why two paths to R need no cycle warning."
+      ]
+    },
+    "zh": {
+      "title": "追踪表格改动的影响",
+      "question": "单元格 P 引用 X，Q 引用 X 和 Z，R 引用 P 和 Q，S 引用 R。只有 Q 和 S 对外发布。现在 X 发生变化，Z 不存在。怎样找出受影响的已发布单元格并报告缺失输入？两条路径都到达 R，是否说明有环？",
+      "hint": "公式引用的方向与改动传播的方向相反。",
+      "answer": "建立从输入单元格到引用者的反向索引。从 X 出发，沿 P 和 Q 到达 R，再到 S。遍历完再筛选已发布的单元格，保留 Q 和 S，这样改动就能经过未发布的 P 和 R 继续传播。逐个核对沿途公式的原始引用，指出 Q 缺少 Z。深度优先遍历时，进入节点标为访问中，退出时标为已完成。再次到达已完成的 R 没有问题，指回当前路径上的祖先才构成环。",
+      "follow": "如果多个输入同时变化，怎样为每个受影响的输出找出一条最短的影响路径？",
+      "checks": [
+        "经过未发布的中间节点，找到 Q 和 S。",
+        "指出 Q 引用的 Z 不存在。",
+        "解释两条路径汇合到 R 为何无需报环。"
+      ]
+    }
+  },
+  {
+    "id": "apple-02",
+    "track": "coding",
+    "minutes": 5,
+    "en": {
+      "title": "Rank playlists by tag counts",
+      "question": "Playlists A, B and C have tags “fog fog bell”, “bell fog” and “rain”. Rank them for “fog bell dusk” by cosine similarity of tag counts. Ignore tags absent from the catalog. Zero vectors score zero, with ties in alphabetical order. How would you handle repeated searches?",
+      "hint": "Remove unknown query terms before computing its length.",
+      "answer": "For fog, bell and rain, the query counts are (1, 1, 0). B matches exactly and scores 1. A has dot product 3 and length √5, so it scores 3/√10. C scores 0. Return B, A, C. Cache each playlist’s length and keep a list of playlist IDs and counts for each tag. Accumulate dot products through those lists. Fill any remaining slots alphabetically from zero scores. A query containing only dusk returns A, B, C.",
+      "follow": "If a new playlist introduces dusk, which cached values must change to keep previous queries correct?",
+      "checks": [
+        "Compute A’s score as 3/√10.",
+        "Return B, A, C using cached lengths and tag lists.",
+        "Resolve an all-unknown query alphabetically."
+      ]
+    },
+    "zh": {
+      "title": "按标签频次匹配歌单",
+      "question": "歌单 A、B、C 的标签分别为“雾 雾 钟声”“钟声 雾”和“雨”。用标签计数向量的余弦相似度为查询“雾 钟声 黄昏”排序。忽略曲库中没有的标签。零向量得零分，同分按字母顺序排。怎么加速重复查询？",
+      "hint": "先去掉未知标签，再计算查询向量的长度。",
+      "answer": "按雾、钟声、雨的顺序，查询向量为 (1, 1, 0)。B 完全匹配，得 1 分。A 与查询向量的点积为 3，A 的长度为 √5，因此得分为 3/√10。C 得零分。结果依次为 B、A、C。预存歌单向量的长度，并为每个标签建立含歌单编号和次数的倒排表。查询时查表累加点积，再按字母顺序用零分歌单补足名额。只查黄昏时返回 A、B、C。",
+      "follow": "如果新歌单首次引入黄昏这个标签，需要更新哪些缓存才能让以前的查询仍然排对？",
+      "checks": [
+        "算出 A 的得分为 3/√10。",
+        "利用预存长度和倒排表得到 B、A、C。",
+        "全部标签未知时按字母顺序返回。"
+      ]
+    }
+  },
+  {
+    "id": "apple-03",
+    "track": "ml",
+    "minutes": 6,
+    "en": {
+      "title": "Match sounds across archive shards",
+      "question": "An audio query has embedding (1, 0). One shard stores A (3, 4) and B (20, 21). Another stores C (2, 0) and D (6, 8). Find the exact top two by cosine, breaking ties alphabetically. Explain how to merge shards with limited memory and handle silent clips with zero embeddings.",
+      "hint": "Consider how many candidates in the same shard can outrank a global winner.",
+      "answer": "Normalize each nonzero clip once with the same encoder version as the query. A and D score 0.6, B scores 20/29, and C scores 1. Return C then B. Raw dot products would put B first. Keep the best two per shard using the same score and ID order everywhere. Anything discarded already has two better neighbors within its shard. Merge each batch into a running best pair. Exclude zero embeddings before division and return fewer results if necessary.",
+      "follow": "How would you measure the quality lost if a shard starts returning approximate neighbors?",
+      "checks": [
+        "Rank C ahead of B after normalization.",
+        "Justify discarding all but two clips per shard.",
+        "Handle a shard containing only zero vectors."
+      ]
+    },
+    "zh": {
+      "title": "跨分片检索相似声音",
+      "question": "一段音频的查询向量为 (1, 0)。第一个分片存有 A (3, 4) 和 B (20, 21)，第二个存有 C (2, 0) 和 D (6, 8)。按余弦相似度精确找出前两名，同分按字母顺序排。内存受限时如何合并结果？静音片段产生零向量时怎么办？",
+      "hint": "如果某条记录进入了全局前两名，同一分片最多有几条能排在它前面？",
+      "answer": "用与查询一致的编码器版本处理音频，预先将每个非零向量归一化。A 和 D 得 0.6 分，B 得 20/29 分，C 得 1 分，所以依次返回 C、B。直接用原始向量的点积会把 B 排在第一。所有分片按同样的分数和编号规则保留前两名。被淘汰的片段在本分片就已有两个更优结果。逐批合并，只保留当前最佳两条。除法前排除零向量，必要时少返回几条。",
+      "follow": "如果某个分片改用近似近邻检索，怎样衡量由此造成的质量损失？",
+      "checks": [
+        "归一化后将 C 排在 B 前面。",
+        "说明每个分片只留两条为何足够。",
+        "能处理整个分片都是零向量的情况。"
+      ]
+    }
+  },
+  {
+    "id": "apple-04",
+    "track": "ml",
+    "minutes": 6,
+    "en": {
+      "title": "Align a waveform decoder",
+      "question": "A sound segmenter uses batch, channel, time order. Its skip tensor is (2, 12, 65). The decoder doubles the length of (2, 24, 31) without changing channels, then concatenates the skip. A pointwise head expects 24 channels and predicts four classes. Center the output, dropping any extra sample on the right. What must change?",
+      "hint": "Track time alignment separately from the number of input channels.",
+      "answer": "Upsampling gives (2, 24, 62). The skip has three extra samples, so drop one on the left and two on the right. Concatenation on the channel axis yields (2, 36, 62). Rebuild the pointwise head for 36 input channels and four outputs. The logits have shape (2, 4, 62). For class-index cross-entropy, crop the original 65 labels per example identically to get (2, 62). Test with a marker at original index 1 that should become index 0.",
+      "follow": "How would you preserve the original head if changing its weights is forbidden?",
+      "checks": [
+        "Drop one sample on the left and two on the right.",
+        "Feed 36 channels into a four-output head.",
+        "Verify the first retained label with a marker."
+      ]
+    },
+    "zh": {
+      "title": "对齐音频分割解码器",
+      "question": "一个音频分割模型的张量维度依次为批次、通道、时间。跳连张量为 (2, 12, 65)。解码器将 (2, 24, 31) 的时间长度翻倍，通道数不变，再拼接跳连。逐点分类头接收 24 个通道，预测四类。要求居中裁剪，多出的一点从右侧去掉。该怎么改？",
+      "hint": "把时间轴对齐和输入通道数分开检查。",
+      "answer": "上采样后形状为 (2, 24, 62)。跳连多出三个采样点，左侧去掉一个，右侧去掉两个。沿通道轴拼接后得到 (2, 36, 62)。将逐点分类头改为 36 个输入通道、4 个输出通道，输出分数形状为 (2, 4, 62)。使用类别索引计算交叉熵时，对每条样本的 65 个标签做相同裁剪，得到 (2, 62)。可以在原下标 1 放一个标记，检查裁剪后它是否在下标 0。",
+      "follow": "如果原分类头的权重必须保留，怎样让拼接结果适配它？",
+      "checks": [
+        "左侧裁掉一个点，右侧裁掉两个点。",
+        "分类头接收 36 个通道，输出四类分数。",
+        "用标记验证保留下来的第一个标签。"
+      ]
+    }
+  },
+  {
+    "id": "apple-05",
+    "track": "ml",
+    "minutes": 7,
+    "en": {
+      "title": "Update a shared event embedding",
+      "question": "A streaming predictor averages scalar embeddings for events A, A, B into h and predicts wh. Initially A is 1, B is 4 and w is 2. The target is 1 and loss is half the squared error. What loss do you log before a simultaneous gradient step of size 0.1, and what changes?",
+      "hint": "Count both occurrences of A when passing the gradient through the mean.",
+      "answer": "The mean is 2 and the prediction is 4, so the residual is 3. Log 4.5 before learning from this example. The gradient for w is 3 times 2, or 6. The gradient for h uses the old w and is also 6. A receives two thirds of that gradient and B one third. Subtract the scaled gradients once per parameter to get w = 1.4, A = 0.6 and B = 3.8. Updating w early would distort both embedding gradients.",
+      "follow": "If A and B map to the same embedding initialized at 1, what single update does that row receive?",
+      "checks": [
+        "Record 4.5 before updating.",
+        "Use the old weight to obtain the mean gradient of 6.",
+        "Combine both A occurrences to reach 0.6."
+      ]
+    },
+    "zh": {
+      "title": "在线更新共享事件向量",
+      "question": "一个流式预测器将事件 A、A、B 的标量嵌入取平均得到 h，预测值为 wh。初始 A 为 1，B 为 4，w 为 2。目标为 1，损失是误差平方的一半。以 0.1 的步长同步更新一次，更新前要记录多少损失？各参数会变成多少？",
+      "hint": "从均值往回传梯度时，别漏掉 A 的第二次出现。",
+      "answer": "均值为 2，预测为 4，残差为 3。先记录损失 4.5，再用这条样本学习。w 的梯度为 3 乘以 2，等于 6。计算 h 的梯度要用更新前的 w，结果也是 6。A 分到其中的三分之二，B 分到三分之一。每个参数只更新一次，减去步长乘以梯度，得到 w = 1.4、A = 0.6、B = 3.8。如果提前改动 w，两个嵌入的梯度都会算错。",
+      "follow": "如果 A 和 B 映射到同一个初值为 1 的嵌入，这一行应该怎样更新一次？",
+      "checks": [
+        "在更新前记录损失 4.5。",
+        "用旧权重算出均值的梯度为 6。",
+        "合并 A 的两次贡献，更新后得到 0.6。"
+      ]
+    }
+  },
+  {
+    "id": "apple-06",
+    "track": "coding",
+    "minutes": 5,
+    "en": {
+      "title": "Detect changes along a scanline",
+      "question": "A scanner returns unsigned readings (9, 3, 4, 7, 2). Slide weights (1, −1) from the first reading in steps of two. Pad the final incomplete pair with a zero on the right. What signed outputs should cross-correlation and convolution give, and how would you test the boundary?",
+      "hint": "Write out all the pairs before deciding whether to reverse the weights.",
+      "answer": "Read the pairs (9, 3), (4, 7) and (2, 0). Cross-correlation uses the given order and returns (6, −3, 2). Convolution reverses the weights, so it returns (−6, 3, −2) for the same windows. Convert the readings to a sufficiently wide signed type before subtraction to preserve negative changes. A single reading of 5 should produce one cross-correlation value of 5. Left padding would reverse its sign.",
+      "follow": "How would you keep the same outputs when the scanner delivers chunks ending halfway through a pair?",
+      "checks": [
+        "Compute all three signed correlation values.",
+        "Reverse the weights for convolution.",
+        "Test the padding side with one reading."
+      ]
+    },
+    "zh": {
+      "title": "检测扫描线上的变化",
+      "question": "扫描仪返回无符号读数 (9, 3, 4, 7, 2)。从第一个读数开始，以 2 为步长滑动权重 (1, −1)。最后一对若不完整，在右侧补零。互相关和卷积分别应得到哪些带符号的结果？怎么测试边界处理？",
+      "hint": "先写出每对读数，再判断是否需要翻转权重。",
+      "answer": "三对读数为 (9, 3)、(4, 7) 和 (2, 0)。互相关按原顺序使用权重，得到 (6, −3, 2)。卷积翻转权重，对相同窗口得到 (−6, 3, −2)。相减前要把读数转换为位宽足够的有符号类型，保留负值。只有一个读数 5 时，互相关应只输出一个 5。如果误在左侧补零，符号就会反过来。",
+      "follow": "如果扫描仪分批传输读数，某批恰好停在一对读数中间，怎样保证输出不变？",
+      "checks": [
+        "算出三个带符号的互相关值。",
+        "计算卷积时翻转权重。",
+        "用单个读数测试补零方向。"
+      ]
+    }
+  },
+  {
+    "id": "apple-07",
+    "track": "ml",
+    "minutes": 6,
+    "en": {
+      "title": "Mask delayed sensor readings",
+      "question": "A decoder queries a sensor at times 1, 3 and 5. Keys recorded at times 2, 3 and 4 carry scalar values 8, 100 and 2. The middle key is invalid. Each query sees only valid keys recorded by that time. With equal visible logits, what does one head return, using zero for empty rows?",
+      "hint": "Draw one row per query and one column per recorded key.",
+      "answer": "Time 1 has no valid past key. At time 3 only the first key is usable. At time 5 both the first and last keys are usable, sharing weight equally. Outputs are 0, 8 and 5. Block keys if invalid or later than the query. Before softmax, give fully blocked rows finite temporary logits, then zero blocked weights afterward. This avoids normalizing an entire row of negative infinities. Replacing 100 with any finite reading must leave every output unchanged.",
+      "follow": "If a biased projection follows the head, how would you keep empty rows zero while leaving the others unchanged?",
+      "checks": [
+        "Obtain outputs 0, 8 and 5.",
+        "Exclude the invalid key even when its timestamp is eligible.",
+        "Handle an empty row without undefined weights."
+      ]
+    },
+    "zh": {
+      "title": "屏蔽迟到的传感器读数",
+      "question": "解码器在时刻 1、3、5 发起查询。时刻 2、3、4 记录的键对应的标量值分别为 8、100、2，其中第二个键无效。每次查询只能看到当时及之前的有效键。若可见键的注意力分数相等，空行输出零，一个注意力头将返回什么？",
+      "hint": "每次查询画一行，每个记录的键画一列。",
+      "answer": "时刻 1 没有可见键。时刻 3 只能用第一个键。时刻 5 可以用第一个和最后一个键，两者权重相同。输出依次为 0、8、5。键无效或记录时间晚于查询时都要屏蔽。做 softmax 之前，先给整行都被屏蔽的情况填上临时的有限分数，归一化后再把屏蔽位置的权重清零，避免对整行负无穷做归一化。把 100 换成任意有限值，所有输出都应保持不变。",
+      "follow": "如果注意力头后面接了带偏置的投影层，怎样让空行仍为零，又不影响其他行？",
+      "checks": [
+        "算出输出为 0、8、5。",
+        "即使时间符合要求，也排除无效键。",
+        "空行不产生未定义的权重。"
+      ]
+    }
+  },
+  {
+    "id": "apple-08",
+    "track": "coding",
+    "minutes": 7,
+    "en": {
+      "title": "Cluster a compressed histogram",
+      "question": "A printer stores gray levels 0, 4, 8 and 11 with counts 1, 3, 1 and 1. Run one weighted k-means update from centers (0, 8, 8). Use squared distance, favor the lower zero-based index on ties and keep empty centers. Return labels for the updated centers without expanding the histogram.",
+      "hint": "Use counts twice, once for the sum of levels and once for the mass of each cluster.",
+      "answer": "Compute a four-by-three distance matrix and take the first minimum in each row. Initial labels are (0, 0, 1, 1). Accumulate count times level by label and divide by the cluster’s total count. Center 0 becomes 12/4 = 3 and center 1 becomes 19/2 = 9.5. Center 2 has zero mass, so leave it at 8. Assign again with (3, 9.5, 8). Gray level 8 now moves to center 2, giving labels (0, 0, 2, 1).",
+      "follow": "How could you bound memory if the number of distinct colors makes the full distance matrix too large?",
+      "checks": [
+        "Break every initial distance tie by index.",
+        "Compute weighted centers 3 and 9.5 and retain the empty center at 8.",
+        "Reassign level 8 to cluster 2."
+      ]
+    },
+    "zh": {
+      "title": "用压缩直方图做聚类",
+      "question": "打印机记录的灰度值为 0、4、8、11，对应次数为 1、3、1、1。从中心 (0, 8, 8) 开始做一次加权 k 均值更新。用平方距离，距离相同时选从零开始的较小编号，空簇保留原中心。如何不展开直方图就得到更新后的中心和标签？",
+      "hint": "每个灰度的次数既参与加权求和，也计入所属簇的总次数。",
+      "answer": "计算 4 行 3 列的距离矩阵，取每行第一次出现最小值的列号。初始标签为 (0, 0, 1, 1)。按标签累加灰度值与次数的乘积，再除以各簇总次数。中心 0 变为 12/4 = 3，中心 1 变为 19/2 = 9.5。中心 2 没有样本，保留 8。用新中心 (3, 9.5, 8) 重新分配，灰度 8 转入簇 2，最终标签为 (0, 0, 2, 1)。",
+      "follow": "如果不同颜色太多，完整距离矩阵放不进内存，怎样限制内存用量？",
+      "checks": [
+        "初始分配遇到距离相同时都选较小编号。",
+        "算出加权中心 3 和 9.5，空簇中心保留 8。",
+        "把灰度 8 重新分给簇 2。"
+      ]
+    }
+  },
+  {
+    "id": "apple-09",
+    "track": "systems",
+    "minutes": 7,
+    "en": {
+      "title": "Move a telemetry archive",
+      "question": "You have three hours to transfer 27 million readings of 200 kB each. The sustained link carries 600 MB per second, but the destination accepts only 2,000 writes per second. Use decimal units and assume no compression. Can you finish, how could batching help, and what should happen after a partial failure?",
+      "hint": "Compare both bytes and requests against the same time window.",
+      "answer": "The archive holds 5.4 TB. Over 10,800 seconds it needs 500 MB per second and 2,500 individual writes per second. The link fits, but separate writes take at least 13,500 seconds. Packing ten readings per object lowers the required rate to 250 writes per second at the same byte rate. Benchmark the packing and verification stages together. Keep stable batch IDs and expected lengths and checksums in a manifest. Retry only missing or damaged batches and publish the archive after reconciliation.",
+      "follow": "If retries consume 20% of link capacity, what is the shortest feasible transfer time even with batching?",
+      "checks": [
+        "Derive 500 MB and 2,500 writes per second.",
+        "Show how groups of ten reduce the write requirement to 250 per second.",
+        "Retry damaged batches without publishing a partial archive."
+      ]
+    },
+    "zh": {
+      "title": "迁移遥测数据归档",
+      "question": "你有三小时迁移 2700 万条读数，每条 200 kB。链路可持续传输 600 MB/秒，目标存储每秒最多接受 2000 次写入。使用十进制单位，不压缩。逐条传输能否按时完成？打包有什么帮助？中途部分失败后怎么办？",
+      "hint": "用同一个时间窗口分别核算字节量和请求数。",
+      "answer": "归档总量为 5.4 TB。要在 10800 秒内完成，每秒需要传输 500 MB，逐条写入则需要每秒 2500 次请求。链路足够，但逐条写至少要 13500 秒。每十条打包成一个对象后，每秒只需写入 250 次，字节吞吐要求不变。实际压测要把打包和校验一起算进去。清单中记录固定批次编号、预期长度和校验值。只重传缺失或损坏的批次，全部核对完成后再发布。",
+      "follow": "如果重试占用了 20% 的链路容量，即使打包，传输时间最短是多少？",
+      "checks": [
+        "算出每秒需要 500 MB 和 2500 次写入。",
+        "说明十条一组时每秒只需写入 250 次。",
+        "能重传损坏批次，且不会发布残缺归档。"
+      ]
+    }
+  },
+  {
+    "id": "apple-10",
+    "track": "systems",
+    "minutes": 8,
+    "en": {
+      "title": "Recheck a cached museum answer",
+      "question": "A museum guide cached an answer using a public catalog and private curator notes. It cited only the catalog. A visitor loses access to the notes and asks again. The current catalog confirms a painting’s year but omits its price. How should retrieval, conversation history and citations handle the two facts?",
+      "hint": "Trace every document that influenced generation, including evidence omitted from the citations.",
+      "answer": "Reject the cached response because the private notes influenced generation. Remove dependent turns and summaries before rewriting the question. Retrieve again under current permissions and check each passage against the published version. Answer the year with a citation to its catalog entry and say the available evidence does not establish the price. Verify access again when the visitor opens the citation. If permission checks time out, withhold unverified passages and report that verification is temporarily unavailable.",
+      "follow": "How would you invalidate cached summaries efficiently when one note contributes to thousands of conversations?",
+      "checks": [
+        "Reject the answer despite the public citation.",
+        "Exclude dependent history before retrieval.",
+        "Distinguish a missing price from a failed permission check."
+      ]
+    },
+    "zh": {
+      "title": "复核博物馆导览的缓存回答",
+      "question": "博物馆导览曾用公开目录和策展人内部笔记生成回答并缓存，但只引用了公开目录。访客失去笔记访问权限后再次提问。当前目录能证实画作年份，未提及价格。检索、对话历史和引用应怎样处理这两项事实？",
+      "hint": "追踪所有影响过生成的文档，包括没出现在引文里的材料。",
+      "answer": "内部笔记参与过生成，所以缓存回答不能复用。改写问题前，先移除依赖笔记的对话轮次和摘要。按当前权限重新检索，逐段核对已发布的版本。回答年份并引用对应的目录条目，同时说明现有资料无法确定价格。访客打开引文时再次检查权限。如果权限检查超时，暂不使用未经核实的段落，并说明目前无法完成核验。",
+      "follow": "如果一份笔记被数千段对话引用，如何高效地让相关摘要缓存失效？",
+      "checks": [
+        "即使引用公开，也拒绝复用原回答。",
+        "重新检索前排除依赖笔记的对话历史。",
+        "区分缺少价格信息和权限核验失败。"
+      ]
+    }
+  },
+  {
+    "id": "apple-11",
+    "track": "systems",
+    "minutes": 7,
+    "en": {
+      "title": "Resume a live caption stream",
+      "question": "A caption client has displayed segments 1 through 7 when it disconnects. On reconnect it receives 9, 7, 8 and 9 again. How should it display text once in order, recover if segment 8 has expired, and prevent an old worker from appending after cancellation?",
+      "hint": "Track the last contiguous segment separately from the largest number received.",
+      "answer": "Key segments by transcript ID and sequence. Buffer 9 because 8 is missing, ignore the repeated 7, then append 8 and flush 9. Drop the duplicate 9. Reconnect from the last contiguous position. If a gap has expired, fetch a complete saved prefix covering the gap, replace the displayed prefix and replay only later segments. Persist cancellation as a terminal state and require every append to atomically verify the active worker generation and running state. Reject late writes even if the worker missed the stop signal.",
+      "follow": "How would the protocol change if the recognizer could revise the last two displayed segments?",
+      "checks": [
+        "Display 8 and 9 exactly once in that order.",
+        "Replace the prefix when replay cannot fill a gap.",
+        "Reject a stale writer after cancellation."
+      ]
+    },
+    "zh": {
+      "title": "恢复实时字幕流",
+      "question": "字幕客户端显示完第 1 到第 7 段后断线。重连后依次收到 9、7、8、9。怎样让每段字幕按顺序只显示一次？如果第 8 段已过期，怎样恢复？用户取消后，怎样阻止旧进程继续追加字幕？",
+      "hint": "分别记录已经连续显示到的序号和收到过的最大序号。",
+      "answer": "用字幕任务编号和序号标识每一段。缺少第 8 段时先暂存 9，忽略重复的 7。收到 8 后依次显示 8 和 9，再丢弃重复的 9。重连从最后一个连续序号开始补发。若缺失段已过期，读取覆盖缺口的完整历史快照，替换已显示的前缀，只回放后续片段。将取消持久化为终态，每次写入都原子核对任务仍在运行且执行进程的代次有效。即使旧进程漏收停止信号，也拒绝迟到的写入。",
+      "follow": "如果识别器可以改写最近两段已显示字幕，协议需要怎样调整？",
+      "checks": [
+        "按 8、9 的顺序各显示一次。",
+        "无法补发缺失段时用快照替换已有前缀。",
+        "取消后拒绝旧进程写入。"
+      ]
+    }
+  },
+  {
+    "id": "apple-12",
+    "track": "systems",
+    "minutes": 7,
+    "en": {
+      "title": "Rank workshops by attendance",
+      "question": "A workshop search engine wants completed visits per impression. For equally relevant classes A and B, booking probabilities are 0.4 and 0.25. Attendance given booking is 0.5 and 0.9 respectively. Which class should lead an exploratory search? Discuss exact class IDs, sold-out sessions and bookings for classes that have yet to meet.",
+      "hint": "Convert both outcomes to the same denominator before ranking.",
+      "answer": "Expected visits per impression are 0.4 × 0.5 = 0.20 for A and 0.25 × 0.9 = 0.225 for B. Rank B first for exploration. For a precise ID lookup, prioritize the requested eligible class. Check live seat availability before display, even for cached candidates, and exclude sold-out sessions from bookable results. Log the impression and attributed booking. Train attendance on attributed bookings only after the session and reporting window close. Keep pending outcomes separate from absences.",
+      "follow": "How would you test this policy if the previous ranking almost always displayed A first?",
+      "checks": [
+        "Compute 0.20 and 0.225 per impression.",
+        "Handle exact IDs and recheck seat availability.",
+        "Exclude future classes from negative attendance labels."
+      ]
+    },
+    "zh": {
+      "title": "按实际到课次数排序",
+      "question": "一个工作坊搜索引擎希望提高每次曝光带来的实际到课次数。相关性相同的课程 A 和 B 的预约概率分别为 0.4 和 0.25，预约后的到课概率分别为 0.5 和 0.9。用户随意浏览时，哪门课排在前面？怎样处理精确课程编号、满员场次和尚未开课的预约？",
+      "hint": "比较排序分数前，先把两种结果换算到相同的分母。",
+      "answer": "A 每次曝光带来的期望到课次数为 0.4 × 0.5 = 0.20，B 为 0.25 × 0.9 = 0.225。浏览时将 B 排在前面。按编号明确查找时，优先返回符合条件的指定课程。展示前实时检查余位，缓存候选也要检查，从可预约结果中排除满员场次。记录曝光和归因到该曝光的预约。训练到课模型时，只用已经结束且上报窗口已关闭的场次所对应的归因预约。待确认记录不能算缺席。",
+      "follow": "如果旧排序几乎总把 A 放在第一位，怎样验证新策略的效果？",
+      "checks": [
+        "算出每次曝光的期望值为 0.20 和 0.225。",
+        "处理精确编号并重新检查余位。",
+        "不把尚未开课的预约标成缺席。"
+      ]
+    }
+  },
+  {
+    "id": "apple-13",
+    "track": "coding",
+    "minutes": 6,
+    "en": {
+      "title": "Recover deleted palette colors",
+      "question": "A drawing tool saves numbered frames starting at 0. Ink is unset in frame 0, written red then blue before frame 1, unchanged in 2, deleted in 3 and painted gold in 4. How can you save a frame in constant time and look up past colors efficiently? What ink history remains if only frames 2 through 4 are readable?",
+      "hint": "Treat deletion as a version with a value that no real color can have.",
+      "answer": "Maintain a sorted history per color name. Tag writes with the next frame number and replace the last entry on a second write to that frame. Saving returns the counter and increments it. Ink stores (1, blue), (3, deleted) and (4, gold). Binary search for the last entry no later than the requested frame. No entry or a deletion means unset. Keep all three entries after expiration because frame 2 still needs blue from frame 1. Lookup is logarithmic in the history length.",
+      "follow": "How would you compact history safely if a reader can still be viewing an expired frame?",
+      "checks": [
+        "Keep blue and discard red for frame 1.",
+        "Read frame 3 as unset despite the older color.",
+        "Preserve frame 1’s entry to serve frame 2."
+      ]
+    },
+    "zh": {
+      "title": "恢复调色板的历史颜色",
+      "question": "绘图工具从第 0 帧开始依次保存画面。第 0 帧没有设置墨色。保存第 1 帧前先设红色再设蓝色，第 2 帧不变，第 3 帧删除，第 4 帧设为金色。怎样实现常数时间的存帧操作？如何查询历史颜色？如果只允许读取第 2 到第 4 帧，墨色需要保留哪些记录？",
+      "hint": "把删除也存成一条版本记录，用真实颜色不可能取到的特殊值表示。",
+      "answer": "按颜色名称维护有序历史。写入时使用下一帧的编号，同一帧内再次写入就覆盖最后一条。存帧只需返回当前编号并递增。墨色历史为 (1, 蓝色)、(3, 已删除)、(4, 金色)。用二分查找定位帧号不超过目标的最后一条记录。查不到或命中删除标记都表示未设置。旧帧过期后三条都要保留，因为第 2 帧仍要读取第 1 帧的蓝色。查询时间随历史长度呈对数增长。",
+      "follow": "如果仍有读者在查看刚过期的帧，怎样安全地压缩历史？",
+      "checks": [
+        "第 1 帧只保留蓝色，丢弃红色。",
+        "第 3 帧读到未设置，旧颜色不会重新出现。",
+        "保留第 1 帧的记录供第 2 帧查询。"
+      ]
+    }
+  },
+  {
+    "id": "apple-14",
+    "track": "systems",
+    "minutes": 7,
+    "en": {
+      "title": "Page through a seed catalog",
+      "question": "A rule-based seed search requires both “purple” and “bean”. A, B and C match both with scores 8, 8 and 6. D scores 10 but matches only “bean”. Ties favor earlier letters. After a one-item first page, B is withdrawn and a new match E scores 9. What should a stable second page show?",
+      "hint": "Freeze ranking for the browsing session while checking withdrawals against current data.",
+      "answer": "Intersect the two posting lists before sorting, so D never competes. Freeze the resulting order A, B, C for this query and scoring version. Page one returns A. Encode the snapshot and last scanned score and ID in the cursor so tied B stays reachable. On the next page, check current availability, skip withdrawn B and return C. Advance the cursor through C. E appears on a fresh search. If the snapshot expires, request a restart to avoid mixing rankings.",
+      "follow": "What cursor should you return if a scan limit stops page two immediately after checking withdrawn B?",
+      "checks": [
+        "Exclude D before ranking despite its score.",
+        "Use both score and ID to resume across ties.",
+        "Return C and defer E to a fresh search."
+      ]
+    },
+    "zh": {
+      "title": "给种子目录搜索结果分页",
+      "question": "种子目录按规则搜索，结果必须同时包含“紫色”和“豆”。A、B、C 均匹配，得分依次为 8、8、6。D 得 10 分却只匹配“豆”。同分按字母顺序排。每页一条，看完第一页后 B 下架，新上架的 E 匹配且得 9 分。稳定分页的第二页应显示什么？",
+      "hint": "同一次浏览沿用固定排序，同时按最新状态核对下架信息。",
+      "answer": "先将两个词的倒排表取交集，D 就没有机会参与排序。为这次查询和评分规则版本固定 A、B、C 的顺序。第一页返回 A。游标记录快照、最后扫描的分数和编号，确保仍可访问同分的 B。第二页查询最新状态，跳过已下架的 B，返回 C，游标推进到 C。重新搜索才展示 E。若快照过期，请用户重新搜索，避免混用两个版本的排序。",
+      "follow": "如果第二页刚检查完已下架的 B 就达到扫描上限，应返回怎样的游标？",
+      "checks": [
+        "即使 D 得分最高，也在排序前排除它。",
+        "用分数和编号共同定位同分项。",
+        "第二页返回 C，重新查询才展示 E。"
+      ]
+    }
+  },
+  {
+    "id": "apple-15",
+    "track": "systems",
+    "minutes": 5,
+    "en": {
+      "title": "Speak a bike dock count",
+      "question": "A rider asks whether they can return a bike at Market Square. East and West stations share that name. East reported four empty docks eight minutes ago. West reported one empty dock twenty seconds ago. Live reports expire after two minutes. What should the assistant ask and then say for each choice?",
+      "hint": "Resolve the station before checking the age and meaning of its count.",
+      "answer": "Ask “Do you mean Market Square East or West?” For East say “I can’t confirm an open dock at East. Its last update is out of date.” For West say “West reported one open dock twenty seconds ago. It may have filled since.” Verify the station ID, timestamp and empty-dock count before speaking. Keep the time qualifier when shortening the reply. A fresh report for West cannot fill the evidence gap for East.",
+      "follow": "If a second feed reports zero docks at West at the same time, how should source priority affect the spoken answer?",
+      "checks": [
+        "Ask a single question distinguishing East and West.",
+        "Withhold a live count for the stale East report.",
+        "Report one open dock at West with timing and uncertainty."
+      ]
+    },
+    "zh": {
+      "title": "播报共享单车空桩数",
+      "question": "一位骑车人问能不能在市场广场还车。东站和西站都叫市场广场。东站八分钟前上报有四个空桩，西站二十秒前上报有一个空桩。实时数据两分钟后失效。语音助手应先问什么？用户分别选择两个站时，该怎样回答？",
+      "hint": "先确认车站，再看数据有多久、数字代表什么。",
+      "answer": "先问“您指的是市场广场东站还是西站？”选东站时回答“东站上次更新已过期，现在无法确认有没有空桩。”选西站时回答“二十秒前西站还有一个空桩，现在可能已经被占用了。”播报前核对车站编号、上报时间和空桩数。缩短回答时保留时间限定。西站的数据再新，也无法说明东站有空桩。",
+      "follow": "如果另一个数据源同时上报西站有零个空桩，数据源的优先级应如何影响播报？",
+      "checks": [
+        "只问一个问题就能区分东站和西站。",
+        "不把过期的东站数量作为实时数据播报。",
+        "说明西站有一个空桩的上报时间和不确定性。"
+      ]
+    }
+  },
+  {
+    "id": "apple-16",
+    "track": "behavior",
+    "minutes": 5,
+    "en": {
+      "title": "Renegotiate a rehearsal deadline",
+      "question": "You own a demo with six engineering hours left. The presenter wants an animation that takes four hours to make. A reviewer finds incorrect totals in two of ten demo reports. Fixing and rerunning the ten reports takes four hours. A static slide needs one hour. What do you tell both colleagues, and what evidence would you bring to rehearsal?",
+      "hint": "Make the cost of your choice and the fallback deadline visible to both colleagues.",
+      "answer": "I would tell both colleagues that two reports failed and that a fix plus animation takes eight hours. I would own the four-hour fix and rerun, reserve one hour for a static slide and leave one hour for review. I would ask the presenter to approve that substitution now and the reviewer to check expected totals at hour four. I would share the before-and-after results for all ten reports. If any still fail, I would omit unverified totals and explain the remaining issue at rehearsal.",
+      "follow": "If the presenter says animation is essential, how would you negotiate a smaller demonstration without claiming unverified results?",
+      "checks": [
+        "Explain the two-hour shortfall.",
+        "Name the review owner and the hour-four checkpoint.",
+        "Specify what to omit if a total still fails."
+      ]
+    },
+    "zh": {
+      "title": "重新商定彩排前的工作安排",
+      "question": "你负责一次演示，只剩六个工程工时。主讲人想加一段需要四小时制作的动画。审核人发现十份演示报告里有两份总数有误。修复并重跑十份报告需要四小时，制作一页静态幻灯片需要一小时。你会怎样和两位同事沟通？会带什么证据去彩排？",
+      "hint": "让双方都知道取舍的代价，以及何时需要启动备用方案。",
+      "answer": "我会告诉两位同事，有两份报告没通过核验，同时修复和做动画需要八小时。我负责用四小时修复并重跑，留一小时做静态幻灯片，剩下一小时复核。我会请主讲人现在就确认是否接受静态方案，并约审核人在第四小时结束时核对预期总数。彩排时我会展示十份报告修复前后的核验结果。如果仍有出错的报告，我会撤下未经确认的总数，在彩排时说明遗留问题。",
+      "follow": "如果主讲人坚持必须有动画，你如何协商缩小演示范围，同时确保不展示未经核实的结果？",
+      "checks": [
+        "解释为什么还差两个工时。",
+        "明确复核人以及第四小时的检查安排。",
+        "说明总数仍有误时撤下哪些内容。"
+      ]
+    }
+  },
+  {
+    "id": "apple-17",
+    "track": "ml",
+    "minutes": 6,
+    "en": {
+      "title": "Diagnose a score rescaling",
+      "question": "A sorter diverts parcels for inspection when predicted defect probability is at least 0.5. A release replaces each score p with √p. Two groups of 100 parcels originally scored 0.36 and 0.81, with 36 and 81 observed defects. What happens to ranking, calibration, inspection volume and false alarms on this batch?",
+      "hint": "Compare the threshold decisions as well as the order of the two groups.",
+      "answer": "The scores become 0.6 and 0.9. The transformation is strictly increasing, so the ranking and its AUC stay unchanged. Both groups now receive probabilities above their observed defect rates. The threshold used to select only the second group, with 100 inspections and 19 false alarms. It now selects both, with 200 inspections and 64 + 19 = 83 false alarms. Using √0.5 as the new threshold restores the original decisions, including equality at the cutoff. To restore the original probabilities, square the transformed scores and validate on a later batch.",
+      "follow": "If inspection capacity drops to 50 parcels, how would you resolve ties and measure the effect of the selection rule?",
+      "checks": [
+        "Explain why ranking stays fixed despite overprediction.",
+        "Count 200 inspections and 83 false alarms after release.",
+        "Keep a parcel originally at 0.5 eligible under the adjusted threshold."
+      ]
+    },
+    "zh": {
+      "title": "排查分数变换后的误报",
+      "question": "包裹分拣器把预测缺陷概率至少为 0.5 的包裹送检。新版本把每个分数 p 替换为 √p。两组包裹各 100 件，原分数分别是 0.36 和 0.81，实际有缺陷的分别为 36 件和 81 件。这批包裹的排序、概率校准、送检量和误报数会怎样变化？",
+      "hint": "除了比较两组的先后顺序，还要看它们是否跨过送检阈值。",
+      "answer": "新分数为 0.6 和 0.9。变换严格递增，所以排序和 AUC 都不变，但两组预测概率都高于实际缺陷率。原阈值只选中第二组，送检 100 件，误报 19 件。变换后两组都入选，送检 200 件，误报 64 + 19 = 83 件。把新阈值设为 √0.5 可恢复原送检决策，恰好等于阈值的仍送检。要还原原来的概率，可以将新分数平方，再用后续批次验证。",
+      "follow": "如果送检上限降到 50 件，怎样打破同分并评估选择规则的影响？",
+      "checks": [
+        "说明预测偏高时排序为何仍不变。",
+        "算出上线后送检 200 件，误报 83 件。",
+        "调阈值后，原分数恰好为 0.5 的包裹仍会送检。"
+      ]
+    }
+  },
+  {
+    "id": "apple-18",
+    "track": "ml",
+    "minutes": 7,
+    "en": {
+      "title": "Reserve lockers for a festival",
+      "question": "Before a four-day festival starts, a venue must reserve the same number of lockers for each day. Demand is 80 each day except one day at 110. Each day is equally likely to be the peak. With 80 lockers, what is the probability of meeting all demand on a specified day? What is the probability of meeting all demand on all four days? How would you backtest a 90% target for the whole festival?",
+      "hint": "One failed day makes the entire reservation insufficient.",
+      "answer": "For a particular day, three of four possible peak dates leave demand at 80, so daily coverage is 75%. Every festival has one day at 110, making whole-festival coverage zero with 80 lockers. Reserve 110 to reach at least 90% in this scenario. For historical tests, move the forecast cutoff to each booking deadline, use only data then available and predict the four-day maximum. Score the fraction of festivals fully covered and average excess capacity. Check denied requests when recorded use hits the locker limit.",
+      "follow": "How would you estimate the peak for a new venue before any local usage records exist?",
+      "checks": [
+        "Separate 75% daily coverage from zero festival coverage.",
+        "Choose 110 lockers based on the window maximum.",
+        "Check whether capacity limits conceal actual demand."
+      ]
+    },
+    "zh": {
+      "title": "为节庆活动预订储物柜",
+      "question": "场馆要在节庆开始前一次性预订四天的储物柜，每天数量相同。每天需求为 80 个，只有一天会升到 110 个，四天成为高峰日的概率相同。预订 80 个时，指定一天的需求全部得到满足的概率是多少？四天都够用的概率呢？怎样回测全程覆盖率达到 90% 的目标？",
+      "hint": "只要有一天不够用，整场活动就没有得到完整覆盖。",
+      "answer": "对指定的某一天，四种高峰日期中有三种使当天需求为 80，所以单日覆盖率为 75%。每场活动都有一天需要 110 个柜子，订 80 个时全程覆盖率为零。这个场景要达到至少 90% 的全程覆盖率，需要预订 110 个。回测时把预测时点依次移到各场活动的预订截止日，只用当时可得的信息预测四天的最大需求。统计全程够用的活动比例和平均富余量。用量触及上限时，还要检查被拒绝的请求。",
+      "follow": "新场馆没有本地使用记录时，如何估计活动期间的需求峰值？",
+      "checks": [
+        "区分 75% 的单日覆盖率和零全程覆盖率。",
+        "按四天最大需求选出 110 个储物柜。",
+        "检查容量上限是否掩盖了真实需求。"
+      ]
+    }
+  },
+  {
+    "id": "apple-19",
+    "track": "systems",
+    "minutes": 8,
+    "en": {
+      "title": "Walk through a retried prediction",
+      "question": "You own the worker in a photo-tagging service. A client submits image revision R with model V. The worker saves tags, crashes before acknowledging the queue message, and restarts after model W launches. Walk through the interfaces, stored state and failure test you would show in a code review.",
+      "hint": "Identify which persisted record proves that this exact job already produced a result.",
+      "answer": "At submission, persist a job ID tied to image revision R and model V. The queue carries that ID. My worker loads the immutable inputs, checks for a completed result and otherwise runs V. Commit the tags and completion status atomically under a unique job ID, then acknowledge the message. A retry reads the committed tags and acknowledges without running W. The result endpoint returns tags and model version. In a test, force a crash immediately after commit, change the default model and replay. Assert one visible result, version V and no extra inference.",
+      "follow": "How would you prevent duplicate notifications if another service sends an alert after each successful prediction?",
+      "checks": [
+        "Trace the same job ID from submission to result.",
+        "Pin R and V across deployment of W.",
+        "Test a crash between commit and acknowledgment."
+      ]
+    },
+    "zh": {
+      "title": "讲清一次预测任务重试",
+      "question": "你负责图片打标签服务的任务执行进程。客户端提交图片版本 R，指定模型 V。执行进程保存标签后，在确认队列消息前崩溃。重启时模型 W 已上线。代码评审时，你会怎样讲解接口、持久化状态和故障测试？",
+      "hint": "先找出哪条持久化记录能证明这个具体任务已生成结果。",
+      "answer": "提交时持久化任务编号，绑定图片版本 R 和模型版本 V。队列传递该编号。我负责的执行进程读取固定输入，先检查是否已有完成结果，否则运行 V。以任务编号为唯一键，在同一事务中提交标签和完成状态，再确认队列消息。重试时直接读取已提交的标签并确认消息，无需运行 W。结果接口返回标签及模型版本。测试时在提交后立刻触发崩溃，切换默认模型，再重放消息。断言只有一份可见结果，模型为 V，推理次数没有增加。",
+      "follow": "如果另一个服务会在每次预测成功后发送提醒，怎样避免重复通知？",
+      "checks": [
+        "用同一任务编号串起提交到读取结果的过程。",
+        "上线 W 后仍绑定 R 和 V。",
+        "测试提交成功但尚未确认消息时崩溃的情况。"
+      ]
+    }
+  }
+]

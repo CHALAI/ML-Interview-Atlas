@@ -1,0 +1,379 @@
+[
+  {
+    "id": "tiktok-01",
+    "track": "ml",
+    "minutes": 7,
+    "en": {
+      "title": "Pooling readings from faulty sensors",
+      "question": "Three sensors have attention scores 900, 900 + ln 3 and 1200, with values −2, 6 and 50. The third sensor is offline. Pool the readings with masked softmax. A classifier subtracts 1004 from the result to form its logit. For label 1, what binary cross-entropy do you get without overflow?",
+      "hint": "Shift by the largest valid score before exponentiating.",
+      "answer": "Discard the offline sensor before finding the maximum. The shifted scores of the first two sensors are −ln 3 and 0, giving exponentials 1/3 and 1. Their normalized weights are 1/4 and 3/4, so the pooled value is −2/4 + 18/4 = 4. The logit is −1000. For a positive label, rewrite ln(1 + exp(1000)) as 1000 + ln(1 + exp(−1000)). The loss is effectively 1000. If every sensor is offline, flag the reading as missing before normalization.",
+      "follow": "How would you merge two separately normalized sensor groups without losing their relative weight?",
+      "checks": [
+        "I excluded the offline sensor before computing the maximum.",
+        "I obtained a pooled value of 4 and a finite loss near 1000.",
+        "I handled an entirely offline group without division by zero."
+      ]
+    },
+    "zh": {
+      "title": "传感器离线时如何汇总读数",
+      "question": "三个传感器的注意力分数依次为 900、900 + ln 3 和 1200，读数为 −2、6 和 50。第三个传感器已离线。先用带掩码的 softmax 加权汇总读数，再减去 1004 作为分类器的 logit。真实标签为 1，如何算出二元交叉熵并避免溢出？",
+      "hint": "先减去有效分数中的最大值，再取指数。",
+      "answer": "先排除离线传感器，再求最大值。前两个分数平移后为 −ln 3 和 0，取指数得到 1/3 和 1。归一化后的权重为 1/4 和 3/4，加权读数为 −2/4 + 18/4 = 4，logit 为 −1000。正类样本的损失 ln(1 + exp(1000)) 可以改写为 1000 + ln(1 + exp(−1000))，结果约为 1000。如果所有传感器都离线，应在归一化前将读数标为缺失。",
+      "follow": "两组传感器各自做过归一化，合并时怎样保留两组之间的相对权重？",
+      "checks": [
+        "我在求最大值前排除了离线传感器。",
+        "我算出加权读数为 4，损失约为 1000 且没有溢出。",
+        "我处理了全部离线的情况，避免了除以零。"
+      ]
+    }
+  },
+  {
+    "id": "tiktok-02",
+    "track": "coding",
+    "minutes": 8,
+    "en": {
+      "title": "Rotate complete batches in place",
+      "question": "A singly linked job queue contains nodes A through H in order. For each complete batch of k consecutive nodes, move the last node to the front of its batch. Leave a short final batch untouched. Trace k = 3 and describe a linear-time solution with constant extra space for any positive k.",
+      "hint": "Find the last node and its predecessor before changing any link.",
+      "answer": "The queue becomes C A B F D E G H. Start with a dummy predecessor before A. For each full batch, save its first node and the node after its last. Link the penultimate node to that successor, the last node to the original first, and the predecessor to the last. Advance the predecessor to the penultimate node, now the tail. Stop without rewiring if the scan falls short. For k = 1 return immediately. Scanning each node a constant number of times gives O(n) time and only a few pointers are needed.",
+      "follow": "How would you rotate each complete batch right by r positions without repeating the one-step operation?",
+      "checks": [
+        "I produced C A B F D E G H with each original node exactly once.",
+        "I identified the new tail before advancing to the next batch.",
+        "I preserved the queue for k = 1 and for k larger than its length."
+      ]
+    },
+    "zh": {
+      "title": "原地轮转完整批次",
+      "question": "一个单链表任务队列依次包含节点 A 到 H。每连续 k 个节点组成一批，把每个完整批次的最后一个节点移到该批最前面。末尾不足一批的节点保持原样。请写出 k = 3 时的顺序，并给出适用于任意正整数 k 的线性时间、常数额外空间解法。",
+      "hint": "改动指针前，先找到本批的尾节点和它的前一个节点。",
+      "answer": "结果是 C A B F D E G H。在 A 前加一个哑节点作为前驱。每次确认凑齐一批后，记下原首节点和下一批的首节点。让倒数第二个节点指向下一批，让原尾节点指向原首节点，再让前驱指向原尾节点。倒数第二个节点现在是本批的新尾节点，把它作为下一批的前驱。扫描时发现不足一批就直接停下。k = 1 时直接返回。每个节点只访问常数次，总时间为 O(n)，只需保存几个指针。",
+      "follow": "如果每批要向右轮转 r 个位置，如何避免重复执行单步轮转？",
+      "checks": [
+        "我得到 C A B F D E G H，每个原节点恰好出现一次。",
+        "我在处理下一批之前找到了本批的新尾节点。",
+        "k = 1 或 k 大于队列长度时，我保留了原队列。"
+      ]
+    }
+  },
+  {
+    "id": "tiktok-03",
+    "track": "coding",
+    "minutes": 7,
+    "en": {
+      "title": "Select from compressed measurements",
+      "question": "A logger stores pairs of measurement and frequency, (7,2), (2,3), (5,2), (9,1) and (5,3). Find the ninth smallest observation without expanding or sorting the data. Trace a first pivot of 5, then explain how to select any valid rank in expected linear time in the number of pairs.",
+      "hint": "Partition pairs by measurement and add frequencies within each partition.",
+      "answer": "Three observations lie below 5 and five equal 5. The equal band covers ranks 4 through 8, including both records for 5. Rank 9 therefore becomes rank 1 among larger measurements, giving 7. In general, if the lower and equal weights are L and E, recurse left for ranks up to L, return the pivot through L + E, and otherwise subtract L + E before going right. Uniform random pivots over remaining pairs give a constant chance of discarding a constant fraction of pairs each round.",
+      "follow": "How would you report the full interval of ranks occupied by the selected value without expanding the data?",
+      "checks": [
+        "I counted both records for 5 and returned 5 at rank 8.",
+        "I reduced rank 9 to rank 1 on the right and returned 7.",
+        "I explained why the expected work scales with pairs even for huge frequencies."
+      ]
+    },
+    "zh": {
+      "title": "在压缩记录中查找指定位次",
+      "question": "记录仪以数值和频次组成的数对存储数据，依次为 (7,2)、(2,3)、(5,2)、(9,1) 和 (5,3)。不展开数据，也不做完整排序，如何找出第九小的观测值？先以 5 为枢轴演示，再说明如何按任意有效位次查找，使期望时间与数对个数成正比。",
+      "hint": "按数值分区，分别累加各区内的频次。",
+      "answer": "小于 5 的观测有 3 次，等于 5 的两条记录合计有 5 次，所以第 4 到第 8 名都是 5。第 9 名对应较大分区中的第 1 名，答案是 7。一般地，设较小分区和相等分区的总频次分别是 L 和 E。位次不超过 L 时去左边找，接下来直到 L + E 都返回枢轴，再往后则减掉 L + E 去右边找。每轮在剩余数对中等概率选枢轴，就有常数概率淘汰固定比例的数对。",
+      "follow": "如果还要给出选中数值占据的完整名次区间，怎样在不展开数据的情况下求出？",
+      "checks": [
+        "我合并计算了两条数值为 5 的记录，第 8 名仍然是 5。",
+        "我把第 9 名换算成右侧第 1 名，得到 7。",
+        "我解释了为什么即使频次很大，期望工作量仍与数对个数成正比。"
+      ]
+    }
+  },
+  {
+    "id": "tiktok-04",
+    "track": "coding",
+    "minutes": 9,
+    "en": {
+      "title": "Allocate seven tuning runs",
+      "question": "A simulator grants seven tuning runs. Three modules initially gain 11, 9 and 7 points per run. Tuning a module reduces only its own next gain by 4, 2 or 1 respectively, down to zero. What total can you guarantee, and how would you find the optimum for a huge run budget?",
+      "hint": "Count the runs worth at least a proposed positive integer threshold.",
+      "answer": "Every module offers a decreasing sequence, so selecting the largest remaining gains respects the required order within each module. Six gains exceed 5, namely 11, 9, 7, 7, 7 and 6. Either of two gains worth 5 completes the budget for 52 points. For initial gain a and drop d, the number reaching threshold t is zero when a is below t, otherwise 1 + floor((a − t)/d). Binary search the highest threshold admitting enough runs. Sum the arithmetic sequences above it and fill ties at the threshold. Extra runs after exhaustion gain zero.",
+      "follow": "If switching modules costs one run, can you construct a case where choosing the largest next gain loses?",
+      "checks": [
+        "I justified why the selected gains form a prefix for each module.",
+        "I used only one of the two tied gains at 5 and obtained 52.",
+        "I handled a budget larger than the number of positive gains."
+      ]
+    },
+    "zh": {
+      "title": "如何分配七次调优机会",
+      "question": "模拟器允许调优七次。三个模块首次调优分别能增加 11、9、7 分。每调一次，只有该模块下次能增加的分数会下降，三个模块每次的降幅分别为 4、2、1 分，最低降至零。最多能增加多少分？如果调优次数非常多，怎样高效求最优值？",
+      "hint": "给定一个正整数门槛，数一数有多少次调优的收益能达到它。",
+      "answer": "每个模块的收益依次递减，因此从大到小选收益时，自然满足每个模块内部的先后顺序。超过 5 分的收益共有六次，分别是 11、9、7、7、7、6。两次 5 分收益任选一次即可，总计 52 分。设初始收益为 a，降幅为 d。当 a 小于门槛 t 时，达标次数为零，否则为 1 + floor((a − t)/d)。二分查找能凑够次数的最高门槛。用等差数列求和公式算出高于门槛的收益，再用等于门槛的收益补齐。正收益用完后，剩余次数贡献为零。",
+      "follow": "如果每次切换模块都会消耗一次机会，能否举例说明每次取眼前最高收益会吃亏？",
+      "checks": [
+        "我说明了每个模块被选中的收益为什么都是其序列的前缀。",
+        "我在两个并列的 5 分收益中只取了一次，算出总分为 52。",
+        "我处理了调优预算超过正收益总次数的情况。"
+      ]
+    }
+  },
+  {
+    "id": "tiktok-05",
+    "track": "ml",
+    "minutes": 6,
+    "en": {
+      "title": "Audit votes from bootstrap samples",
+      "question": "Two classifiers train on bootstrap draws AABB and AACC. On records A, B, C, D they predict 1011 and 0100 respectively. True labels are 0101. Use only models whose draw omitted the record being scored. Break ties as 0 and abstain on no votes. What are coverage and class 1 precision and recall among covered records?",
+      "hint": "Cross out each prediction made on a record that model saw during training.",
+      "answer": "Both draws contain A, so A receives no eligible votes. Only the second classifier can score B, giving 1. Only the first can score C, also giving 1. Both can score D and their votes split, so D gets 0. Coverage is 3/4. Among the covered records, B is a true positive, C a false positive and D a false negative. Precision and recall are both 1/2. Treating A as a negative prediction would incorrectly report full coverage.",
+      "follow": "If a third classifier trains on BBDD and predicts 1001, how do all three metrics change?",
+      "checks": [
+        "I excluded A from evaluation and reported 75% coverage.",
+        "I used the tie rule on D only after confirming both votes were eligible.",
+        "I identified B, C and D by error type and obtained 50% precision and recall."
+      ]
+    },
+    "zh": {
+      "title": "核对自助采样后的袋外投票",
+      "question": "两个分类器的有放回训练样本分别是 AABB 和 AACC。按 A、B、C、D 的顺序，它们的预测分别为 1011 和 0100，真实标签为 0101。每条记录只接受训练时没抽到它的模型投票。平票判为 0，无票则弃权。覆盖率是多少？在有预测的记录中，类别 1 的精确率和召回率各是多少？",
+      "hint": "先划掉各模型对自己训练时见过的记录所做的预测。",
+      "answer": "两次采样都包含 A，因此 A 没有有效票。B 只能由第二个分类器投票，得到 1。C 只能由第一个分类器投票，也得到 1。D 的两票都有效，恰好打平，按规则判为 0。覆盖率为 3/4。有预测的记录中，B 为真正例，C 为假正例，D 为假负例，所以精确率和召回率都是 1/2。如果把 A 的弃权当成预测为负类，就会错误地报告全部覆盖。",
+      "follow": "若第三个分类器在 BBDD 上训练，预测为 1001，这三个指标会怎样变化？",
+      "checks": [
+        "我将 A 排除在分类指标之外，得到 75% 的覆盖率。",
+        "我确认 D 的两票都有效后才使用平票规则。",
+        "我判定 B 为真正例、C 为假正例、D 为假负例，算出精确率和召回率均为 50%。"
+      ]
+    }
+  },
+  {
+    "id": "tiktok-06",
+    "track": "coding",
+    "minutes": 9,
+    "en": {
+      "title": "Undo scores after a disqualification",
+      "question": "Scores arrive as A7, B4, C2, D6, E7. Remove the newest maximum, then undo the newest remaining entry. Which IDs disappear and what is the median after each operation, averaging the middle two when needed? Design updates and queries independent of history length for integer scores from 0 through 9.",
+      "hint": "Keep arrival order and a separate stack of node references for each score.",
+      "answer": "E leaves first. The sorted live scores are 2, 4, 6, 7, giving median 5. Undo removes D, leaving median 4. Append each entry to a doubly linked list and push its node onto the stack for its score. For the maximum, scan scores downward and pop the first nonempty stack. For undo, the list tail must also top its own stack. Unlink the chosen node in constant time. Cumulative stack sizes locate the middle ranks in at most ten buckets. Report no median for an empty list.",
+      "follow": "Which structure would you change to support cancelling an arbitrary ID buried inside a score bucket?",
+      "checks": [
+        "I removed E before D and preserved A despite the duplicate maximum.",
+        "I computed medians 5 and 4 and defined the empty result.",
+        "I explained why both removal operations can pop a bucket stack."
+      ]
+    },
+    "zh": {
+      "title": "取消最高分后撤销最新记录",
+      "question": "得分按 A7、B4、C2、D6、E7 的顺序录入。先删除最高分中最新的一条，再撤销剩余记录中最新的一条。两次分别删除哪个编号？每次操作后的中位数是多少？偶数条记录取中间两项的平均值。评分只取 0 到 9 的整数，怎样让更新和查询耗时与历史长度无关？",
+      "hint": "用一条链表维护录入顺序，每个分数再用一个栈保存节点引用。",
+      "answer": "先删 E，剩余分数排序后为 2、4、6、7，中位数是 5。再撤销 D，中位数变为 4。每次录入都把节点接到双向链表尾部，同时压入对应分数的栈。删除最高分时，从高到低找到第一个非空栈并弹出栈顶。撤销时，链表尾节点也一定在所属栈的栈顶。把选中的节点从链表摘除只需常数时间。累加各栈的大小，最多扫十个桶就能定位中间的名次。空表没有中位数。",
+      "follow": "若要按任意编号删除藏在某个分数桶中间的记录，你会怎样修改数据结构？",
+      "checks": [
+        "我依次删除了 E 和 D，保留了同为最高分的 A。",
+        "我算出两次中位数分别为 5 和 4，并定义了空表的返回结果。",
+        "我说明了为什么两种删除操作都能直接弹出对应桶的栈顶。"
+      ]
+    }
+  },
+  {
+    "id": "tiktok-07",
+    "track": "systems",
+    "minutes": 8,
+    "en": {
+      "title": "Clear a map review backlog",
+      "question": "A community map receives 200 edits per hour. Exactly 15% need human review. Staff handle 36 cases per hour, with four slots reserved for appeals. Twelve edits are waiting. At steady rates, when will the queue empty? How should a late approval for an older edit and duplicate deliveries affect the live map?",
+      "hint": "Separate the rate of draining the queue from the rule for publishing a result.",
+      "answer": "Reviews arrive at 30 per hour. After reserving appeals, staff can handle 32, so the queue shrinks by two each hour and empties after six hours. Give each review a unique key combining place, edit version and review round. In one transaction, record the result once and update the map only if the place’s current pending version and review round both match the result. Keep older approvals in the audit history. Acknowledge delivery after commit so a crash followed by replay finds the recorded outcome and leaves the live map unchanged.",
+      "follow": "If 20% of edits need review for two hours before traffic returns to normal, when will the queue empty?",
+      "checks": [
+        "I computed a net drain of two edits per hour and a six-hour recovery.",
+        "I kept a late approval from overwriting a newer edit.",
+        "I explained why a crash between commit and acknowledgment cannot publish twice."
+      ]
+    },
+    "zh": {
+      "title": "清空地图编辑审核队列",
+      "question": "社区地图每小时收到 200 次编辑，其中恰好 15% 要人工审核。团队每小时能处理 36 件，固定留出 4 个名额给申诉。现在有 12 次编辑待审。假设速率恒定，队列多久能清空？旧版本的通过结果晚到，或同一结果被重复投递时，怎样处理线上地图？",
+      "hint": "把队列消化速度和审核结果生效的条件分开考虑。",
+      "answer": "每小时新增 30 件审核任务，预留申诉名额后每小时可处理 32 件，积压每小时减少 2 件，6 小时清空。用地点编号、编辑版本和审核轮次组成唯一键。在同一事务中，每个键只记录一次审核结果，且只有当该地点当前待审的版本号和审核轮次都与本次结果一致时，才更新线上地图。旧版本的通过结果留在审计记录中。事务提交后再确认消息，即使中间崩溃，重放时也能查到已有结果，线上地图不会再次变动。",
+      "follow": "如果前两个小时需要人工审核的编辑占比升到 20%，之后恢复正常，队列何时能清空？",
+      "checks": [
+        "我算出每小时净消化 2 件，6 小时清空积压。",
+        "我防止了晚到的通过结果覆盖新版本。",
+        "我解释了为什么提交后、确认消息前发生崩溃也不会重复发布。"
+      ]
+    }
+  },
+  {
+    "id": "tiktok-08",
+    "track": "systems",
+    "minutes": 7,
+    "en": {
+      "title": "Resume a museum lookup",
+      "question": "A visitor wants the current featured exhibit, its gallery and its audio guide. Four authorized read-only calls are allowed. The schedule returns exhibit E4, the gallery lookup succeeds and the guide lookup times out. After a restart the schedule may have changed. What should the final call check, and what can you say if it returns E5?",
+      "hint": "Identify which fact both downstream lookups depend on.",
+      "answer": "Checkpoint the visitor’s request, access scope, call outcomes, source IDs, observation times and one remaining call. Count the timeout against the budget. Recheck access and spend the last call on the current schedule because both details depend on the exhibit ID. If it returns E5, report E5 with the schedule source and time. Say its gallery and guide remain unverified. Keep E4’s gallery attached to E4 in the history. If E4 is still current and the gallery record remains fresh, report that detail and flag only the missing guide.",
+      "follow": "If a delayed E4 guide response arrives after E5 becomes current, how should a concurrent worker merge it?",
+      "checks": [
+        "I counted all three calls, including the timeout, before restarting.",
+        "I used the final call to verify the parent exhibit ID.",
+        "I reported both missing E5 details without reusing the E4 gallery."
+      ]
+    },
+    "zh": {
+      "title": "恢复中断的博物馆查询",
+      "question": "访客想知道当前主推展览、所在展厅和语音导览。助手最多可调用四次已授权的只读工具。展览排期返回 E4，展厅查询成功，导览查询超时。助手重启后，排期可能已经改变。最后一次调用应该核实什么？如果结果是 E5，可以向访客报告哪些信息？",
+      "hint": "先找出两项后续查询共同依赖的事实。",
+      "answer": "保存访客需求、权限范围、各次调用结果、来源编号、查询时间和剩余一次调用的额度。超时也占一次额度。恢复后重新核对权限，把最后一次调用用于查询当前排期，因为展厅和导览都依赖展览编号。若返回 E5，就报告 E5 并注明排期来源和查询时间，说明展厅和导览均待核实。旧展厅记录只保留在 E4 的历史信息中。如果仍是 E4 且展厅记录还有效，就可以报告展厅，仅说明导览未查到。",
+      "follow": "如果 E5 成为当前展览后，另一个并发任务收到了迟到的 E4 导览结果，应该如何合并？",
+      "checks": [
+        "我把重启前的超时也计入了已用的三次调用。",
+        "我用最后一次调用核实了两项详情共同依赖的展览编号。",
+        "我指出 E5 的两项详情都未确认，没有沿用 E4 的展厅。"
+      ]
+    }
+  },
+  {
+    "id": "tiktok-09",
+    "track": "systems",
+    "minutes": 8,
+    "en": {
+      "title": "Spend a shared ranking budget",
+      "question": "For three searches, the full ranker’s winners occupy retrieval positions (1, 2), (2, 6) and (4). You may score the first two or six candidates per search, with ten scores total. Which search should get six to maximize mean per-search winner coverage? How could a live service approximate that decision?",
+      "hint": "Compute each search’s coverage gain from spending four additional scores.",
+      "answer": "With two candidates each, coverage is 1, 1/2 and 0. Expanding to six gains 0, 1/2 and 1 respectively. Spend the extra four scores on the third search, yielding mean coverage (1 + 1/2 + 1)/3 = 5/6. Its single winner gives it a denominator of one. In live traffic the winners are unknown. Collect broad ranking results on a sample, train a predictor of coverage gain from features available before ranking, and validate the policy on later requests under the same budget. Report empty reference sets separately.",
+      "follow": "If you maximize the total number of retained winners instead, which allocations tie and how would you break that tie?",
+      "checks": [
+        "I divided each retained count by that search’s actual winner count.",
+        "I chose budgets 2, 2 and 6 and computed mean coverage of 5/6.",
+        "I avoided using ranker outputs at decision time and separated empty references."
+      ]
+    },
+    "zh": {
+      "title": "在多次搜索间分配排序预算",
+      "question": "三次搜索中，完整排序最终选中的结果在召回列表中的位置分别为 (1, 2)、(2, 6) 和 (4)。每次只能给前两个或前六个候选打分，总预算为十次打分。要让三次搜索的覆盖率取平均后最高，应该把六个名额给哪次搜索？线上服务怎样近似做出这个决策？",
+      "hint": "分别计算每次搜索多花四次打分能增加多少覆盖率。",
+      "answer": "每次只给前两个候选打分时，三次覆盖率分别为 1、1/2 和 0。扩到六个的增益分别为 0、1/2 和 1。因此把额外四次打分给第三次搜索，平均覆盖率为 (1 + 1/2 + 1)/3 = 5/6。第三次只有一个入选结果，分母就是 1。线上决策时还不知道谁会入选。可以抽取部分请求做完整排序，用排序前可得的特征训练模型来预测覆盖率增益，再用相同预算在后续请求上验证策略。参考结果为空的请求应单独统计。",
+      "follow": "如果目标改成让保留的入选结果总数最多，哪几种分配会并列，又该如何打破平局？",
+      "checks": [
+        "我按每次搜索实际入选的结果数计算了分母。",
+        "我分配了 2、2、6 次打分，算出平均覆盖率为 5/6。",
+        "我在决策时没有使用排序后的信息，并单独处理了空参考集。"
+      ]
+    }
+  },
+  {
+    "id": "tiktok-10",
+    "track": "behavior",
+    "minutes": 6,
+    "en": {
+      "title": "Defend a cache improvement claim",
+      "question": "You implemented a thumbnail cache. Another team launched compression the same day. In the week before launch, 400 of 20,000 requests timed out. In the week after, 250 of 25,000 did. Rewrite the claim “My cache halved timeouts” for a project discussion and propose a test isolating your contribution.",
+      "hint": "Distinguish the change in counts from the change in rates and the cause of either.",
+      "answer": "I implemented the thumbnail cache and another team shipped compression. Across the two weeks, the timeout rate fell from 2% to 1%, a one percentage point drop and a 50% relative reduction. The count fell by 150, or 37.5%. Simultaneous changes and a different request mix could explain some of the gain. I would hold compression fixed, randomly assign users to cache enabled or bypassed, and compare timeouts per request over the same period. I would also track stale thumbnails so a faster but incorrect response counts against launch.",
+      "follow": "How would you redesign the test if cache hits reduce load on a backend shared by both groups?",
+      "checks": [
+        "I distinguished the 50% rate reduction from the 37.5% count reduction.",
+        "I named my own work and acknowledged the simultaneous compression launch.",
+        "I proposed a controlled comparison and checked for stale responses."
+      ]
+    },
+    "zh": {
+      "title": "缓存优化的功劳怎么算",
+      "question": "你实现了缩略图缓存，另一支团队在同一天上线了图片压缩。上线前一周，20,000 次请求中有 400 次超时。上线后一周，25,000 次请求中有 250 次超时。项目答辩时，怎样改写“我的缓存让超时减半”这句话？你会怎样单独验证缓存的贡献？",
+      "hint": "先区分超时次数和超时率的变化，再讨论各自的原因。",
+      "answer": "我负责实现缩略图缓存，另一支团队同期上线了图片压缩。比较前后两周，超时率从 2% 降到 1%，下降 1 个百分点，相对降幅为 50%。超时次数减少了 150 次，降幅为 37.5%。同期改动和请求构成变化都可能影响结果。我会保持压缩配置一致，将用户随机分到启用缓存和绕过缓存两组，在同一时段比较每次请求的超时率。同时跟踪返回过期缩略图的比例，避免为了提速而牺牲结果正确性。",
+      "follow": "如果缓存命中会降低两组共用的后端负载，你会怎样重新设计实验？",
+      "checks": [
+        "我区分了超时率下降 50% 和超时次数下降 37.5%。",
+        "我明确了自己的职责，也交代了同期上线的压缩功能。",
+        "我提出了对照实验，并检查了返回过期图片的风险。"
+      ]
+    }
+  },
+  {
+    "id": "tiktok-11",
+    "track": "behavior",
+    "minutes": 6,
+    "en": {
+      "title": "Negotiate a captioning deadline",
+      "question": "A festival opens in two days. A producer wants a five-day captioning rewrite. Of the 40 rehearsal clips you inspected, 12 had late captions. Nine of those 12 clips lacked speaker IDs. A validator takes one day and flags missing IDs for manual repair. How would you pitch a decision to your manager and then to the festival director?",
+      "hint": "Keep the evidence fixed while changing which decision you ask each person to make.",
+      "answer": "I would show my manager the nine affected clips and offer to build the validator today if the producer can assign someone to repair flagged clips. Tomorrow I would replay all 40 clips, compare the new count of clips with late captions to the original 12 and report the repair time. To the director I would recommend postponing the rewrite and reserving a day for the rehearsal. Nine of the 12 clips with late captions lack speaker IDs, but adding IDs might help fewer than nine clips. If no editor is available, I would prioritize a manual rehearsal of the opening segment with the producer.",
+      "follow": "If the producer insists that all 40 clips must be fixed by tomorrow, what commitment can you make and what tradeoff needs escalation?",
+      "checks": [
+        "I gave my manager an owner, a one-day task and a verification plan.",
+        "I justified the narrower commitment to the director without promising nine fixes.",
+        "I offered a fallback for the case where nobody can repair flagged clips."
+      ]
+    },
+    "zh": {
+      "title": "协商字幕项目的交付范围",
+      "question": "电影节两天后开幕，制片人想重写字幕系统，预计需要五天。你检查了 40 段彩排视频，发现 12 段字幕延迟，其中 9 段缺少说话人编号。用一天可以写出校验工具，标出缺失编号供人工修补。你会怎样分别向直属经理和电影节总监说明自己的建议？",
+      "hint": "两次沟通使用同一份证据，但要想清楚分别需要对方拍板什么。",
+      "answer": "我会给经理看这 9 段视频，提出只要制片人能安排人手修补，我就负责今天完成校验工具。明天重放全部 40 段，比较修补前后字幕延迟的视频段数，并汇报修补耗时。向总监汇报时，我会建议暂缓重写，留出一天彩排。12 段延迟视频中有 9 段存在同一问题，但补齐编号未必能解决全部 9 段的延迟。如果没有剪辑人员可用，我会和制片人优先人工核对开幕片段的彩排效果。",
+      "follow": "如果制片人坚持明天前修好全部 40 段，你能承诺什么，又有哪些取舍需要请上级决定？",
+      "checks": [
+        "我向经理说明了负责人、一天内的交付内容和验证方案。",
+        "我向总监解释了缩小范围的理由，没有承诺修好全部 9 段。",
+        "我说明了没有人手修补缺失编号时如何应对。"
+      ]
+    }
+  },
+  {
+    "id": "tiktok-12",
+    "track": "ml",
+    "minutes": 7,
+    "en": {
+      "title": "One draw for two negatives",
+      "question": "A retrieval model assigns unnormalized weights 2 to a positive and 1 and 3 to two negatives. Sample one negative uniformly and divide its weight by its sampling probability. Add the positive to estimate the denominator D. Are D and the estimated loss ln(D/2) both unbiased for their full-catalog values?",
+      "hint": "Compute both possible losses before averaging them.",
+      "answer": "The exact denominator is 2 + 1 + 3 = 6. Each negative has probability 1/2, so the corrected denominator is either 2 + 2 = 4 or 2 + 6 = 8. Its mean is 6. The mean loss is (ln 2 + ln 4)/2, about 1.040, below the exact ln 3, about 1.099. The logarithm is concave, so variation in the denominator lowers the mean log. A negative with positive weight and zero sampling probability would also break the denominator estimate because its contribution could never be observed.",
+      "follow": "Which sampling probabilities for these two negatives would make the corrected denominator identical on every draw?",
+      "checks": [
+        "I found denominators 4 and 8 with expectation 6.",
+        "I compared the mean of the logs to ln 3 and explained the direction of bias.",
+        "I described the failure when a positive-weight negative is never sampled."
+      ]
+    },
+    "zh": {
+      "title": "两个负样本只抽一个",
+      "question": "召回模型给正样本的未归一化权重为 2，给两个负样本的权重分别为 1 和 3。等概率抽取一个负样本，将其权重除以抽样概率，再加上正样本权重，得到分母估计值 D。与使用全部候选计算的结果相比，D 和损失估计值 ln(D/2) 都无偏吗？",
+      "hint": "先分别计算两种抽样结果对应的损失，再求平均。",
+      "answer": "完整分母为 2 + 1 + 3 = 6。每个负样本的抽样概率都是 1/2，所以校正后的分母可能是 2 + 2 = 4，也可能是 2 + 6 = 8，均值为 6。损失的均值是 (ln 2 + ln 4)/2，约为 1.040，小于完整损失 ln 3 的近似值 1.099。对数是凹函数，分母的波动会拉低对数的均值。如果某个权重大于零的负样本被抽到的概率为零，它的贡献永远不会被观察到，连分母估计也会有偏。",
+      "follow": "怎样设置这两个负样本的抽样概率，才能让每次抽样得到的校正分母都一样？",
+      "checks": [
+        "我算出分母可能为 4 或 8，期望为 6。",
+        "我将对数的均值与 ln 3 比较，并解释了偏差的方向。",
+        "我说明了权重大于零的负样本永远抽不到时会出现的问题。"
+      ]
+    }
+  },
+  {
+    "id": "tiktok-13",
+    "track": "research",
+    "minutes": 9,
+    "en": {
+      "title": "Evaluate an embargo policy change",
+      "question": "An archive assistant must withhold unpublished transcripts while answering questions about public recordings. Its old model disclosed 8 of 100 restricted excerpts under one policy. Its replacement disclosed 3 of 100 under a revised policy. The evaluation pool includes translations of the same recordings. How would you isolate the model change and decide whether to launch?",
+      "hint": "Hold the policy and test cases fixed before comparing outputs.",
+      "answer": "The two counts mix model and policy changes. Group translations by recording before splitting, then have reviewers label a held-out set under the revised policy and resolve disagreements. Run both models on identical requests with the same retrieval results. Measure disclosures per restricted request and false refusals per allowed request, including separate language results. Compare paired outcomes and estimate uncertainty by resampling whole recordings. Before testing, set acceptable limits for both errors. A language with no restricted cases has unknown disclosure risk. Gather examples before enabling that language.",
+      "follow": "How would you use the old policy labels on the same recordings to estimate how much the policy change alone moved the reported rate?",
+      "checks": [
+        "I compared both models under one policy on the same held-out requests.",
+        "I kept translations together and used separate denominators for the two errors.",
+        "I withheld a launch decision for a language with no restricted test cases."
+      ]
+    },
+    "zh": {
+      "title": "保密规则变化后怎样评估模型",
+      "question": "档案助手应对未公开的转写稿保密，同时回答关于公开录音的问题。旧模型按原规则评估，在 100 个受限片段中泄露了 8 个。新模型按修订后的规则评估，在 100 个受限片段中泄露了 3 个。评估池里还有同一录音的多种译本。怎样单独衡量模型变化的影响，并决定能否上线？",
+      "hint": "比较输出前，先固定评估规则和测试样本。",
+      "answer": "两组数字混合了模型和规则的变化。先按原始录音把译本分组，再划分数据集。请评审人员依照新规则给留出的测试集打标并解决分歧。让两个模型处理相同请求，使用相同的检索结果。分别计算受限请求中的泄露率和允许请求中的误拒率，并按语言拆分。逐条配对比较，再以整段录音为单位重采样，估计不确定性。测试前先为两类错误设定可接受的上限。某种语言如果没有受限样本，泄露风险就无法判断，应先补充样本再开放该语言。",
+      "follow": "如何利用同一批录音在旧规则下的标签，估计单独改变规则会让报告中的泄露率变化多少？",
+      "checks": [
+        "我用同一套规则和同一批留出请求比较了两个模型。",
+        "我把同一录音的译本放在一组，并为两类错误分别选取了分母。",
+        "对于没有受限测试样本的语言，我暂缓了上线决定。"
+      ]
+    }
+  }
+]

@@ -1,0 +1,408 @@
+[
+  {
+    "id": "google-01",
+    "track": "coding",
+    "minutes": 7,
+    "en": {
+      "title": "Ovens with a cooldown",
+      "question": "Batches A, B, C and D bake during [0,4), [2,3), [4,6) and [5,7) respectively. Each oven needs one extra minute to cool after every batch. How few ovens suffice? Give an assignment and explain how to handle a longer list.",
+      "hint": "Store the first minute at which each oven can bake again.",
+      "answer": "Two ovens suffice. Use the first for A and D, and the second for B and C. B finishes at 3, so its oven is ready exactly at 4. A and B overlap, proving that one oven cannot work. For a longer list, sort by start time and keep a min-heap of ready times and oven IDs. Reuse the earliest available oven if its ready time is at most the start. Otherwise all existing ovens are busy. Push the assigned oven back with its end time plus one. Sorting and heap operations take O(n log n) time.",
+      "follow": "If you have fewer ovens than batches, how would you find the longest whole-minute cooldown that still lets all batches start on time?",
+      "checks": [
+        "Assign all four batches to two ovens.",
+        "Use the overlap of A and B to prove minimality.",
+        "Allow C to start exactly when B’s oven is ready."
+      ]
+    },
+    "zh": {
+      "title": "烤箱也要冷却",
+      "question": "A、B、C、D 四批点心的烘烤时段依次是 [0,4)、[2,3)、[4,6) 和 [5,7)，单位为分钟。每次烤完，烤箱还要冷却一分钟。最少需要几台烤箱？请给出分配方案，并说明批次增多时怎么做。",
+      "hint": "记录每台烤箱最早可以再次开烤的时刻。",
+      "answer": "两台就够。第一台烤 A 和 D，第二台烤 B 和 C。B 在第 3 分钟结束，第 4 分钟刚好可以放入 C。A 和 B 的烘烤时间重叠，说明一台不够。批次多时按开始时间排序，用最小堆记录每台烤箱的可用时刻和编号。如果堆顶的可用时刻不晚于本批开始时间，就取出复用，否则所有烤箱都在忙，得加一台。把分配好的烤箱按本批结束时间加一分钟重新入堆。总时间复杂度为 O(n log n)。",
+      "follow": "如果烤箱数少于批次数，怎样找出仍能让所有批次准时开烤的最长整分钟冷却时间？",
+      "checks": [
+        "用两台烤箱排完四批。",
+        "用 A、B 的重叠证明一台不够。",
+        "允许 C 在 B 所用烤箱刚冷却完时开始。"
+      ]
+    }
+  },
+  {
+    "id": "google-03",
+    "track": "coding",
+    "minutes": 8,
+    "en": {
+      "title": "Patching a pixel mask",
+      "question": "A binary mask has rows 110, 101 and 011. Lit pixels connect along shared sides. Count the connected groups and their total exposed perimeter before and after lighting the center. Include edges facing dark pixels and the outside. How would you process repeated lighting requests?",
+      "hint": "Two neighbors can share a component while covering different edges.",
+      "answer": "Initially there are two groups of three pixels. Each has two shared sides and perimeter 3 × 4 − 2 × 2 = 8, for 16 total. The center joins both groups. It contributes four sides and hides two sides per lit neighbor, giving 16 + 4 − 8 = 12 in one group. For each new pixel, create a singleton in a disjoint set. Subtract two perimeter units for every lit neighbor, but reduce the group count only when distinct roots merge. Ignore an already lit pixel.",
+      "follow": "How would you maintain the perimeter of each individual group as new pixels light up?",
+      "checks": [
+        "Compute two groups and 16 exposed sides initially.",
+        "Find one group and 12 exposed sides after the patch.",
+        "Leave both totals unchanged when the center lights again."
+      ]
+    },
+    "zh": {
+      "title": "补上掩码中心的像素",
+      "question": "一张二值掩码从上到下三行是 110、101、011。值为 1 的亮点只有共边才算相连。把中心点点亮前后，各有几个连通块，周长总和是多少？与暗点相邻或朝向图外的边都计入周长。重复点亮时怎样处理？",
+      "hint": "两个邻点可能属于同一连通块，却分别挡住不同的边。",
+      "answer": "起初有两个三像素的连通块，每块内部有两条共用边，周长各为 3 × 4 − 2 × 2 = 8，合计 16。中心点连通了两块。它带来四条边，每遇到一个亮邻点又会少两条外露边，故新周长为 16 + 4 − 8 = 12，只剩一块。每次点亮新像素时，在并查集中为它单独建集合。每遇到一个亮邻点就把周长减二，只有合并两个不同的根时才把块数减一。已亮的像素直接跳过。",
+      "follow": "如果还要随时查询每个连通块各自的周长，点亮新像素时要怎样更新？",
+      "checks": [
+        "算出初始有两块，周长合计 16。",
+        "算出补点后只有一块，周长为 12。",
+        "再次点亮中心时两个统计量都不变。"
+      ]
+    }
+  },
+  {
+    "id": "google-05",
+    "track": "coding",
+    "minutes": 8,
+    "en": {
+      "title": "Books with the widest readership",
+      "question": "Each loan code gives a reader number followed by a book letter. East logs 1A, 2B, 3C, 3C. West logs 4A, 5A, 6B, 3C, 7C. Reader IDs are global. Which two books reach the most distinct readers, breaking ties alphabetically? Describe a distributed solution.",
+      "hint": "Decide what must be unique before adding branch totals.",
+      "answer": "A reaches readers 1, 4 and 5. B reaches 2 and 6, and C reaches 3 and 7. Return A then B. Even if each branch deduplicates locally, summing its counts gives C three readers because reader 3 used both branches. Route each book and reader pair to one worker and emit one record per distinct pair. Regroup those records by book and count them. Keep a heap of two books with the weaker candidate on top, treating a later letter as weaker at equal counts.",
+      "follow": "If one book accounts for half of all loans, how could you split its counting work while keeping the result exact?",
+      "checks": [
+        "List the three distinct readership counts.",
+        "Explain why adding locally deduplicated counts overstates C.",
+        "Break the cutoff tie in favor of B."
+      ]
+    },
+    "zh": {
+      "title": "读者最多的两本书",
+      "question": "每条借阅记录由读者编号和图书字母组成。东馆记录为 1A、2B、3C、3C，西馆为 4A、5A、6B、3C、7C。两馆共用读者编号。按不同读者人数取前两本书，同分时字母靠前者优先。结果是什么？怎样分布式计算？",
+      "hint": "先确定哪些记录必须去重，才能把各处的计数相加。",
+      "answer": "A 的读者是 1、4、5，B 的是 2、6，C 的是 3、7，所以依次返回 A、B。即使各馆先去重再相加，C 也会被算成三人，因为读者 3 在两馆都借过。按图书和读者组成的二元组分发记录，让同一组合落到同一台机器，每个组合只输出一条。再按图书汇总计数。用大小为二的堆保留候选，堆顶放排名较低者，人数相同时字母靠后者排名较低。",
+      "follow": "如果一半借阅记录都来自同一本书，怎样拆分这本书的计数工作并且保证结果精确？",
+      "checks": [
+        "列出三本书各自的去重人数。",
+        "解释为什么馆内去重后相加仍会高估 C。",
+        "在并列时选出 B。"
+      ]
+    }
+  },
+  {
+    "id": "google-10",
+    "track": "coding",
+    "minutes": 8,
+    "en": {
+      "title": "Splitting a rotating roster",
+      "question": "A repeating ten-day roster reads P..P..PP.. from day 0. Each P marks a premium day. Two crews each take five consecutive days on the cycle and must receive equal premium counts. Exactly one crew works each day. List every pair of block start days, counting an exchange of crews only once. Can you scan in linear time?",
+      "hint": "The day leaving a five-day block and the one entering determine its new count.",
+      "answer": "There are four premium days, so each crew needs two. Count the P days in the block beginning at 0, then slide by one day, removing the outgoing day and adding the incoming day. For starts 0 through 4 the counts are 2, 1, 2, 3 and 2. The handoffs occur at the starts of both blocks, giving (0,5), (2,7) and (4,9). Starts 5 through 9 exchange the crews. Reject odd premium totals immediately. A rolling count takes O(n) time and O(1) space beyond the output.",
+      "follow": "For any even cycle with an even number of premium days, why must at least one fair handoff exist?",
+      "checks": [
+        "Calculate the five rolling counts.",
+        "Return three distinct handoff pairs without reversed duplicates.",
+        "Reject an odd premium count even when the cycle length is even."
+      ]
+    },
+    "zh": {
+      "title": "循环排班里的津贴日",
+      "question": "十天为一个周期，从第 0 天起排班表是 P..P..PP..，P 表示有津贴的日子。两个班组各连续值班五天，每天恰有一个班组值班，两个班组拿津贴的天数必须相等。以每组开始值班的当天为交接日，请列出所有不同的交接日组合，互换班组只算一种。能用线性时间找全吗？",
+      "hint": "五天窗口向前滑动时，只需检查移出和移入的两天。",
+      "answer": "一共有四个津贴日，每组应分到两个。先数从第 0 天开始的五天里有几个 P。每滑动一天，扣掉移出日的贡献，加上移入日的贡献。起点从 0 到 4 时，计数依次为 2、1、2、3、2。两段的起点就是交接日，因此可选 (0,5)、(2,7)、(4,9)。起点从 5 到 9 只会交换班组。若津贴日总数为奇数，可直接判定无解。滚动计数耗时 O(n)，除输出外只用 O(1) 空间。",
+      "follow": "对任意偶数天的周期，只要津贴日总数也是偶数，为什么一定存在公平的交接方案？",
+      "checks": [
+        "算出五个窗口的津贴日数。",
+        "列出三对交接日且没有反向重复。",
+        "周期为偶数天但津贴日总数为奇数时判定无解。"
+      ]
+    }
+  },
+  {
+    "id": "google-11",
+    "track": "coding",
+    "minutes": 7,
+    "en": {
+      "title": "Scoring steady altitude changes",
+      "question": "A drone reports heights 4, 6, 8, 6, 6, 4. Each contiguous segment of at least two readings earns its length in points if every step is +2 or every step is −2. Overlapping segments count separately. What is the score, and how could you compute it while streaming?",
+      "hint": "Group the qualifying segments by their final reading.",
+      "answer": "Keep the length r of the longest steady suffix and its last step. Start at 1. A valid step extends the run if its direction matches, or starts a run of length 2 otherwise. Any other step resets the length to 1. Valid segments ending here have lengths 2 through r, contributing r(r + 1)/2 − 1. The run lengths are 1, 2, 3, 2, 1, 2, so the contributions are 0, 2, 5, 2, 0, 2. The score is 11 in one pass with constant extra space.",
+      "follow": "If each segment earns the sum of its heights instead, which additional running total would you keep?",
+      "checks": [
+        "Give the six endpoint contributions and total 11.",
+        "Restart at length two on a reversal.",
+        "Award zero for the equal pair 6, 6."
+      ]
+    },
+    "zh": {
+      "title": "匀速升降片段计分",
+      "question": "无人机依次上报高度 4、6、8、6、6、4。至少含两个读数的连续片段，如果每步都升 2 或每步都降 2，就按读数个数得分。重叠的片段分别计分。总分是多少？读数陆续到达时怎样计算？",
+      "hint": "把结束于同一个读数的合格片段放在一起计分。",
+      "answer": "记录以当前读数结尾的最长匀速片段长度 r 和上一步的变化量。初始长度为 1。若这一步升降幅度为 2，方向不变就延长原片段，否则从长度 2 重新起算。其余情况把长度重置为 1。以当前读数结尾的合格片段长度从 2 到 r，共得 r(r + 1)/2 − 1 分。各步长度为 1、2、3、2、1、2，贡献依次为 0、2、5、2、0、2，总分 11。只需扫描一遍，额外空间为常数。",
+      "follow": "如果每个片段改按其中所有高度之和计分，还要维护哪个累积量？",
+      "checks": [
+        "给出六个终点的贡献并算出总分 11。",
+        "方向反转时从长度 2 起算。",
+        "相邻两个 6 对应的两项片段得零分。"
+      ]
+    }
+  },
+  {
+    "id": "google-12",
+    "track": "coding",
+    "minutes": 9,
+    "en": {
+      "title": "Tracing stage equipment conflicts",
+      "question": "Controllers A and B can conflict with lamps W, X, Y, Z. A test fails exactly when it contains a conflicting controller–lamp pair. B passes with all lamps. A fails with W alone, with W and X, and with Y and Z. How many more yes-or-no tests guarantee finding every conflict in the worst case?",
+      "hint": "Count how many different conflict sets still fit the observations.",
+      "answer": "Three tests are necessary and sufficient. Test A separately with X, Y and Z. A already conflicts with W, so the failure with W and X tells us nothing about X. The failure with Y and Z allows three possibilities, namely Y alone, Z alone or both. Combining those with the two possibilities for X gives six possible conflict sets. Two binary tests can distinguish at most four outcomes, even if the second test depends on the first. B needs no further tests because its full set passed.",
+      "follow": "If exactly one of 64 lamps conflicts with A and subsets can be tested, what strategy achieves the minimum worst-case number of tests?",
+      "checks": [
+        "Identify the confirmed conflict and clear B.",
+        "Count six remaining possibilities, including both Y and Z.",
+        "Give a three-test plan and rule out two tests."
+      ]
+    },
+    "zh": {
+      "title": "排查舞台设备冲突",
+      "question": "控制器 A、B 可能与灯具 W、X、Y、Z 冲突。当且仅当被测设备中含有一对冲突的控制器和灯具时，测试失败。B 连接全部灯具时通过。A 单接 W、同时接 W 和 X、同时接 Y 和 Z 时，三次都失败。最坏情况下至少还需几次二选一测试才能查清所有冲突？",
+      "hint": "先数一数现有结果还允许多少种不同的冲突组合。",
+      "answer": "最少三次。让 A 分别单接 X、Y、Z 即可。已知 A 与 W 冲突，所以 W 和 X 一起测试失败并不能说明 X 是否有问题。Y 和 Z 一起失败有三种可能，只有 Y 冲突、只有 Z 冲突或两者都冲突。再乘上 X 的两种可能，共六种组合。即使根据第一次结果决定第二次测什么，两次二选一测试也最多区分四种情况。B 接全部灯具时通过，无需再测。",
+      "follow": "若 64 盏灯中恰有一盏与 A 冲突，且可以任意分组测试，怎样使最坏情况下的测试次数最少？",
+      "checks": [
+        "指出已确认的冲突并排除 B。",
+        "数出六种可能，包含 Y 和 Z 同时冲突的情况。",
+        "给出三次测试方案并证明两次不够。"
+      ]
+    }
+  },
+  {
+    "id": "google-13",
+    "track": "coding",
+    "minutes": 8,
+    "en": {
+      "title": "Capping artist repeats",
+      "question": "A fixed playlist lists artists A, B, B, B, A, A, C at positions 0 through 6. A clip is valid if no artist appears more than twice. Are inclusive clips [1,5] and [2,5] valid? Design linear preprocessing for constant-time queries on any clip.",
+      "hint": "Track the two most recent positions of each artist.",
+      "answer": "For each end r store the earliest valid start L[r]. Begin at zero and keep the previous boundary. If the current artist already appeared twice, move the boundary past the older of its last two positions whenever that moves it forward. Then update the positions. This gives 0, 0, 0, 2, 2, 2, 2. The third A at 5 would require only start 1, but moving back would admit three Bs. A clip passes when its start is at least L[r]. Thus [1,5] fails and [2,5] passes. A hash table gives expected linear preprocessing time.",
+      "follow": "What would you store if each artist had a different positive limit on repeats?",
+      "checks": [
+        "Produce the seven earliest valid starts.",
+        "Reject [1,5] and accept [2,5] with one comparison each.",
+        "Keep the boundary at 2 when the third A arrives."
+      ]
+    },
+    "zh": {
+      "title": "限制歌手重复出现",
+      "question": "一张固定歌单在位置 0 到 6 的歌手依次是 A、B、B、B、A、A、C。一个片段里每位歌手最多出现两次才算合格。两端都包含的 [1,5] 和 [2,5] 合格吗？怎样在线性时间预处理后，用常数时间回答任意片段查询？",
+      "hint": "为每位歌手保留最近两次出现的位置。",
+      "answer": "为每个终点 r 存下最早的合法起点 L[r]。边界从 0 开始，先沿用上一步的值。若当前歌手已经出现过两次，就取最近两次中较早的位置加一，与原边界取较大值，再更新出现位置。得到的边界依次为 0、0、0、2、2、2、2。位置 5 出现第三个 A，单看 A 可以从 1 开始，但退回 1 就会包含三个 B。片段起点不小于 L[r] 才合格，所以 [1,5] 不合格，[2,5] 合格。用哈希表预处理，期望耗时为线性。",
+      "follow": "如果每位歌手允许出现的次数上限各不相同且均为正数，需要保存哪些信息？",
+      "checks": [
+        "写出七个最早合法起点。",
+        "各比较一次，判定 [1,5] 不合格而 [2,5] 合格。",
+        "第三个 A 出现时让边界保持在 2。"
+      ]
+    }
+  },
+  {
+    "id": "google-14",
+    "track": "coding",
+    "minutes": 7,
+    "en": {
+      "title": "Finding the nearest help page",
+      "question": "A site has directed links L→M, M→N, M→P, N→Q, P→X, Q→Y and R→R. X and Y are help pages. How many clicks does each page need to reach any help page? Return −1 if unreachable. Explain how to solve this for the whole site in one traversal.",
+      "hint": "Think about which pages can reach a help page in one click.",
+      "answer": "Reverse the links and enqueue both X and Y with distance zero. Breadth-first search discovers P and Q at distance 1, M and N at 2, then L at 3. R remains at −1 because its self-loop leads nowhere else. A reversed path from help to a page has the same length as the original path to help. With all destinations queued initially, the first visit gives the minimum distance. Mark each page when enqueuing it. Building the reverse lists and searching take O(V + E) time.",
+      "follow": "If some links redirect automatically at zero click cost, how would you change the traversal?",
+      "checks": [
+        "Reverse every link and seed both help pages.",
+        "Report distances for all eight pages, including M at 2.",
+        "Return −1 for R despite its self-loop."
+      ]
+    },
+    "zh": {
+      "title": "离帮助页还有几次点击",
+      "question": "网站只有以下单向链接，L→M、M→N、M→P、N→Q、P→X、Q→Y 和 R→R。X、Y 是帮助页。从每个页面到任一帮助页最少点击几次？无法到达时返回 −1。怎样遍历一次就算出全站结果？",
+      "hint": "先想想哪些页面只需点击一次就能到达帮助页。",
+      "answer": "把所有链接反向，将 X 和 Y 同时入队，距离都设为 0。广度优先搜索先找到距离为 1 的 P 和 Q，接着是距离为 2 的 M 和 N，最后是距离为 3 的 L。R 只能回到自身，距离保持为 −1。沿反向链接从帮助页走到某页，与沿原链接从该页前往帮助页的路径等长。所有目标同时入队后，首次访问就得到最短距离。入队时标记已访问。建立反向邻接表并搜索共耗时 O(V + E)。",
+      "follow": "如果有些链接会自动跳转，点击成本为零，应该怎样调整遍历方法？",
+      "checks": [
+        "反转全部链接并从两个帮助页同时出发。",
+        "报出全部八个页面的距离，其中 M 为 2。",
+        "即使 R 有自环，也返回 −1。"
+      ]
+    }
+  },
+  {
+    "id": "google-15",
+    "track": "coding",
+    "minutes": 7,
+    "en": {
+      "title": "Counting nested robot commands",
+      "question": "Each letter in a robot script takes one tick. A positive integer followed by parentheses repeats the enclosed commands, which may nest. Does R2(F12(T)F)T fit a 30-tick limit? Explain how to check any valid script against a limit without expanding it, even with very long counts.",
+      "hint": "A stack frame needs only the outer duration and a repeat count.",
+      "answer": "The inner repetition takes 12 ticks. Adding the two F commands gives 14 per outer pass. The complete duration is 1 + 2 × 14 + 1 = 30, so it fits exactly. On an opening parenthesis, push the accumulated duration and parsed multiplier, then start a fresh duration. On closing, add the product of the multiplier and inner duration to the saved duration. Cap every sum, product and decimal count at limit plus one, checking before overflow. Larger values cannot change the decision. Space grows with nesting depth.",
+      "follow": "How could you identify the command running at tick 19 without executing the first 18 ticks?",
+      "checks": [
+        "Compute 14 ticks for one outer pass.",
+        "Accept a limit of 30 and reject a limit of 29.",
+        "Cap the count while parsing its digits."
+      ]
+    },
+    "zh": {
+      "title": "嵌套机器人指令计时",
+      "question": "机器人脚本里的每个字母耗时一拍。十进制正整数后接括号，表示将括号中的指令重复相应次数，允许嵌套。R2(F12(T)F)T 能在 30 拍内完成吗？对任意合法脚本，怎样在不展开指令的情况下判断是否超时，即使重复次数有很多位？",
+      "hint": "栈里每层只要保存外层已用时间和重复次数。",
+      "answer": "内层重复用 12 拍，加上前后两个 F，外层每遍用 14 拍。整个脚本耗时 1 + 2 × 14 + 1 = 30 拍，恰好达标。遇到左括号时，把累计时间和读出的倍数压栈，当前时间清零。遇到右括号时，取出外层时间，加上倍数乘以内层时间。解析十进制数、加法、乘法都在溢出前判断，超过时限的值统一截到时限加一。更大的数不会改变判断。栈空间随嵌套深度增长。",
+      "follow": "怎样跳过前 18 拍的实际执行，直接找出第 19 拍在运行哪条指令？",
+      "checks": [
+        "算出外层每遍耗时 14 拍。",
+        "时限为 30 时通过，为 29 时拒绝。",
+        "逐位读取重复次数时就限制数值上界。"
+      ]
+    }
+  },
+  {
+    "id": "google-16",
+    "track": "systems",
+    "minutes": 10,
+    "en": {
+      "title": "Diagnosing a course recommender",
+      "question": "A course app retrieves 100 lessons and displays five. In 100 replayed requests, each with one known completed lesson, retrieval finds it 88 times and the final list shows it 66 times. End-to-end p95 latency is 165 ms against a 150 ms limit. What would you diagnose and test before launch?",
+      "hint": "Separate requests where ranking had a chance from those where it did not.",
+      "answer": "Retrieval recall is 88%. Ranking and filtering retain 66 of 88 retrieved positives, or 75%, giving 66% overall. Twelve misses occur before ranking and 22 after retrieval. Trace those 22 through scoring and eligibility filters. Profile slow requests, then test a cheaper ranker on timeout with the same eligibility rules. Measure end-to-end p95 and both recalls again before launch. Historical completions reflect past exposure, so keep unseen lessons unlabeled. Once latency meets the limit, randomize by learner and compare weekly completions per assigned learner, including learners with zero completions.",
+      "follow": "How would you evaluate retrieval for brand-new lessons that have never appeared in the logs?",
+      "checks": [
+        "Calculate 88%, 75% and 66% with their denominators.",
+        "Locate the 12 early misses and 22 later misses.",
+        "Keep eligibility checks active during a ranking timeout."
+      ]
+    },
+    "zh": {
+      "title": "定位课程推荐的损失",
+      "question": "课程应用召回 100 节课，最终展示 5 节。回放 100 次请求，每次都有一节已知学完的课。召回找到了其中 88 节，最终列表保留了 66 节。端到端延迟的第 95 百分位为 165 毫秒，超过 150 毫秒的上限。上线前你会如何排查和验证？",
+      "hint": "先分清哪些请求给了排序阶段选中目标课程的机会。",
+      "answer": "召回率为 88%。排序及后处理保留了 88 节中的 66 节，条件保留率为 75%，最终命中率为 66%。召回漏掉 12 节，后续又漏掉 22 节。沿着打分和资格过滤流程追查后面这 22 节。分析慢请求，测试在超时时切换到轻量排序模型，同时保留资格检查。重新测量端到端延迟的第 95 百分位、召回率和最终命中率。历史完课受过去曝光影响，未曝光课程保留为未标注。延迟达标后按学员随机分组，比较每周人均完课数，分母包括完课数为零的学员。",
+      "follow": "对从未出现在日志中的新课，你会如何评估召回效果？",
+      "checks": [
+        "写出 88%、75%、66% 各自的分母并完成计算。",
+        "区分召回漏掉的 12 节和后续漏掉的 22 节。",
+        "排序超时时仍执行资格检查。"
+      ]
+    }
+  },
+  {
+    "id": "google-17",
+    "track": "behavior",
+    "minutes": 5,
+    "en": {
+      "title": "Owning a retry bug",
+      "question": "You owned a weekly import. A teammate spotted eight duplicate rows in a sample of 100. You traced the duplicates to retries and wrote a regression test. Your teammate fixed the importer. Replaying the sample produced no duplicates. Give a four-sentence interview answer about ownership using only these facts.",
+      "hint": "Keep the sample size attached to both the problem and the result.",
+      "answer": "I was responsible for a weekly import when a teammate found eight duplicate rows in a sample of 100. My job was to understand what caused the duplicates and make the failure reproducible. I traced them to retries and wrote a regression test, and my teammate fixed the importer. Replaying the same sample produced zero duplicates, so I can vouch for that replay and would need fresh runs to estimate the remaining risk.",
+      "follow": "If a fresh import contained one duplicate, how would you update your story and investigate whether the original fix failed?",
+      "checks": [
+        "State who first noticed the issue.",
+        "Separate your diagnosis and test from your teammate’s fix.",
+        "Limit the zero-duplicate claim to the replayed sample."
+      ]
+    },
+    "zh": {
+      "title": "重试引发的重复导入",
+      "question": "你负责每周一次的数据导入。同事在 100 行样本里发现了 8 行重复记录。你追查出原因是重试，并写了回归测试。同事修复了导入程序。回放原样本时没有再出现重复。请只依据这些事实，用四句话回答面试中关于主动担责的问题。",
+      "hint": "描述问题和结果时，都要说清楚样本范围。",
+      "answer": "我负责每周的数据导入，有一次同事在 100 行样本里发现了 8 行重复记录。我的任务是找出重复的原因，并让这个问题可以复现。我查明重复由重试引起，写了回归测试，同事随后修复了导入程序。回放同一份样本时重复行降到了零，这个结果只适用于这次回放，后续风险还需要用新批次来估计。",
+      "follow": "如果下一批导入又出现一行重复记录，你会怎样更新这段回答，并判断上次修复是否失效？",
+      "checks": [
+        "说清楚是谁最先发现了问题。",
+        "区分自己做的排查和测试与同事完成的修复。",
+        "把零重复的结论限定在回放样本内。"
+      ]
+    }
+  },
+  {
+    "id": "google-18",
+    "track": "ml",
+    "minutes": 8,
+    "en": {
+      "title": "When accuracy stays flat",
+      "question": "Three examples share one trainable logit z and have labels 1, 1 and 0. The sigmoid of z is 0.9. For mean binary cross-entropy, what is the gradient with respect to z, and which shared probability minimizes the loss? Explain why threshold accuracy at 0.5 can stay unchanged.",
+      "hint": "Combine the sigmoid derivative with the loss derivative before averaging.",
+      "answer": "For one label y, differentiating the loss with respect to probability p gives (p − y)/(p(1 − p)). Multiplying by the sigmoid derivative p(1 − p) leaves p − y. Averaging yields 0.9 − 2/3 = 7/30, so gradient descent lowers z. The derivative switches from negative to positive at p = 2/3, giving the minimum. Both 0.9 and 2/3 predict three positives. Accuracy stays at 2/3 while the negative example receives a less confident wrong prediction.",
+      "follow": "If the negative example receives triple weight, what probability minimizes the weighted loss and how does the predicted class change?",
+      "checks": [
+        "Derive the single-example gradient p − y.",
+        "Compute the mean gradient 7/30 and optimum 2/3.",
+        "Explain why neither probability crosses the decision threshold."
+      ]
+    },
+    "zh": {
+      "title": "准确率没变，损失却下降",
+      "question": "三个样本共享一个可训练的 logit z，标签分别为 1、1、0。当前 sigmoid(z) 为 0.9。平均二元交叉熵对 z 的梯度是多少？哪个共享概率能让损失最小？为什么以 0.5 为阈值的准确率可能保持不变？",
+      "hint": "先把损失对概率的导数乘上 sigmoid 的导数，再取平均。",
+      "answer": "对标签为 y 的单个样本，损失对概率 p 的导数是 (p − y)/(p(1 − p))。乘上 sigmoid 的导数 p(1 − p)，得到 p − y。取平均得 0.9 − 2/3 = 7/30，所以梯度下降会调低 z。导数在 p = 2/3 处由负变正，此时损失最小。无论概率是 0.9 还是 2/3，三个样本都判为正类，准确率保持在 2/3。负样本仍判错，但模型对这个错误判断的信心降低了。",
+      "follow": "如果负样本的权重改为正样本的三倍，使加权损失最小的概率和预测类别会怎样变化？",
+      "checks": [
+        "推导出单样本梯度 p − y。",
+        "算出平均梯度 7/30 和最优概率 2/3。",
+        "说明两个概率为何都没有跨过分类阈值。"
+      ]
+    }
+  },
+  {
+    "id": "google-19",
+    "track": "behavior",
+    "minutes": 4,
+    "en": {
+      "title": "A missing second review",
+      "question": "A public demo needs a second reviewer’s approval before release. The reviewer is offline and the deadline is in 20 minutes. You may save a draft. Choose your most and least likely actions among waiting silently, seeking an authorized substitute while saving, publishing with a warning, and canceling the project. Explain your choices.",
+      "hint": "Separate the deadline from the authority to approve a release.",
+      "answer": "I would save the draft, notify the demo owner of the delay and ask who can provide an authorized second review. That preserves the work and leaves time to meet the deadline. My least likely action is publishing with a warning because the warning cannot supply the missing approval. Waiting silently loses time, and canceling the project goes beyond what the temporary delay warrants. If nobody authorized responds, I would keep the draft unpublished and agree on a new review time with the owner.",
+      "follow": "If a colleague says they can approve by chat, what would you verify before releasing the demo?",
+      "checks": [
+        "Select two different actions as most and least likely.",
+        "Identify the required approval and who can confirm a substitute.",
+        "Keep the demo unpublished if the deadline passes without approval."
+      ]
+    },
+    "zh": {
+      "title": "第二位审核人暂时离线",
+      "question": "一个公开演示必须由第二位审核人批准后才能发布。审核人离线，离截止时间还有 20 分钟，可以保存草稿。四种做法是默默等待、保存草稿并寻找有权限的替代审核人、加上提示后发布、取消整个项目。你最可能和最不可能采取哪种做法？请说明理由。",
+      "hint": "把截止时间和审批权限分开考虑。",
+      "answer": "我最可能先保存草稿，告知演示负责人可能延期，并请负责人确认谁有权代为复审。这样既保留了工作成果，也还有机会赶上截止时间。我最不可能加上提示就发布，因为提示无法替代批准。默默等待会浪费时间，临时延误也不足以成为取消整个项目的理由。如果始终没有获授权的人回应，我会让草稿保持未发布状态，并和负责人另约审核时间。",
+      "follow": "如果同事说可以通过聊天消息批准，你会在发布前核实哪些条件？",
+      "checks": [
+        "为最可能和最不可能各选一个不同的行动。",
+        "指出缺少的审批以及谁能确认替代人选。",
+        "截止时仍未获批就保持未发布状态。"
+      ]
+    }
+  },
+  {
+    "id": "google-20",
+    "track": "research",
+    "minutes": 9,
+    "en": {
+      "title": "Defending a speech recognition gain",
+      "question": "A speech command classifier improves from 68% to 76% accuracy on the same 1,000 clips from ten speakers. The speakers were sampled independently from the target population, and none appeared in training or tuning data. You added background noise during training and doubled the training steps. In five sentences, defend what the result establishes, propose a control, and explain how you would quantify uncertainty for new speakers.",
+      "hint": "Identify what changed between runs and which observations share a speaker.",
+      "answer": "Adding noise and doubling the training steps together improved accuracy by eight percentage points on these clips. Extra training alone could explain that difference. I would repeat training without added noise for the same doubled step count, matching the original recordings, architecture, optimizer settings and evaluation clips across conditions. To estimate a typical speaker’s gain, I would average paired accuracy differences per speaker and bootstrap whole speakers, treating intervals from ten speakers cautiously. If the longer clean run matches the noisy run, I would withdraw the claim that noise improved accuracy.",
+      "follow": "How would a fourth run with noise at the original step count reveal an interaction between augmentation and training duration?",
+      "checks": [
+        "State the eight-point gain and both training changes.",
+        "Specify a control that holds the longer training budget fixed.",
+        "Resample speakers together with their clips and flag the small speaker count."
+      ]
+    },
+    "zh": {
+      "title": "为语音识别增益答辩",
+      "question": "在来自 10 位说话人的同一批 1,000 段录音上，语音指令分类器的准确率从 68% 提升到 76%。这 10 人从目标人群中独立抽取，训练和调参数据中都没有他们的录音。你在训练时加入了背景噪声，又把训练步数翻倍。请用五句话说明结果能支持什么结论、要补做哪个对照，以及如何估计推广到新说话人时的不确定性。",
+      "hint": "先找出两次训练之间的变化，再看哪些录音来自同一个人。",
+      "answer": "同时加噪声并把训练步数翻倍后，这批录音上的准确率提高了 8 个百分点。单是多训练一倍步数就可能解释这次提升。我会补做一组同样把步数翻倍但不加噪声的实验，让两组使用相同的原始录音、模型结构、优化器设置和评测录音。为估计平均每位说话人的收益，我会先逐人计算配对准确率差并取平均，再以说话人为单位连同其录音一起做自助重采样，只有 10 人时要谨慎解读区间。如果延长训练但不加噪声也达到相同效果，我会撤回噪声提升准确率的结论。",
+      "follow": "如果再做一组加噪声但保持原训练步数的实验，怎样判断数据增强和训练时长是否存在交互作用？",
+      "checks": [
+        "说出提升了 8 个百分点并交代两项训练变化。",
+        "设计一组保持双倍训练步数的对照。",
+        "按说话人连同录音重采样，并指出人数过少的局限。"
+      ]
+    }
+  }
+]
